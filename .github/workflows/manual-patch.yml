@@ -29,6 +29,7 @@ on:
           - 'arandomhooman'
           - 'icysymmetra'
           - 'docbt'
+          - 'hxreborn'
           - 'browzomje'
           - 'Venus'
           - 'rushiranpise'
@@ -386,6 +387,26 @@ jobs:
       - name: Releasing APK files
         id: release-icysymmetra
         if: steps.check-gh-icysymmetra.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_hxreborn:
+    name: Patch hxreborn
+    if: ${{ github.event.inputs.org == 'hxreborn' || inputs.org == 'hxreborn' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-hxreborn
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-hxreborn
+        if: steps.check-gh-hxreborn.outputs.internet_error == '0'
+        run: bash src/build/hxreborn.sh
+      - name: Releasing APK files
+        id: release-hxreborn
+        if: steps.check-gh-hxreborn.outputs.internet_error == '0'
         uses: ./.github/actions/release
   patch_browzomje:
     name: Patch browzomje

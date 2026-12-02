@@ -16,6 +16,10 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=adguard",
 			"example_url": "https://www.apkmirror.com/apk/adguard-software-limited/adguard/adguard-for-android-4-12-81-release/"
 		},
+		"com.alibaba.aliexpresshd": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=aliexpress-shopping-app",
+			"example_url": "https://www.apkmirror.com/apk/alibaba-mobile/aliexpress-shopping-app/aliexpress-shopping-app-8-180-1-release/"
+		},
 		"com.amazon.avod.thirdpartyclient": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=amazon-prime-video",
 			"example_url": "https://www.apkmirror.com/apk/amazon-mobile-llc/amazon-prime-video/amazon-prime-video-3-0-447-release/"

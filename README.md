@@ -624,6 +624,15 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+#### [Bettercord:](https://github.com/Kevz-ozz/Bettercord-Patches)
+
+<table>
+  <tr>
+    <td><a href="../../releases/download/all/discord-bettercord.apk">Universal</a></td>
+    <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22fedf68a20fe9%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22discord-bettercord%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Adiscord%5C%5C%5C%5C-bettercord%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22discord-bettercord%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
+  </tr>
+</table>
+
 ---
 
 ### [Duolingo:](https://play.google.com/store/apps/details?id=com.duolingo)
@@ -1785,6 +1794,13 @@ Web version:
   <summary>VenusIsJaded</summary>
 
 [Patches](https://github.com/VenusIsJaded/Venus-Patches) - [GPL-3.0](https://github.com/VenusIsJaded/Venus-Patches/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>Kevz-ozz</summary>
+
+[Patches](https://github.com/Kevz-ozz/Bettercord-Patches) - [GPL-3.0](https://github.com/Kevz-ozz/Bettercord-Patches/blob/main/LICENSE)
 
 </details>
 

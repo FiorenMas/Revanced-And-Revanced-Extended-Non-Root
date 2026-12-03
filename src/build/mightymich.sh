@@ -9,5 +9,5 @@ dl_gh "MightyMichs-Patches" "mich111discord" "latest"
 # Patch WhatsApp (Arm64-v8a)
 get_patches_key "whatsapp-mightymich"
 detect_version "com.whatsapp"
-get_apk "com.whatsapp" "whatsapp-arm64-v8a" "bundle" "arm64-v8a" "120-480dpi"
+get_apk "com.whatsapp" "whatsapp-arm64-v8a" "bundle"
 patch "whatsapp-arm64-v8a" "mightymich"

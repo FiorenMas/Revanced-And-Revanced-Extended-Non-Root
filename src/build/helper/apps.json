@@ -60,6 +60,10 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=messenger",
 			"example_url": "https://www.apkmirror.com/apk/facebook-2/messenger/facebook-messenger-560-0-0-55-69-release/"
 		},
+		"com.flightradar24free": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=flightradar24-flight-tracker-2",
+			"example_url": "https://www.apkmirror.com/apk/flightradar24-ab/flightradar24-flight-tracker-2/flightradar24-flight-tracker-11-12-0-release/"
+		},
 		"com.google.android.apps.magazines": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=google-news",
 			"example_url": "https://www.apkmirror.com/apk/google-inc/google-news/google-news-daily-headlines-5-158-0-908428942-release/"

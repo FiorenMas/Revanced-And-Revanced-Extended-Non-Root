@@ -32,6 +32,7 @@ on:
           - 'docbt'
           - 'hxreborn'
           - 'browzomje'
+          - 'jagjordi'
           - 'MightyMich'
           - 'Venus'
           - 'Bettercord'
@@ -450,6 +451,26 @@ jobs:
       - name: Releasing APK files
         id: release-browzomje
         if: steps.check-gh-browzomje.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_jagjordi:
+    name: Patch jagjordi
+    if: ${{ github.event.inputs.org == 'jagjordi' || inputs.org == 'jagjordi' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-jagjordi
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-jagjordi
+        if: steps.check-gh-jagjordi.outputs.internet_error == '0'
+        run: bash src/build/jagjordi.sh
+      - name: Releasing APK files
+        id: release-jagjordi
+        if: steps.check-gh-jagjordi.outputs.internet_error == '0'
         uses: ./.github/actions/release
   patch_mightymich:
     name: Patch MightyMich

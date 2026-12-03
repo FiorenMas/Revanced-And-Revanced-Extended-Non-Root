@@ -57,6 +57,7 @@ APP_BADGES = {
     'brave-browser': 'Brave_Browser-FB542B?style=for-the-badge&logo=brave&logoColor=white',
     'camscanner': icon_badge('CamScanner', 'M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M7 8h10M7 12h10M7 16h6'),
     'eyeconcaller': icon_badge('EyeconCaller', 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'),
+    'flightradar24': icon_badge('Flightradar24', 'M12 2v20M3 12h18M5 5l14 14M19 5L5 19', '475569'),
     'fx-file-explorer': icon_badge('FX File Explorer', 'M3 6h7l2 3h9v11H3zM7 14h10'),
     'google-news': 'Google_News-174EA6?style=for-the-badge&logo=googlenews&logoColor=white',
     'google-photos': 'Google_Photos-4285F4?style=for-the-badge&logo=googlephotos&logoColor=white',

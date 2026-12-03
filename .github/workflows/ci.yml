@@ -97,6 +97,10 @@ jobs:
         id: check-browzomje
         if: steps.check-gh.outputs.internet_error == '0'
         run: bash src/etc/ci.sh browzomje/browzomje-patches latest pinterest-browzomje.apk
+      - name: Check new patch jagjordi
+        id: check-jagjordi
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh jagjordi/morphe-patches latest flightradar24-arm64-v8a-jagjordi.apk
       - name: Check new patch MightyMich
         id: check-mightymich
         if: steps.check-gh.outputs.internet_error == '0'
@@ -133,6 +137,7 @@ jobs:
       check_icysymmetra: ${{ steps.check-icysymmetra.outputs.new_patch }}
       check_hxreborn: ${{ steps.check-hxreborn.outputs.new_patch }}
       check_browzomje: ${{ steps.check-browzomje.outputs.new_patch }}
+      check_jagjordi: ${{ steps.check-jagjordi.outputs.new_patch }}
       check_mightymich: ${{ steps.check-mightymich.outputs.new_patch }}
       check_venus: ${{ steps.check-venus.outputs.new_patch }}
       check_bettercord: ${{ steps.check-bettercord.outputs.new_patch }}
@@ -283,6 +288,14 @@ jobs:
     secrets: inherit
     with:
       org: "browzomje"
+  Patch-jagjordi:
+    name: Patch jagjordi
+    needs: check
+    if: ${{ needs.check.outputs.check_jagjordi == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "jagjordi"
   Patch-MightyMich:
     name: Patch MightyMich
     needs: check

@@ -64,6 +64,7 @@ Download
 [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=for-the-badge&logo=discord&logoColor=white)](#discord)
 [![Duolingo](https://img.shields.io/badge/Duolingo-%234DC730.svg?style=for-the-badge&logo=Duolingo&logoColor=white)](#duolingo)
 [![EyeconCaller](https://img.shields.io/badge/EyeconCaller-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMiAxMnM0LTcgMTAtNyAxMCA3IDEwIDctNCA3LTEwIDdTMiAxMiAyIDEyek0xMiA5YTMgMyAwIDEgMCAwIDYgMyAzIDAgMCAwIDAtNnoiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#eyeconcaller)
+[![Flightradar24](https://img.shields.io/badge/Flightradar24-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgMnYyME0zIDEyaDE4TTUgNWwxNCAxNE0xOSA1TDUgMTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#flightradar24)
 [![FX File Explorer](https://img.shields.io/badge/FX%20File%20Explorer-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyA2aDdsMiAzaDl2MTFIM3pNNyAxNGgxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#fx-file-explorer)
 [![Google News](https://img.shields.io/badge/Google_News-174EA6?style=for-the-badge&logo=googlenews&logoColor=white)](#google-news)
 [![Google Photos](https://img.shields.io/badge/Google_Photos-4285F4?style=for-the-badge&logo=googlephotos&logoColor=white)](#google-photos)
@@ -693,6 +694,19 @@ And if you can't install Messenger back again because they check the sign, the a
 </table>
 
 </details>
+
+---
+
+### [Flightradar24:](https://play.google.com/store/apps/details?id=com.flightradar24free)
+
+#### [jagjordi:](https://github.com/jagjordi/morphe-patches)
+
+<table>
+  <tr>
+    <td><a href="../../releases/download/all/flightradar24-arm64-v8a-jagjordi.apk">Arm64-v8a</a></td>
+    <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2202391edffc9c%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22flightradar24-jagjordi%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aflightradar24%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-jagjordi%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22flightradar24-jagjordi%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
+  </tr>
+</table>
 
 ---
 
@@ -1842,6 +1856,13 @@ Web version:
   <summary>heval99</summary>
 
 [Patches](https://github.com/heval99/Heval-Morphe-Patches) - [GPL-3.0](https://github.com/heval99/Heval-Morphe-Patches/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>jagjordi</summary>
+
+[Patches](https://github.com/jagjordi/morphe-patches) - [GPL-3.0](https://github.com/jagjordi/morphe-patches/blob/main/LICENSE)
 
 </details>
 

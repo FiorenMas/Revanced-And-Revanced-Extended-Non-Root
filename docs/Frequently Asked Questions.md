@@ -29,6 +29,8 @@ For AliExpress using hxreborn's Morphe patches, select `hxreborn` in the `1. Man
 
 For Truecaller using Heval Morphe Patches, select `heval99` in the `1. Manual Patch` workflow.
 
+For Flightradar24 using jagjordi patches, select `jagjordi` in the `1. Manual Patch` workflow.
+
 For WhatsApp using MightyMich patches, select `MightyMich` in the `1. Manual Patch` workflow.
 
 And then go to Readme click download your patched apps!
@@ -49,6 +51,8 @@ For AliExpress, use [aliexpress-hxreborn](../src/patches/aliexpress-hxreborn).
 
 For Truecaller using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
 
+For Flightradar24, use [flightradar24-jagjordi](../src/patches/flightradar24-jagjordi). See [jagjordi patches](https://github.com/jagjordi/morphe-patches) for available patches. The universal `Bypass private DNS` patch is excluded by default.
+
 For WhatsApp, use [whatsapp-mightymich](../src/patches/whatsapp-mightymich). The default patch selection is provided by [MightyMich](https://github.com/mich111discord/MightyMichs-Patches).
 
 For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavinhoque33) and [youtube-music-lavinhoque33](../src/patches/youtube-music-lavinhoque33). Keep `GmsCore support` enabled for non-root installations.
@@ -62,6 +66,8 @@ You should open the folder [Revanced-And-Revanced-Extended-Non-Root/src/options/
 For AliExpress, use [hxreborn.json](../src/options/hxreborn.json).
 
 For Truecaller using Heval Morphe Patches, use [heval99.json](../src/options/heval99.json).
+
+For Flightradar24, use [jagjordi.json](../src/options/jagjordi.json).
 
 For WhatsApp, use [mightymich.json](../src/options/mightymich.json).
 
@@ -84,6 +90,8 @@ I’m so sorry about this, but my repository only patches apps from “scripts�
 For issues with hxreborn patches, use the [hxreborn patch issue tracker](https://github.com/hxreborn/morphe-patches/issues).
 
 For issues with Heval Morphe Patches, use the [heval99 patch issue tracker](https://github.com/heval99/Heval-Morphe-Patches/issues).
+
+For issues with jagjordi patches, use the [jagjordi patch issue tracker](https://github.com/jagjordi/morphe-patches/issues).
 
 For issues with MightyMich patches, use the [MightyMich patch issue tracker](https://github.com/mich111discord/MightyMichs-Patches/issues).
 

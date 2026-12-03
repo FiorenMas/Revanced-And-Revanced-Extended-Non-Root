@@ -233,19 +233,25 @@ req() {
     _req "$1" "$2"
 }
 
+# List the versions from the same compatibility block used by version detection.
+list_versions_morphe() {
+	local patch_list
+	patch_list=$(java -jar morphe-desktop-*.jar list-patches --with-packages --with-versions --with-options --patches *.mpp) || return 1
+	awk -v pkg="$1" '
+	  BEGIN { found = 0; printing = 0 }
+	  /^Index:/ { if (printing) exit; found = 0 }
+	  /Package name: / { if (printing && $3 != pkg) exit; if ($3 == pkg) found = 1 }
+	  /Compatible versions:/ { if (found) printing = 1; next }
+	  printing && $1 ~ /^[0-9]+\./ { print $1 }
+	' <<< "$patch_list"
+}
+
 detect_version_morphe() {
 	if [ -z "$version" ] && [ "$lock_version" != "1" ]; then
-	  local morphe_jar="morphe-desktop-" mpp_glob="*.mpp"
+	  local morphe_jar="morphe-desktop-"
 
 	  if [[ $(ls "${morphe_jar}"*.jar 2>/dev/null) =~ ${morphe_jar}([0-9]+) ]]; then
-	    local list_patches_flags="list-patches --with-packages --with-versions --with-options --patches"
-	    version=$(java -jar "${morphe_jar}"*.jar $list_patches_flags $mpp_glob | awk -v pkg="$1" '
-		  BEGIN { found = 0; printing = 0 }
-		  /^Index:/ { if (printing) exit; found = 0 }
-		  /Package name: / { if (printing && $3 != pkg) exit; if ($3 == pkg) found = 1 }
-		  /Compatible versions:/ { if (found) printing = 1; next }
-		  printing && $1 ~ /^[0-9]+\./ { print $1 }
-		' | sort -V | tail -n1)
+	    version=$(list_versions_morphe "$1" | sort -V | tail -n1)
 	  else
 	    yellow_log "[!] ${morphe_jar}*.jar not found, cannot detect version from *.mpp"
 	  fi

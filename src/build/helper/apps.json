@@ -180,6 +180,10 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=pixiv",
 			"example_url": "https://www.apkmirror.com/apk/pixiv-inc/pixiv/pixiv-6-180-1-release/"
 		},
+		"net.techet.netanalyzerlite.an": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=network-analyzer",
+			"example_url": "https://www.apkmirror.com/apk/jiri-techet/network-analyzer/network-analyzer-5-1-release/"
+		},
 		"nextapp.fx": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=fx-file-explorer",
 			"example_url": "https://www.apkmirror.com/apk/nextapp-inc/fx-file-explorer/fx-file-explorer-9-1-0-0-release/"

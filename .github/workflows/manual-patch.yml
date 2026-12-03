@@ -414,6 +414,10 @@ jobs:
   patch_hxreborn:
     name: Patch hxreborn
     if: ${{ github.event.inputs.org == 'hxreborn' || inputs.org == 'hxreborn' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [aliexpress, network-analyzer]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -426,7 +430,7 @@ jobs:
       - name: Patch apk
         id: patch-hxreborn
         if: steps.check-gh-hxreborn.outputs.internet_error == '0'
-        run: bash src/build/hxreborn.sh
+        run: bash src/build/hxreborn.sh ${{ matrix.app }}
       - name: Releasing APK files
         id: release-hxreborn
         if: steps.check-gh-hxreborn.outputs.internet_error == '0'

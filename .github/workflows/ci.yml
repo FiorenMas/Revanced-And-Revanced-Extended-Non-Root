@@ -93,6 +93,10 @@ jobs:
         id: check-hxreborn
         if: steps.check-gh.outputs.internet_error == '0'
         run: bash src/etc/ci.sh hxreborn/morphe-patches latest aliexpress-hxreborn.apk
+      - name: Check new patch hxreborn Network Analyzer
+        id: check-hxreborn-network-analyzer
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh hxreborn/morphe-patches latest network-analyzer-hxreborn.apk
       - name: Check new patch browzomje
         id: check-browzomje
         if: steps.check-gh.outputs.internet_error == '0'
@@ -132,6 +136,7 @@ jobs:
       check_rushiranpise: ${{ steps.check-rushiranpise.outputs.new_patch }}
       check_icysymmetra: ${{ steps.check-icysymmetra.outputs.new_patch }}
       check_hxreborn: ${{ steps.check-hxreborn.outputs.new_patch }}
+      check_hxreborn_network_analyzer: ${{ steps.check-hxreborn-network-analyzer.outputs.new_patch }}
       check_browzomje: ${{ steps.check-browzomje.outputs.new_patch }}
       check_mightymich: ${{ steps.check-mightymich.outputs.new_patch }}
       check_venus: ${{ steps.check-venus.outputs.new_patch }}
@@ -270,7 +275,7 @@ jobs:
   Patch-hxreborn:
     name: Patch hxreborn
     needs: check
-    if: ${{ needs.check.outputs.check_hxreborn == 1 }}
+    if: ${{ needs.check.outputs.check_hxreborn == 1 || needs.check.outputs.check_hxreborn_network_analyzer == 1 }}
     uses: ./.github/workflows/manual-patch.yml
     secrets: inherit
     with:

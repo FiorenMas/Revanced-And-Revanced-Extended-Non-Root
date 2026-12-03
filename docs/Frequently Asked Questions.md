@@ -25,7 +25,7 @@ Follow these steps to run the workflow for Manual Patch apps!
 
 For YouTube and YouTube Music using lavinhoque33's ReVanced Extended patches, select `RVX-lavinhoque33` in the `1. Manual Patch` workflow.
 
-For AliExpress using hxreborn's Morphe patches, select `hxreborn` in the `1. Manual Patch` workflow.
+For AliExpress and Network Analyzer using hxreborn's Morphe patches, select `hxreborn` in the `1. Manual Patch` workflow.
 
 For Truecaller using Heval Morphe Patches, select `heval99` in the `1. Manual Patch` workflow.
 
@@ -39,13 +39,15 @@ And then go to Readme click download your patched apps!
 
 You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/`. It contains a lot of folders that are named after the apps you’re patching. Each folder has two files: exclude-patches and include-patches. Edit these files with the patches you like, putting one patch per line, following the patches list here:
 
-* For AliExpress using hxreborn: https://github.com/hxreborn/morphe-patches
+* For AliExpress and Network Analyzer using hxreborn: https://github.com/hxreborn/morphe-patches
 * For Revanced: https://github.com/revanced/revanced-patches
 * For Revanced Extended: https://github.com/inotia00/revanced-patches/tree/revanced-extended
 * For Revanced Extended forked by lavinhoque33: https://github.com/lavinhoque33/revanced-patches
 * For Revanced Extended Android 6 & 7: https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended
 
 For AliExpress, use [aliexpress-hxreborn](../src/patches/aliexpress-hxreborn).
+
+For Network Analyzer, use [network-analyzer-hxreborn](../src/patches/network-analyzer-hxreborn).
 
 For Truecaller using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
 
@@ -59,7 +61,7 @@ For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavin
 
 You should open the folder [Revanced-And-Revanced-Extended-Non-Root/src/options/](../src/options). It contains files revanced-extended.json, anddea.json... edit those file the same as you would options.json
 
-For AliExpress, use [hxreborn.json](../src/options/hxreborn.json).
+For AliExpress and Network Analyzer, use [hxreborn.json](../src/options/hxreborn.json).
 
 For Truecaller using Heval Morphe Patches, use [heval99.json](../src/options/heval99.json).
 

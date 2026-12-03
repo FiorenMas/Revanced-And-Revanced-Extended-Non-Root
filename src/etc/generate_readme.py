@@ -62,6 +62,7 @@ APP_BADGES = {
     'google-photos': 'Google_Photos-4285F4?style=for-the-badge&logo=googlephotos&logoColor=white',
     'google-recorder': icon_badge('Google Recorder', 'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M9 22h6'),
     'myfitnesspal': icon_badge('MyFitnessPal', 'M3 9v6M6 6v12M6 12h12M18 6v12M21 9v6'),
+    'network-analyzer': icon_badge('Network Analyzer', 'M12 3v6M5 15v-3h14v3M12 12v3M9 3h6v6H9zM2 15h6v6H2zM9 15h6v6H9zM16 15h6v6h-6z'),
     'nova-launcher': icon_badge('Nova Launcher', 'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z'),
     'photomath': icon_badge('Photomath', 'M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5M8 12h8M12 8v8'),
     'pixiv': 'Pixiv-0096FA?style=for-the-badge&logo=pixiv&logoColor=white',

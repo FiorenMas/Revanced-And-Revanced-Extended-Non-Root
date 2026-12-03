@@ -72,7 +72,7 @@ jobs:
       - name: Check new patch heval99
         id: check-heval99
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches latest truecaller-arm64-v8a-heval99.apk
+        run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches latest-any truecaller-arm64-v8a-heval99.apk
       - name: Check new patch arandomhooman
         id: check-arandomhooman
         if: steps.check-gh.outputs.internet_error == '0'

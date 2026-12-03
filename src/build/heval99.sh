@@ -4,7 +4,13 @@ source ./src/build/utils.sh
 #################################################
 # Download requirements
 dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_gh "Heval-Morphe-Patches" "heval99" "latest"
+# Use the newest published release, including pre-releases.
+patch_tag=$(wget -qO- "https://api.github.com/repos/heval99/Heval-Morphe-Patches/releases" | jq -er 'first(.[] | select(.draft == false)) | .tag_name')
+if [ -z "$patch_tag" ] || [ "$patch_tag" == "null" ]; then
+	red_log "[-] Could not find a published Heval Morphe Patches release"
+	exit 1
+fi
+dl_gh "Heval-Morphe-Patches" "heval99" "$patch_tag"
 #################################################
 # Patch Truecaller Arm64-v8a
 get_patches_key "truecaller-heval99"

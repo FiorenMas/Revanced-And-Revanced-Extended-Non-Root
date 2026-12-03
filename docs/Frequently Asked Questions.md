@@ -31,6 +31,8 @@ For Truecaller using Heval Morphe Patches, select `heval99` in the `1. Manual Pa
 
 For WhatsApp using MightyMich patches, select `MightyMich` in the `1. Manual Patch` workflow.
 
+For the providers with a separate `Beta` option, choose it to build with the newest published patch release (stable or pre-release). The original option builds only with stable patches. Beta APK filenames and download links are separate, but the installed package name may be the same.
+
 And then go to Readme click download your patched apps!
 
 ---

@@ -39,7 +39,7 @@ Download
 </h1>
 
 > [!IMPORTANT]
-> Beta versions use dev patches, not beta APK files. Beta versions have the same package name as Stable versions, so installing them will overwrite the Stable version.
+> Beta versions may use dev patches, not beta APK files. For the providers with new separate Beta builds, Beta uses the newest published patch release (stable or pre-release), while Stable uses only published stable patches. Beta downloads may not be available until their first successful build. Beta versions have the same package name as Stable versions, so installing them will overwrite the Stable version.
 >
 > Licenses are owned by their respective creators. If you like any modded app, please support the developer who developed it.
 > 
@@ -143,6 +143,14 @@ Click the architecture or variant name (e.g. Universal or Arm64-v8a) to download
 | [x86](../../releases/download/all/youtube-x86-reseam.apk) |  |
 | [x86_64](../../releases/download/all/youtube-x86_64-reseam.apk) |  |
 
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/youtube-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22a9c41c0b84aa%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-armeabi%5C%5C%5C%5C-v7a%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86_64%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+| [Arm64-v8a](../../releases/download/all/youtube-arm64-v8a-beta-reseam.apk) |  |
+| [Armeabi-v7a](../../releases/download/all/youtube-armeabi-v7a-beta-reseam.apk) |  |
+| [x86](../../releases/download/all/youtube-x86-beta-reseam.apk) |  |
+| [x86_64](../../releases/download/all/youtube-x86_64-beta-reseam.apk) |  |
+
 #### [Revanced Extended forked by anddea:](https://github.com/anddea/revanced-patches)
 
 | [Stable version](https://github.com/anddea/revanced-patches/releases/latest) |  |
@@ -170,6 +178,14 @@ Click the architecture or variant name (e.g. Universal or Arm64-v8a) to download
 | [Armeabi-v7a](../../releases/download/all/youtube-armeabi-v7a-lavinhoque33.apk) |  |
 | [x86](../../releases/download/all/youtube-x86-lavinhoque33.apk) |  |
 | [x86_64](../../releases/download/all/youtube-x86_64-lavinhoque33.apk) |  |
+
+| [Beta version](https://github.com/lavinhoque33/revanced-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/youtube-beta-lavinhoque33.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22dd8a8dc79d9c%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-beta-lavinhoque33%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-armeabi%5C%5C%5C%5C-v7a%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86_64%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-beta-lavinhoque33%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+| [Arm64-v8a](../../releases/download/all/youtube-arm64-v8a-beta-lavinhoque33.apk) |  |
+| [Armeabi-v7a](../../releases/download/all/youtube-armeabi-v7a-beta-lavinhoque33.apk) |  |
+| [x86](../../releases/download/all/youtube-x86-beta-lavinhoque33.apk) |  |
+| [x86_64](../../releases/download/all/youtube-x86_64-beta-lavinhoque33.apk) |  |
 
 <details>
   <summary>Outdated patches</summary>
@@ -303,6 +319,10 @@ Click the architecture or variant name (e.g. Universal or Arm64-v8a) to download
 | --- | --- |
 | [Arm64-v8a](../../releases/download/all/youtube-music-arm64-v8a-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2278b2490e8328%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-music-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-music%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-music-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/youtube-music-arm64-v8a-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22056f7fa3cf11%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-music-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-music%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-music-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [Revanced Extended forked by anddea:](https://github.com/anddea/revanced-patches)
 
 | [Stable version](https://github.com/anddea/revanced-patches/releases/latest) |  |
@@ -324,6 +344,10 @@ Click the architecture or variant name (e.g. Universal or Arm64-v8a) to download
 | [Stable version](https://github.com/lavinhoque33/revanced-patches/releases/latest) |  |
 | --- | --- |
 | [Arm64-v8a](../../releases/download/all/youtube-music-arm64-v8a-lavinhoque33.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22aafa853b3950%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-music-lavinhoque33%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-music%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-music-lavinhoque33%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
+| [Beta version](https://github.com/lavinhoque33/revanced-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/youtube-music-arm64-v8a-beta-lavinhoque33.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22f8b6a0288a02%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-music-beta-lavinhoque33%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-music%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-music-beta-lavinhoque33%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -390,6 +414,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/SysAdminDoc/Hushfacebook/releases) |  |
+| --- | --- |
+| [Arm64-v8a &amp; Android 11+](../../releases/download/all/facebook-arm64-v8a-beta-hushfacebook.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2261940450e8b6%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22facebook-beta-hushfacebook%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Afacebook%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-hushfacebook%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22facebook-beta-hushfacebook%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 <details>
   <summary>Outdated patches</summary>
 
@@ -401,6 +429,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2274a8b909f251%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22facebook-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Afacebook%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22facebook-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Arm64-v8a &amp; Android 11+](../../releases/download/all/facebook-arm64-v8a-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22b837c8159067%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22facebook-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Afacebook%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22facebook-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 #### [Revanced:](https://github.com/revanced/revanced-patches)
 
@@ -445,6 +477,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%229245473c9162%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22instagram-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ainstagram%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22instagram-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a &amp; Android 9+](../../releases/download/all/instagram-arm64-v8a-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22c50b5e9bf297%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22instagram-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ainstagram%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22instagram-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -492,6 +528,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/threads-arm64-v8a-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22f35e7207f160%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22threads-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Athreads%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22threads-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [Reseam:](https://github.com/Reseam/patches)
 
 <table>
@@ -500,6 +540,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22d36b24147604%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22threads-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Athreads%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22threads-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a &amp; Android 9+](../../releases/download/all/threads-arm64-v8a-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%227c07c4706859%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22threads-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Athreads%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22threads-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -529,6 +573,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/hoo-dles/morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/adguard-beta-hoo-dles.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2277574b8b6d4c%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22adguard-beta-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aadguard%5C%5C%5C%5C-beta%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22adguard-beta-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [rushiranpise:](https://github.com/rushiranpise/morphe-patches)
 
 <table>
@@ -537,6 +585,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22475b51d8de0a%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22adguard-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aadguard%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22adguard-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/rushiranpise/morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/adguard-beta-rushiranpise.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22cf620ab503dc%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22adguard-beta-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aadguard%5C%5C%5C%5C-beta%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22adguard-beta-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 ---
 
@@ -551,6 +603,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/hxreborn/morphe-patches/releases) |  |
+| --- | --- |
+| [ARM64-v8a + ARMv7a](../../releases/download/all/aliexpress-beta-hxreborn.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22213e1667608a%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22aliexpress-beta-hxreborn%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aaliexpress%5C%5C%5C%5C-beta%5C%5C%5C%5C-hxreborn%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22aliexpress-beta-hxreborn%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 ---
 
 ### [Amazon Shopping:](https://play.google.com/store/apps/details?id=com.amazon.mShop.android.shopping)
@@ -563,6 +619,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22077e6146f144%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22amazon-shopping-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aamazon%5C%5C%5C%5C-shopping%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22amazon-shopping-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/rushiranpise/morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/amazon-shopping-beta-rushiranpise.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22316f9808bb52%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22amazon-shopping-beta-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aamazon%5C%5C%5C%5C-shopping%5C%5C%5C%5C-beta%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22amazon-shopping-beta-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 ---
 
@@ -577,6 +637,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/arandomhooman/hoomans-morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/battery-guru-beta-arandomhooman.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%224c54097364bb%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22battery-guru-beta-arandomhooman%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Abattery%5C%5C%5C%5C-guru%5C%5C%5C%5C-beta%5C%5C%5C%5C-arandomhooman%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22battery-guru-beta-arandomhooman%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 ---
 
 ### [Brave Browser:](https://play.google.com/store/apps/details?id=com.brave.browser)
@@ -589,6 +653,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22e45f705ebd09%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22brave-browser-bufferk%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Abrave%5C%5C%5C%5C-browser%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-bufferk%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22brave-browser-bufferk%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/bufferk/morphe-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/brave-browser-arm64-v8a-beta-bufferk.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2262f3fa63a64e%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22brave-browser-beta-bufferk%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Abrave%5C%5C%5C%5C-browser%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-bufferk%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22brave-browser-beta-bufferk%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 ---
 
@@ -605,6 +673,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%223e870f8e430a%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22camscanner-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Acamscanner%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22camscanner-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/hoo-dles/morphe-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/camscanner-beta-hoo-dles.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22c26e88f48bfe%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22camscanner-beta-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Acamscanner%5C%5C%5C%5C-beta%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22camscanner-beta-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 </details>
 
@@ -630,6 +702,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/discord-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22095a344d8f48%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22discord-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Adiscord%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22discord-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [Venus:](https://github.com/VenusIsJaded/Venus-Patches)
 
 <table>
@@ -639,6 +715,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/VenusIsJaded/Venus-Patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/discord-beta-venus.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2259803953a7b1%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22discord-beta-venus%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Adiscord%5C%5C%5C%5C-beta%5C%5C%5C%5C-venus%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22discord-beta-venus%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [Bettercord:](https://github.com/Kevz-ozz/Bettercord-Patches)
 
 <table>
@@ -647,6 +727,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22fedf68a20fe9%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22discord-bettercord%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Adiscord%5C%5C%5C%5C-bettercord%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22discord-bettercord%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/Kevz-ozz/Bettercord-Patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/discord-beta-bettercord.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%223af547c16fd0%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22discord-beta-bettercord%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Adiscord%5C%5C%5C%5C-beta%5C%5C%5C%5C-bettercord%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22discord-beta-bettercord%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 ---
 
@@ -660,6 +744,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22e9d8b5f924d5%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22duolingo-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aduolingo%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22duolingo-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/hoo-dles/morphe-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/duolingo-beta-hoo-dles.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22f2bfe105be76%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22duolingo-beta-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aduolingo%5C%5C%5C%5C-beta%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22duolingo-beta-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -729,6 +817,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/docbt/patched-up/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/googlenews-beta-docbt.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22e8e2e987001c%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22googlenews-beta-docbt%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agooglenews%5C%5C%5C%5C-beta%5C%5C%5C%5C-docbt%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22googlenews-beta-docbt%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 <details>
   <summary>Outdated patches</summary>
 
@@ -756,6 +848,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22bec63c888b4c%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22gg-photos-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agg%5C%5C%5C%5C-photos%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22gg-photos-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/gg-photos-arm64-v8a-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2208ea9aac5928%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22gg-photos-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agg%5C%5C%5C%5C-photos%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22gg-photos-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 #### [Revanced:](https://github.com/revanced/revanced-patches)
 
@@ -785,6 +881,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22bbe959ccb6b7%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22google-recorder-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agoogle%5C%5C%5C%5C-recorder%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22google-recorder-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/google-recorder-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%227e073ee80bd2%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22google-recorder-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agoogle%5C%5C%5C%5C-recorder%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22google-recorder-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 ---
 
@@ -826,6 +926,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22f76bbba88791%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22messenger-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Amessenger%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22messenger-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/messenger-arm64-v8a-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2255b85cec88ab%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22messenger-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Amessenger%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22messenger-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -887,6 +991,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/photomath-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22adf02a098902%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22photomath-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aphotomath%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22photomath-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 <details>
   <summary>Outdated patches</summary>
 
@@ -915,6 +1023,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/browzomje/browzomje-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/pinterest-beta-browzomje.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%222b8c4b9b259b%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22pinterest-beta-browzomje%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Apinterest%5C%5C%5C%5C-beta%5C%5C%5C%5C-browzomje%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22pinterest-beta-browzomje%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [Reseam:](https://github.com/Reseam/patches)
 
 <table>
@@ -923,6 +1035,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%220ac3b876d8bd%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22pinterest-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Apinterest%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22pinterest-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/pinterest-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22c2d8991059b4%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22pinterest-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Apinterest%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22pinterest-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 ---
 
@@ -936,6 +1052,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22473de51a9fbc%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22pixiv-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Apixiv%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22pixiv-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/pixiv-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2209cd7a27a7d4%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22pixiv-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Apixiv%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22pixiv-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -965,6 +1085,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/hoo-dles/morphe-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/prime-video-arm64-v8a-beta-hoo-dles.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22f21a95c3c984%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22prime-video-beta-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aprime%5C%5C%5C%5C-video%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22prime-video-beta-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 ---
 
 ### [Proton mail:](https://play.google.com/store/apps/details?id=ch.protonmail.android)
@@ -977,6 +1101,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%228e21c571a807%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22protonmail-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aprotonmail%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22protonmail-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/protonmail-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%221d36cf36982f%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22protonmail-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aprotonmail%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22protonmail-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1006,6 +1134,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/hoo-dles/morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/protonvpn-beta-hoo-dles.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%224a55df706034%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22protonvpn-beta-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aprotonvpn%5C%5C%5C%5C-beta%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22protonvpn-beta-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [rushiranpise:](https://github.com/rushiranpise/morphe-patches)
 
 <table>
@@ -1014,6 +1146,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22db5065247e56%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22protonvpn-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aprotonvpn%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22protonvpn-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/rushiranpise/morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/protonvpn-beta-rushiranpise.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ee1f6ec1b4e1%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22protonvpn-beta-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aprotonvpn%5C%5C%5C%5C-beta%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22protonvpn-beta-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1043,6 +1179,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/rushiranpise/morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/psiphon-beta-rushiranpise.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%225b91f4cc46ee%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22psiphon-beta-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Apsiphon%5C%5C%5C%5C-beta%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22psiphon-beta-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 ---
 
 ### [RAR:](https://play.google.com/store/apps/details?id=com.rarlab.rar)
@@ -1055,6 +1195,10 @@ And if you can't install Messenger back again because they check the sign, the a
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2279c12319184d%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22rar-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Arar%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22rar-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/rar-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%227b43d4b04c03%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22rar-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Arar%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22rar-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1099,6 +1243,11 @@ And if you can't install Messenger back again because they check the sign, the a
     <td></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/reddit-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22a5ac1721ec1f%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22reddit-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Areddit%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%7Creddit%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22reddit-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+| [Arm64-v8a](../../releases/download/all/reddit-arm64-v8a-beta-reseam.apk) |  |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1155,6 +1304,10 @@ And if you can't install Messenger back again because they check the sign, the a
   </tr>
 </table>
 
+| [Beta version](https://github.com/hoo-dles/morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/smart-launcher-beta-hoo-dles.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%223a4ef95ea453%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22smart-launcher-beta-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Asmart%5C%5C%5C%5C-launcher%5C%5C%5C%5C-beta%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22smart-launcher-beta-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 ---
 
 ### [Solid Explorer File Manager:](https://play.google.com/store/apps/details?id=pl.solidexplorer2)
@@ -1169,6 +1322,10 @@ Requires MicroG to be installed
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2214d875e9bc07%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22solid-explorer-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Asolid%5C%5C%5C%5C-explorer%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22solid-explorer-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/hoo-dles/morphe-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/solid-explorer-beta-hoo-dles.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2208ce27e7f2a1%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22solid-explorer-beta-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Asolid%5C%5C%5C%5C-explorer%5C%5C%5C%5C-beta%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22solid-explorer-beta-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1197,6 +1354,10 @@ Requires MicroG to be installed
   </tr>
 </table>
 
+| [Beta version](https://github.com/hoo-dles/morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/soundcloud-beta-hoo-dles.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2273a0f4f0e84f%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22soundcloud-beta-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Asoundcloud%5C%5C%5C%5C-beta%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22soundcloud-beta-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [DeRevanced:](https://github.com/RookieEnough/De-ReVanced)
 
 <table>
@@ -1209,6 +1370,11 @@ Requires MicroG to be installed
     <td></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/soundcloud-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2250fd04eeab5f%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22soundcloud-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Asoundcloud%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%7Csoundcloud%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22soundcloud-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+| [Arm64-v8a](../../releases/download/all/soundcloud-arm64-v8a-beta-derevanced.apk) |  |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1271,6 +1437,10 @@ Requires MicroG to be installed
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2237959acde754%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22telegram-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atelegram%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22telegram-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/telegram-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ad0855ab6fa4%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22telegram-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atelegram%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22telegram-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1344,6 +1514,10 @@ Web version:
   </tr>
 </table>
 
+| [Beta version](https://github.com/icysymmetra/tiktok-patches-for-morphe/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/tiktok-beta-icysymmetra.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%229885fff19bd0%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tiktok-beta-icysymmetra%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atiktok%5C%5C%5C%5C-beta%5C%5C%5C%5C-icysymmetra%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tiktok-beta-icysymmetra%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [DeRevanced:](https://github.com/RookieEnough/De-ReVanced)
 
 <table>
@@ -1353,6 +1527,10 @@ Web version:
   </tr>
 </table>
 
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/tiktok-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%223b568bc21e93%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tiktok-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atiktok%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tiktok-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [Reseam:](https://github.com/Reseam/patches)
 
 <table>
@@ -1361,6 +1539,10 @@ Web version:
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22c1f073c23cce%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tiktok-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atiktok%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tiktok-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/tiktok-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22564186f4f116%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tiktok-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atiktok%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tiktok-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1399,6 +1581,10 @@ Web version:
   </tr>
 </table>
 
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/tiktok-asia-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22805f2411b9d6%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tiktok-asia-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atiktok%5C%5C%5C%5C-asia%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tiktok-asia-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 ---
 
 ### [Truecaller:](https://play.google.com/store/apps/details?id=com.truecaller)
@@ -1412,6 +1598,10 @@ Web version:
   </tr>
 </table>
 
+| [Beta version](https://github.com/bufferk/morphe-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/truecaller-arm64-v8a-beta-bufferk.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22e2a18f9cdcc7%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22truecaller-beta-bufferk%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atruecaller%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-bufferk%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22truecaller-beta-bufferk%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [heval99:](https://github.com/heval99/Heval-Morphe-Patches)
 
 <table>
@@ -1420,6 +1610,10 @@ Web version:
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%228ac76675ce6e%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22truecaller-heval99%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atruecaller%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-heval99%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22truecaller-heval99%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/heval99/Heval-Morphe-Patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/truecaller-arm64-v8a-beta-heval99.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22a0ddd0b2ca1c%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22truecaller-beta-heval99%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atruecaller%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-heval99%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22truecaller-beta-heval99%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1448,6 +1642,10 @@ Web version:
   </tr>
 </table>
 
+| [Beta version](https://github.com/arandomhooman/hoomans-morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/tumblr-beta-arandomhooman.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ab7a72a9a75f%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tumblr-beta-arandomhooman%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atumblr%5C%5C%5C%5C-beta%5C%5C%5C%5C-arandomhooman%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tumblr-beta-arandomhooman%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [DeRevanced:](https://github.com/RookieEnough/De-ReVanced)
 
 <table>
@@ -1460,6 +1658,11 @@ Web version:
     <td></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/tumblr-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2260972f2f7590%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tumblr-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atumblr%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%7Ctumblr%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tumblr-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+| [Arm64-v8a](../../releases/download/all/tumblr-arm64-v8a-beta-derevanced.apk) |  |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1491,6 +1694,10 @@ Web version:
   </tr>
 </table>
 
+| [Beta version](https://github.com/arandomhooman/hoomans-morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/twitch-beta-arandomhooman.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22c54f690fc204%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22twitch-beta-arandomhooman%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atwitch%5C%5C%5C%5C-beta%5C%5C%5C%5C-arandomhooman%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22twitch-beta-arandomhooman%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [DeRevanced:](https://github.com/RookieEnough/De-ReVanced)
 
 <table>
@@ -1504,6 +1711,11 @@ Web version:
   </tr>
 </table>
 
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/twitch-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22fa8f066dba6c%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22twitch-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atwitch%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%7Ctwitch%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22twitch-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+| [Arm64-v8a](../../releases/download/all/twitch-arm64-v8a-beta-derevanced.apk) |  |
+
 #### [Reseam:](https://github.com/Reseam/patches)
 
 <table>
@@ -1516,6 +1728,11 @@ Web version:
     <td></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/twitch-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%224a7ad0b3c42e%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22twitch-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atwitch%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%7Ctwitch%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22twitch-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+| [Arm64-v8a](../../releases/download/all/twitch-arm64-v8a-beta-reseam.apk) |  |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1568,6 +1785,10 @@ Web version:
   </tr>
 </table>
 
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/twitter-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%226f2b689b3f21%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22twitter-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atwitter%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22twitter-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 ---
 
 ### [Viber:](https://play.google.com/store/apps/details?id=com.viber.voip)
@@ -1580,6 +1801,10 @@ Web version:
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%223acd3780c7a5%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22viber-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aviber%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22viber-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/RookieEnough/De-ReVanced/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/viber-beta-derevanced.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22b4ce24b27976%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22viber-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aviber%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22viber-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 <details>
   <summary>Outdated patches</summary>
@@ -1609,6 +1834,10 @@ Web version:
   </tr>
 </table>
 
+| [Beta version](https://github.com/rushiranpise/morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/waze-beta-rushiranpise.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2259a3c7943638%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22waze-beta-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Awaze%5C%5C%5C%5C-beta%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22waze-beta-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 ---
 
 ### [WhatsApp:](https://play.google.com/store/apps/details?id=com.whatsapp)
@@ -1621,6 +1850,10 @@ Web version:
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22e5f1838661e6%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22whatsapp-mightymich%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Awhatsapp%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-mightymich%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22whatsapp-mightymich%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/mich111discord/MightyMichs-Patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/whatsapp-arm64-v8a-beta-mightymich.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22d90d9833afd3%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22whatsapp-beta-mightymich%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Awhatsapp%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-mightymich%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22whatsapp-beta-mightymich%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 > [!WARNING]
 > Modified WhatsApp clients may cause account restrictions or bans. Back up your chats before changing clients. See the [patch author's warning](https://github.com/mich111discord/MightyMichs-Patches/blob/main/patches/src/main/kotlin/mightymich/morphe/patches/com.whatsapp/README_GUI.md).
@@ -1639,6 +1872,10 @@ Web version:
   </tr>
 </table>
 
+| [Beta version](https://github.com/rushiranpise/morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/windscribe-beta-rushiranpise.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%228c0d41f2e007%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22windscribe-beta-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Awindscribe%5C%5C%5C%5C-beta%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22windscribe-beta-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 ---
 
 ### [WPS Office:](https://play.google.com/store/apps/details?id=cn.wps.moffice_eng)
@@ -1651,6 +1888,10 @@ Web version:
     <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%222453d677e5ee%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22wps-office-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Awps%5C%5C%5C%5C-office%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22wps-office-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
   </tr>
 </table>
+
+| [Beta version](https://github.com/hoo-dles/morphe-patches/releases) |  |
+| --- | --- |
+| [Universal](../../releases/download/all/wps-office-beta-hoo-dles.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22cce10f72fe65%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22wps-office-beta-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Awps%5C%5C%5C%5C-office%5C%5C%5C%5C-beta%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22wps-office-beta-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 ---
 

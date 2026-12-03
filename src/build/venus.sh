@@ -4,7 +4,7 @@ source ./src/build/utils.sh
 #################################################
 # Download requirements
 dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_gh "Venus-Patches" "VenusIsJaded" "latest"
+dl_patch_release "VenusIsJaded/Venus-Patches"
 #################################################
 # Patch Discord
 get_patches_key "discord-venus"

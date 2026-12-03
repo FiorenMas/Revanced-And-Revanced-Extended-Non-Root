@@ -4,7 +4,7 @@ source ./src/build/utils.sh
 # Download requirements
 derevanced_dl(){
 	dl_gh "morphe-desktop" "MorpheApp" "latest"
-	dl_gh "De-ReVanced" "RookieEnough" "latest"
+	dl_patch_release "RookieEnough/De-ReVanced"
 }
 1() {
 	derevanced_dl

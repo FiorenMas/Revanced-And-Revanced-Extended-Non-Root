@@ -4,7 +4,7 @@ source ./src/build/utils.sh
 # Download requirements
 rushiranpise_dl(){
 	dl_gh "morphe-desktop" "MorpheApp" "latest"
-	dl_gh "morphe-patches" "rushiranpise" "latest"
+	dl_patch_release "rushiranpise/morphe-patches"
 }
 1() {
 	rushiranpise_dl

@@ -3,7 +3,7 @@
 source ./src/build/utils.sh
 # Download requirements
 lavinhoque33_dl(){
-	dl_gh "revanced-patches" "lavinhoque33" "latest"
+	dl_patch_release "lavinhoque33/revanced-patches"
 	dl_gh "morphe-desktop" "MorpheApp" "latest"
 }
 1() {

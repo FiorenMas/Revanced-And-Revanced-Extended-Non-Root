@@ -53,6 +53,12 @@ on:
           - 'rushiranpise'
           - 'rushiranpise Beta'
           - 'Scrazzz Patches'
+          - 'BadFella'
+          - 'BadFella Beta'
+          - 'jagjordi'
+          - 'jagjordi Beta'
+          - 'amfakh'
+          - 'amfakh Beta'
           - 'Dropped Patches - indrastorms'
   workflow_call:
     inputs:
@@ -511,6 +517,10 @@ jobs:
     name: Patch heval99
     if: ${{ github.event.inputs.org == 'heval99' || inputs.org == 'heval99' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [truecaller, shazam, fx-file-explorer]
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -522,7 +532,7 @@ jobs:
       - name: Patch apk
         id: patch-heval99
         if: steps.check-gh-heval99.outputs.internet_error == '0'
-        run: bash src/build/heval99.sh
+        run: bash src/build/heval99.sh ${{ matrix.app }}
       - name: Releasing APK files
         id: release-heval99
         if: steps.check-gh-heval99.outputs.internet_error == '0'
@@ -531,6 +541,10 @@ jobs:
     name: Patch heval99 Beta
     if: ${{ github.event.inputs.org == 'heval99 Beta' || inputs.org == 'heval99 Beta' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [truecaller, shazam, fx-file-explorer]
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -542,7 +556,7 @@ jobs:
       - name: Patch apk
         id: patch-heval99-beta
         if: steps.check-gh-heval99-beta.outputs.internet_error == '0'
-        run: bash src/build/heval99-beta.sh
+        run: bash src/build/heval99-beta.sh ${{ matrix.app }}
       - name: Releasing APK files
         id: release-heval99-beta
         if: steps.check-gh-heval99-beta.outputs.internet_error == '0'
@@ -639,6 +653,10 @@ jobs:
     name: Patch hxreborn
     if: ${{ github.event.inputs.org == 'hxreborn' || inputs.org == 'hxreborn' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [aliexpress, network-analyzer]
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -650,7 +668,7 @@ jobs:
       - name: Patch apk
         id: patch-hxreborn
         if: steps.check-gh-hxreborn.outputs.internet_error == '0'
-        run: bash src/build/hxreborn.sh
+        run: bash src/build/hxreborn.sh ${{ matrix.app }}
       - name: Releasing APK files
         id: release-hxreborn
         if: steps.check-gh-hxreborn.outputs.internet_error == '0'
@@ -659,6 +677,10 @@ jobs:
     name: Patch hxreborn Beta
     if: ${{ github.event.inputs.org == 'hxreborn Beta' || inputs.org == 'hxreborn Beta' }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [aliexpress, network-analyzer]
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -670,7 +692,7 @@ jobs:
       - name: Patch apk
         id: patch-hxreborn-beta
         if: steps.check-gh-hxreborn-beta.outputs.internet_error == '0'
-        run: bash src/build/hxreborn-beta.sh
+        run: bash src/build/hxreborn-beta.sh ${{ matrix.app }}
       - name: Releasing APK files
         id: release-hxreborn-beta
         if: steps.check-gh-hxreborn-beta.outputs.internet_error == '0'
@@ -902,7 +924,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        run: [1, 2, 3, 4]
+        run: [1, 2, 3, 4, 5]
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -930,7 +952,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        run: [1, 2, 3, 4]
+        run: [1, 2, 3, 4, 5]
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -970,4 +992,124 @@ jobs:
       - name: Releasing APK files
         id: release-Dropped-Patches-indrastorms
         if: steps.check-gh-Dropped-Patches-indrastorms.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_badfella:
+    name: Patch badfella
+    if: ${{ github.event.inputs.org == 'BadFella' || inputs.org == 'BadFella' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-badfella
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-badfella
+        if: steps.check-gh-badfella.outputs.internet_error == '0'
+        run: bash src/build/badfella.sh
+      - name: Releasing APK files
+        id: release-badfella
+        if: steps.check-gh-badfella.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_badfella_beta:
+    name: Patch badfella Beta
+    if: ${{ github.event.inputs.org == 'BadFella Beta' || inputs.org == 'BadFella Beta' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-badfella-beta
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-badfella-beta
+        if: steps.check-gh-badfella-beta.outputs.internet_error == '0'
+        run: bash src/build/badfella-beta.sh
+      - name: Releasing APK files
+        id: release-badfella-beta
+        if: steps.check-gh-badfella-beta.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_jagjordi:
+    name: Patch jagjordi
+    if: ${{ github.event.inputs.org == 'jagjordi' || inputs.org == 'jagjordi' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-jagjordi
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-jagjordi
+        if: steps.check-gh-jagjordi.outputs.internet_error == '0'
+        run: bash src/build/jagjordi.sh
+      - name: Releasing APK files
+        id: release-jagjordi
+        if: steps.check-gh-jagjordi.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_jagjordi_beta:
+    name: Patch jagjordi Beta
+    if: ${{ github.event.inputs.org == 'jagjordi Beta' || inputs.org == 'jagjordi Beta' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-jagjordi-beta
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-jagjordi-beta
+        if: steps.check-gh-jagjordi-beta.outputs.internet_error == '0'
+        run: bash src/build/jagjordi-beta.sh
+      - name: Releasing APK files
+        id: release-jagjordi-beta
+        if: steps.check-gh-jagjordi-beta.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_amfakh:
+    name: Patch amfakh
+    if: ${{ github.event.inputs.org == 'amfakh' || inputs.org == 'amfakh' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-amfakh
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-amfakh
+        if: steps.check-gh-amfakh.outputs.internet_error == '0'
+        run: bash src/build/amfakh.sh
+      - name: Releasing APK files
+        id: release-amfakh
+        if: steps.check-gh-amfakh.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_amfakh_beta:
+    name: Patch amfakh Beta
+    if: ${{ github.event.inputs.org == 'amfakh Beta' || inputs.org == 'amfakh Beta' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-amfakh-beta
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-amfakh-beta
+        if: steps.check-gh-amfakh-beta.outputs.internet_error == '0'
+        run: bash src/build/amfakh-beta.sh
+      - name: Releasing APK files
+        id: release-amfakh-beta
+        if: steps.check-gh-amfakh-beta.outputs.internet_error == '0'
         uses: ./.github/actions/release

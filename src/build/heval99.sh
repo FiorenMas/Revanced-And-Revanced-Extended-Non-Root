@@ -1,13 +1,35 @@
 #!/bin/bash
-# heval99 build for Truecaller
+# heval99 builds for Truecaller, Shazam and FX File Explorer
 source ./src/build/utils.sh
 #################################################
 # Download requirements
 dl_gh "morphe-desktop" "MorpheApp" "latest"
 dl_patch_release "heval99/Heval-Morphe-Patches"
 #################################################
-# Patch Truecaller Arm64-v8a
-get_patches_key "truecaller-heval99"
-detect_version "com.truecaller"
-get_apk "com.truecaller" "truecaller-arm64-v8a" "bundle" "arm64-v8a"
-patch "truecaller-arm64-v8a" "heval99"
+case "${1:-truecaller}" in
+    truecaller)
+        # Patch Truecaller Arm64-v8a
+        get_patches_key "truecaller-heval99"
+        detect_version "com.truecaller"
+        get_apk "com.truecaller" "truecaller-arm64-v8a" "bundle" "arm64-v8a"
+        patch "truecaller-arm64-v8a" "heval99"
+        ;;
+    shazam)
+        # Patch Shazam (Arm64-v8a)
+        get_patches_key "shazam-heval99"
+        detect_version "com.shazam.android"
+        get_apk "com.shazam.android" "shazam-arm64-v8a" "bundle" "arm64-v8a"
+        patch "shazam-arm64-v8a" "heval99"
+        ;;
+    fx-file-explorer)
+        # Patch FX File Explorer (Universal)
+        get_patches_key "fx-file-explorer-heval99"
+        detect_version "nextapp.fx"
+        get_apk "nextapp.fx" "fx-file-explorer" "apk"
+        patch "fx-file-explorer" "heval99"
+        ;;
+    *)
+        red_log "[-] Unknown build: $1"
+        exit 1
+        ;;
+esac

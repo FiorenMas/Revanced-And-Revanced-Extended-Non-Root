@@ -128,6 +128,10 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=nova-launcher",
 			"example_url": "https://www.apkmirror.com/apk/instabridge-sweden-ab/nova-launcher/nova-launcher-87300-8-7-3-release/"
 		},
+		"com.ticktick.task": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=ticktick-to-do-list-with-reminder-day-planner",
+			"example_url": "https://www.apkmirror.com/apk/ticktick-limited/ticktick-to-do-list-with-reminder-day-planner/ticktickto-do-list-calendar-8-3-1-1-release/"
+		},
 		"com.truecaller": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=truecaller-caller-id-block",
 			"example_url": "https://www.apkmirror.com/apk/true-software-scandinavia-ab/truecaller-caller-id-block/truecaller-trusted-caller-id-26-17-6-release/",

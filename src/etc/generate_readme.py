@@ -37,6 +37,7 @@ APP_BADGES = {
     'twitter': 'Twitter-%231DA1F2.svg?style=for-the-badge&logo=x&logoColor=white',
     'instagram': 'Instagram-%23E4405F.svg?style=for-the-badge&logo=Instagram&logoColor=white',
     'threads': 'Threads-000000?style=for-the-badge&logo=Threads&logoColor=white',
+    'ticktick': 'TickTick-4772FA?style=for-the-badge&logo=ticktick&logoColor=white',
     'tiktok': 'TikTok-%23000000.svg?style=for-the-badge&logo=TikTok&logoColor=white',
     'twitch': 'Twitch-%239146FF.svg?style=for-the-badge&logo=Twitch&logoColor=white',
     'reddit': 'Reddit-%23FF4500.svg?style=for-the-badge&logo=Reddit&logoColor=white',

@@ -88,6 +88,7 @@ Download
 [![Tasker](https://img.shields.io/badge/Tasker-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNyAzaDEwdjE4SDd6TTkgMTJsMiAyIDQtNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#tasker)
 [![Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](#telegram)
 [![TeraBox](https://img.shields.io/badge/TeraBox-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNiAxOWgxMmE0IDQgMCAwIDAgMS04IDcgNyAwIDAgMC0xMy0yIDUgNSAwIDAgMCAwIDEwek0xMiAxNVY5TTkgMTJsMy0zIDMgMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#terabox)
+[![TickTick](https://img.shields.io/badge/TickTick-4772FA?style=for-the-badge&logo=ticktick&logoColor=white)](#ticktick)
 [![TikTok](https://img.shields.io/badge/TikTok-%23000000.svg?style=for-the-badge&logo=TikTok&logoColor=white)](#tiktok)
 [![TikTok Asia](https://img.shields.io/badge/TikTok_Asia-000000?style=for-the-badge&logo=tiktok&logoColor=white)](#tiktok-asia)
 [![Truecaller](https://img.shields.io/badge/Truecaller-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDVsMiA1LTMgMnEyIDQgNiA1bDItMyA1IDJ2NUMxMSAyMiAyIDEzIDQgNHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#truecaller)
@@ -1324,6 +1325,19 @@ Web version:
 
 ---
 
+### [TickTick:](https://play.google.com/store/apps/details?id=com.ticktick.task)
+
+#### [BadFella:](https://github.com/XBadFellaX/BadFella-Patches)
+
+<table>
+  <tr>
+    <td><a href="../../releases/download/all/ticktick-arm64-v8a-badfella.apk">Arm64-v8a</a></td>
+    <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22fb9a586fc57b%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22ticktick-badfella%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aticktick%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-badfella%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22ticktick-badfella%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
+  </tr>
+</table>
+
+---
+
 ### [TikTok:](https://play.google.com/store/apps/details?id=com.zhiliaoapp.musically)
 
 #### [gnadgnaoh:](https://github.com/gnadgnaoh/SexAlloy/)
@@ -1849,6 +1863,13 @@ Web version:
   <summary>MightyMich (mich111discord)</summary>
 
 [Patches](https://github.com/mich111discord/MightyMichs-Patches) - [GPL-3.0](https://github.com/mich111discord/MightyMichs-Patches/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>BadFella (XBadFellaX)</summary>
+
+[Patches](https://github.com/XBadFellaX/BadFella-Patches) - [GPL-3.0](https://github.com/XBadFellaX/BadFella-Patches/blob/main/LICENSE)
 
 </details>
 

@@ -33,6 +33,7 @@ on:
           - 'hxreborn'
           - 'browzomje'
           - 'MightyMich'
+          - 'BadFella'
           - 'Venus'
           - 'Bettercord'
           - 'rushiranpise'
@@ -470,6 +471,26 @@ jobs:
       - name: Releasing APK files
         id: release-mightymich
         if: steps.check-gh-mightymich.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_badfella:
+    name: Patch BadFella
+    if: ${{ github.event.inputs.org == 'BadFella' || inputs.org == 'BadFella' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-badfella
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-badfella
+        if: steps.check-gh-badfella.outputs.internet_error == '0'
+        run: bash src/build/badfella.sh
+      - name: Releasing APK files
+        id: release-badfella
+        if: steps.check-gh-badfella.outputs.internet_error == '0'
         uses: ./.github/actions/release
   patch_venus:
     name: Patch Venus

@@ -25,7 +25,11 @@ jobs:
       - name: Check new patch Morphe Beta
         id: check-morphe-beta
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh MorpheApp/morphe-patches prerelease youtube-beta-morphe.apk
+        run: >-
+          bash src/etc/ci.sh MorpheApp/morphe-patches patch-beta youtube-beta-morphe.apk
+          reddit-beta-morphe.apk reddit-arm64-v8a-beta-morphe.apk youtube-music-beta-arm64-v8a-morphe.apk
+          youtube-beta-arm64-v8a-morphe.apk youtube-beta-armeabi-v7a-morphe.apk youtube-beta-x86_64-morphe.apk
+          youtube-beta-x86-morphe.apk
       - name: Check new patch Reseam
         id: check-reseam
         if: steps.check-gh.outputs.internet_error == '0'
@@ -33,7 +37,14 @@ jobs:
       - name: Check new patch Reseam Beta
         id: check-reseam-beta
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh Reseam/patches patch-beta youtube-beta-reseam.apk
+        run: >-
+          bash src/etc/ci.sh Reseam/patches patch-beta youtube-beta-reseam.apk
+          youtube-music-arm64-v8a-beta-reseam.apk reddit-beta-reseam.apk reddit-arm64-v8a-beta-reseam.apk
+          twitter-beta-reseam.apk tiktok-beta-reseam.apk instagram-arm64-v8a-beta-reseam.apk
+          twitch-beta-reseam.apk twitch-arm64-v8a-beta-reseam.apk discord-beta-reseam.apk
+          pinterest-beta-reseam.apk threads-arm64-v8a-beta-reseam.apk telegram-beta-reseam.apk
+          youtube-arm64-v8a-beta-reseam.apk youtube-armeabi-v7a-beta-reseam.apk youtube-x86_64-beta-reseam.apk
+          youtube-x86-beta-reseam.apk
       - name: Check new patch RVX lavinhoque33 YouTube
         id: check-lavinhoque33-youtube
         if: steps.check-gh.outputs.internet_error == '0'
@@ -41,7 +52,10 @@ jobs:
       - name: Check new patch RVX lavinhoque33 YouTube Beta
         id: check-lavinhoque33-youtube-beta
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh lavinhoque33/revanced-patches patch-beta youtube-beta-lavinhoque33.apk
+        run: >-
+          bash src/etc/ci.sh lavinhoque33/revanced-patches patch-beta youtube-beta-lavinhoque33.apk
+          youtube-arm64-v8a-beta-lavinhoque33.apk youtube-armeabi-v7a-beta-lavinhoque33.apk
+          youtube-x86_64-beta-lavinhoque33.apk youtube-x86-beta-lavinhoque33.apk
       - name: Check new patch RVX lavinhoque33 YouTube Music
         id: check-lavinhoque33-youtube-music
         if: steps.check-gh.outputs.internet_error == '0'
@@ -57,7 +71,12 @@ jobs:
       - name: Check new patch Revanced Extended forked by Anddea Beta Version
         id: check-rve-anddea-beta
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh anddea/revanced-patches prerelease youtube-beta-anddea.apk
+        run: >-
+          bash src/etc/ci.sh anddea/revanced-patches patch-beta youtube-beta-anddea.apk
+          youtube-music-beta-arm64-v8a-anddea.apk youtube-music-beta-armeabi-v7a-anddea.apk
+          youtube-music-beta-x86_64-anddea.apk youtube-music-beta-x86-anddea.apk
+          youtube-beta-arm64-v8a-anddea.apk youtube-beta-armeabi-v7a-anddea.apk youtube-beta-x86_64-anddea.apk
+          youtube-beta-x86-anddea.apk
       - name: Check new patch Twitter Piko Stable
         id: check-twitter-piko-stable
         if: steps.check-gh.outputs.internet_error == '0'
@@ -65,7 +84,9 @@ jobs:
       - name: Check new patch Twitter Piko Beta
         id: check-twitter-piko-beta
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh crimera/piko prerelease twitter-beta-piko.apk
+        run: >-
+          bash src/etc/ci.sh crimera/piko patch-beta twitter-beta-piko.apk
+          instagram-beta-arm64-v8a-piko.apk
       - name: Check new patch DeReVanced
         id: check-derv
         if: steps.check-gh.outputs.internet_error == '0'
@@ -73,7 +94,14 @@ jobs:
       - name: Check new patch DeReVanced Beta
         id: check-derv-beta
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh RookieEnough/De-ReVanced patch-beta gg-photos-arm64-v8a-beta-derevanced.apk
+        run: >-
+          bash src/etc/ci.sh RookieEnough/De-ReVanced patch-beta gg-photos-arm64-v8a-beta-derevanced.apk
+          messenger-arm64-v8a-beta-derevanced.apk facebook-arm64-v8a-beta-derevanced.apk
+          pixiv-beta-derevanced.apk twitch-beta-derevanced.apk twitch-arm64-v8a-beta-derevanced.apk
+          tumblr-beta-derevanced.apk tumblr-arm64-v8a-beta-derevanced.apk soundcloud-beta-derevanced.apk
+          soundcloud-arm64-v8a-beta-derevanced.apk rar-beta-derevanced.apk photomath-beta-derevanced.apk
+          protonmail-beta-derevanced.apk threads-arm64-v8a-beta-derevanced.apk viber-beta-derevanced.apk
+          google-recorder-beta-derevanced.apk tiktok-beta-derevanced.apk tiktok-asia-beta-derevanced.apk
       - name: Check new patch HushFacebook
         id: check-hushfacebook
         if: steps.check-gh.outputs.internet_error == '0'
@@ -93,7 +121,9 @@ jobs:
       - name: Check new patch bufferk Beta
         id: check-bufferk-beta
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh bufferk/morphe-patches patch-beta brave-browser-arm64-v8a-beta-bufferk.apk
+        run: >-
+          bash src/etc/ci.sh bufferk/morphe-patches patch-beta brave-browser-arm64-v8a-beta-bufferk.apk
+          truecaller-arm64-v8a-beta-bufferk.apk
       - name: Check new patch heval99
         id: check-heval99
         if: steps.check-gh.outputs.internet_error == '0'
@@ -109,7 +139,9 @@ jobs:
       - name: Check new patch arandomhooman Beta
         id: check-arandomhooman-beta
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh arandomhooman/hoomans-morphe-patches patch-beta twitch-beta-arandomhooman.apk
+        run: >-
+          bash src/etc/ci.sh arandomhooman/hoomans-morphe-patches patch-beta twitch-beta-arandomhooman.apk
+          tumblr-beta-arandomhooman.apk battery-guru-beta-arandomhooman.apk
       - name: Check new patch rushiranpise
         id: check-rushiranpise
         if: steps.check-gh.outputs.internet_error == '0'
@@ -117,7 +149,10 @@ jobs:
       - name: Check new patch rushiranpise Beta
         id: check-rushiranpise-beta
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh rushiranpise/morphe-patches patch-beta adguard-beta-rushiranpise.apk
+        run: >-
+          bash src/etc/ci.sh rushiranpise/morphe-patches patch-beta adguard-beta-rushiranpise.apk
+          waze-beta-rushiranpise.apk psiphon-beta-rushiranpise.apk protonvpn-beta-rushiranpise.apk
+          windscribe-beta-rushiranpise.apk amazon-shopping-beta-rushiranpise.apk
       - name: Check new patch icysymmetra
         id: check-icysymmetra
         if: steps.check-gh.outputs.internet_error == '0'

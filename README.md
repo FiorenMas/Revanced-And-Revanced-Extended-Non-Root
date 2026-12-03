@@ -41,6 +41,8 @@ Download
 > [!IMPORTANT]
 > Beta versions may use dev patches, not beta APK files. For the providers with new separate Beta builds, Beta uses the newest published patch release (stable or pre-release), while Stable uses only published stable patches. New Stable and Beta downloads may not be available until their first successful build. Beta versions have the same package name as Stable versions, so installing them will overwrite the Stable version.
 >
+> Scheduled Beta builds check all configured APK variants, including architecture-specific files, so a missing Beta download can be rebuilt even when another variant is already up to date. This does not re-enable discontinued or disabled patch sources.
+>
 > Licenses are owned by their respective creators. If you like any modded app, please support the developer who developed it.
 > 
 ---

@@ -3,7 +3,7 @@
 source ./src/build/utils.sh
 # Download requirements
 morphe_dl(){
-	dl_gh "morphe-patches" "MorpheApp" "prerelease"
+	PATCH_CHANNEL=beta dl_patch_release "MorpheApp/morphe-patches"
 	dl_gh "morphe-desktop" "MorpheApp" "latest"
 }
 1() {
@@ -15,6 +15,7 @@ morphe_dl(){
 	patch "youtube-beta" "morphe"
 	# Remove unused architectures
 	for i in {0..3}; do
+		get_patches_key "youtube-morphe"
 		split_arch "youtube-beta" "morphe"
 	done
 	# Patch Youtube Arm64-v8a

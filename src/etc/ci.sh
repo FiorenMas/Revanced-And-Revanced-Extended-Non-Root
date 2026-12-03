@@ -33,12 +33,13 @@ checker(){
 }
 # The new channels compare their own APK assets in the shared output release.
 check_patch_channel() {
-    local channel=${2#patch-} release assets date1 date2= release_id published_at
-    release=$(patch_release "$1" "$channel") || { echo "No $channel release for $1; skipping"; return 1; }
+    local repo=$1 channel=${2#patch-} release assets date1 pending release_id published_at
+    shift 2
+    release=$(patch_release "$repo" "$channel") || { echo "No $channel release for $repo; skipping"; return 1; }
     assets=$(patch_assets "$channel" <<< "$release") || return 1
     date1=$(jq -r '[.[].updated_at | select(. != null)] | max // empty' <<< "$assets") || return 1
     if [ -z "$date1" ]; then
-        echo "No patch asset for $1 ($channel); skipping"
+        echo "No patch asset for $repo ($channel); skipping"
         return 1
     fi
     published_at=$(jq -r '.published_at' <<< "$release") || return 1
@@ -49,15 +50,20 @@ check_patch_channel() {
         add | [.[] | select(.tag_name == "all" and .draft == false) | .id] | first // empty
     ') || { echo "Cannot check output release; skipping"; return 1; }
     if [ -n "$release_id" ]; then
-        date2=$(set -o pipefail; gh api --paginate "repos/$repository/releases/$release_id/assets?per_page=100" | jq -sr --arg apk "$3" '
-            add | [.[] | select(.name == $apk) | .updated_at | select(. != null)] | max // empty
-        ') || { echo "Cannot check output assets; skipping"; return 1; }
+        pending=$(set -o pipefail; gh api --paginate "repos/$repository/releases/$release_id/assets?per_page=100" | jq -sr --arg date "$date1" '
+            add as $assets | $ARGS.positional[] as $apk
+            | ([$assets[] | select(.name == $apk) | .updated_at | select(. != null)] | max // "") as $updated
+            | select($updated < $date) | $apk
+        ' --args "$@") || { echo "Cannot check output assets; skipping"; return 1; }
+    else
+        pending=$(printf '%s\n' "$@")
     fi
-    if [[ -z "$date2" || "$date1" > "$date2" ]]; then
-        echo "New $channel patch for $1; building $3"
+    if [ -n "$pending" ]; then
+        echo "Missing or outdated $channel APKs for $repo:"
+        printf '%s\n' "$pending"
         return 0
     fi
-    echo "No newer $channel patch for $3"
+    echo "All requested $channel APKs for $repo are up to date"
     return 1
 }
 

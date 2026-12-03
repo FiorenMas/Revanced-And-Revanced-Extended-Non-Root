@@ -182,7 +182,8 @@
 		},
 		"nextapp.fx": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=fx-file-explorer",
-			"example_url": "https://www.apkmirror.com/apk/nextapp-inc/fx-file-explorer/fx-file-explorer-9-1-0-0-release/"
+			"example_url": "https://www.apkmirror.com/apk/nextapp-inc/fx-file-explorer/fx-file-explorer-9-1-0-0-release/",
+			"example_url2": "https://www.apkmirror.com/apk/nextapp-inc/fx-file-explorer/fx-file-explorer-9-1-0-8-release/"
 		},
 		"org.telegram.messenger": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=telegram",

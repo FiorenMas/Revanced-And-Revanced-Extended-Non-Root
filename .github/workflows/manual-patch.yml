@@ -350,6 +350,10 @@ jobs:
   patch_heval99:
     name: Patch heval99
     if: ${{ github.event.inputs.org == 'heval99' || inputs.org == 'heval99' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [truecaller, fx-file-explorer]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -362,7 +366,7 @@ jobs:
       - name: Patch apk
         id: patch-heval99
         if: steps.check-gh-heval99.outputs.internet_error == '0'
-        run: bash src/build/heval99.sh
+        run: bash src/build/heval99.sh ${{ matrix.app }}
       - name: Releasing APK files
         id: release-heval99
         if: steps.check-gh-heval99.outputs.internet_error == '0'

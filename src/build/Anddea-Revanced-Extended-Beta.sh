@@ -5,7 +5,7 @@ source src/build/utils.sh
 
 anddea_dl(){
 	dl_gh "revanced-patches" "anddea" "prerelease"
-	dl_gh "morphe-desktop" "MorpheApp" "latest"
+	dl_gh "reseam" "Reseam" "latest"
 }
 
 1() {

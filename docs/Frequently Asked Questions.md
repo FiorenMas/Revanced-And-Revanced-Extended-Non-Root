@@ -25,6 +25,8 @@ Follow these steps to run the workflow for Manual Patch apps!
 
 For YouTube and YouTube Music using lavinhoque33's ReVanced Extended patches, select `RVX-lavinhoque33` in the `1. Manual Patch` workflow.
 
+For AliExpress using hxreborn's Morphe patches, select `hxreborn` in the `1. Manual Patch` workflow.
+
 And then go to Readme click download your patched apps!
 
 ---
@@ -33,10 +35,13 @@ And then go to Readme click download your patched apps!
 
 You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/`. It contains a lot of folders that are named after the apps you’re patching. Each folder has two files: exclude-patches and include-patches. Edit these files with the patches you like, putting one patch per line, following the patches list here:
 
+* For AliExpress using hxreborn: https://github.com/hxreborn/morphe-patches
 * For Revanced: https://github.com/revanced/revanced-patches
 * For Revanced Extended: https://github.com/inotia00/revanced-patches/tree/revanced-extended
 * For Revanced Extended forked by lavinhoque33: https://github.com/lavinhoque33/revanced-patches
 * For Revanced Extended Android 6 & 7: https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended
+
+For AliExpress, use [aliexpress-hxreborn](../src/patches/aliexpress-hxreborn).
 
 For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavinhoque33) and [youtube-music-lavinhoque33](../src/patches/youtube-music-lavinhoque33). Keep `GmsCore support` enabled for non-root installations.
 
@@ -45,6 +50,8 @@ For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavin
 ### Q: I want to use a custom file options.json. How can I do it?
 
 You should open the folder [Revanced-And-Revanced-Extended-Non-Root/src/options/](../src/options). It contains files revanced-extended.json, anddea.json... edit those file the same as you would options.json
+
+For AliExpress, use [hxreborn.json](../src/options/hxreborn.json).
 
 For lavinhoque33 builds, use [lavinhoque33.json](../src/options/lavinhoque33.json).
 
@@ -61,6 +68,8 @@ Example Youtube apps include patches:
 ### Q: I am facing errors using your apps, what do I do?
 
 I’m so sorry about this, but my repository only patches apps from “scripts” by other devs. I can’t fix errors when apps face errors, so if you get errors, please make an issue in [Revanced](https://github.com/revanced/revanced-patches), [Revanced Extended](https://github.com/inotia00/revanced-patches/tree/revanced-extended) or [Revanced Extended Android 6 & 7](https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended) repositories.
+
+For issues with hxreborn patches, use the [hxreborn patch issue tracker](https://github.com/hxreborn/morphe-patches/issues).
 
 For issues with lavinhoque33 patches, use the [lavinhoque33 patch issue tracker](https://github.com/lavinhoque33/revanced-patches/issues).
 

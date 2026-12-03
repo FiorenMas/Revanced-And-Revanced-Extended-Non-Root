@@ -85,6 +85,10 @@ jobs:
         id: check-docbt
         if: steps.check-gh.outputs.internet_error == '0'
         run: bash src/etc/ci.sh docbt/patched-up latest googlenews-docbt.apk
+      - name: Check new patch hxreborn
+        id: check-hxreborn
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh hxreborn/morphe-patches latest aliexpress-hxreborn.apk
       - name: Check new patch browzomje
         id: check-browzomje
         if: steps.check-gh.outputs.internet_error == '0'
@@ -118,6 +122,7 @@ jobs:
       check_arandomhooman: ${{ steps.check-arandomhooman.outputs.new_patch }}
       check_rushiranpise: ${{ steps.check-rushiranpise.outputs.new_patch }}
       check_icysymmetra: ${{ steps.check-icysymmetra.outputs.new_patch }}
+      check_hxreborn: ${{ steps.check-hxreborn.outputs.new_patch }}
       check_browzomje: ${{ steps.check-browzomje.outputs.new_patch }}
       check_venus: ${{ steps.check-venus.outputs.new_patch }}
       check_bettercord: ${{ steps.check-bettercord.outputs.new_patch }}
@@ -244,6 +249,14 @@ jobs:
     secrets: inherit
     with:
       org: "icysymmetra"
+  Patch-hxreborn:
+    name: Patch hxreborn
+    needs: check
+    if: ${{ needs.check.outputs.check_hxreborn == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "hxreborn"
   Patch-browzomje:
     name: Patch browzomje
     needs: check

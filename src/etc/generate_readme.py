@@ -51,6 +51,7 @@ APP_BADGES = {
     'prime-video': icon_badge('Amazon Prime', 'M3 4h18v16H3zM10 8l6 4-6 4z', '0F79AF'),
     'telegram': 'Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white',
     'adguard': 'Adguard-387D44?style=for-the-badge&logo=adguard&logoColor=white',
+    'aliexpress': icon_badge('AliExpress', 'M3 4h2l3 11h11l2-8H6M9 20h.1M18 20h.1', 'FF4747'),
     'amazon-shopping': icon_badge('Amazon Shopping', 'M3 4h2l3 11h11l2-8H6M9 20h.1M18 20h.1'),
     'battery-guru': icon_badge('Battery Guru', 'M2 6h18v12H2zM22 10v4M12 8l-3 4h5l-3 4'),
     'brave-browser': 'Brave_Browser-FB542B?style=for-the-badge&logo=brave&logoColor=white',

@@ -31,6 +31,8 @@ For Truecaller using Heval Morphe Patches, select `heval99` in the `1. Manual Pa
 
 For WhatsApp using MightyMich patches, select `MightyMich` in the `1. Manual Patch` workflow.
 
+For Smart Life using amfakh patches, select `amfakh` in the `1. Manual Patch` workflow.
+
 And then go to Readme click download your patched apps!
 
 ---
@@ -51,6 +53,8 @@ For Truecaller using Heval Morphe Patches, use [truecaller-heval99](../src/patch
 
 For WhatsApp, use [whatsapp-mightymich](../src/patches/whatsapp-mightymich). The default patch selection is provided by [MightyMich](https://github.com/mich111discord/MightyMichs-Patches).
 
+For Smart Life, use [smart-life-amfakh](../src/patches/smart-life-amfakh). Keep the default patches unless you need to customize them; see the [patch list](https://github.com/amfakh/fakh-patches/blob/main/apps/smartlife/README.md).
+
 For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavinhoque33) and [youtube-music-lavinhoque33](../src/patches/youtube-music-lavinhoque33). Keep `GmsCore support` enabled for non-root installations.
 
 ---
@@ -64,6 +68,8 @@ For AliExpress, use [hxreborn.json](../src/options/hxreborn.json).
 For Truecaller using Heval Morphe Patches, use [heval99.json](../src/options/heval99.json).
 
 For WhatsApp, use [mightymich.json](../src/options/mightymich.json).
+
+For Smart Life, use [amfakh.json](../src/options/amfakh.json).
 
 For lavinhoque33 builds, use [lavinhoque33.json](../src/options/lavinhoque33.json).
 
@@ -86,6 +92,8 @@ For issues with hxreborn patches, use the [hxreborn patch issue tracker](https:/
 For issues with Heval Morphe Patches, use the [heval99 patch issue tracker](https://github.com/heval99/Heval-Morphe-Patches/issues).
 
 For issues with MightyMich patches, use the [MightyMich patch issue tracker](https://github.com/mich111discord/MightyMichs-Patches/issues).
+
+For issues with amfakh patches, use the [fakh-patches issue tracker](https://github.com/amfakh/fakh-patches/issues).
 
 For issues with lavinhoque33 patches, use the [lavinhoque33 patch issue tracker](https://github.com/lavinhoque33/revanced-patches/issues).
 

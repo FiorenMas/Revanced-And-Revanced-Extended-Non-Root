@@ -68,6 +68,7 @@ APP_BADGES = {
     'proton-vpn': 'Proton_VPN-6D4AFF?style=for-the-badge&logo=protonvpn&logoColor=white',
     'psiphon': icon_badge('Psiphon', 'M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM8 12l3 3 5-6'),
     'rar': icon_badge('RAR', 'M4 3h16v18H4zM12 3v3h2v3h-2v3h2v3h-2v3'),
+    'smart-life': icon_badge('Smart Life', 'M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6', 'FF5A1F'),
     'smart-launcher': icon_badge('Smart Launcher', 'M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5'),
     'solid-explorer-file-manager': icon_badge('Solid Explorer File Manager', 'M2 5h8l2 3h10l-3 12H2zM2 11h19'),
     'strava': 'Strava-FC5200?style=for-the-badge&logo=strava&logoColor=white',

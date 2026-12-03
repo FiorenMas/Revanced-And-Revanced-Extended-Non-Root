@@ -89,6 +89,10 @@ jobs:
         id: check-docbt
         if: steps.check-gh.outputs.internet_error == '0'
         run: bash src/etc/ci.sh docbt/patched-up latest googlenews-docbt.apk
+      - name: Check new patch amfakh
+        id: check-amfakh
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh amfakh/fakh-patches latest smart-life-amfakh.apk
       - name: Check new patch hxreborn
         id: check-hxreborn
         if: steps.check-gh.outputs.internet_error == '0'
@@ -131,6 +135,7 @@ jobs:
       check_arandomhooman: ${{ steps.check-arandomhooman.outputs.new_patch }}
       check_rushiranpise: ${{ steps.check-rushiranpise.outputs.new_patch }}
       check_icysymmetra: ${{ steps.check-icysymmetra.outputs.new_patch }}
+      check_amfakh: ${{ steps.check-amfakh.outputs.new_patch }}
       check_hxreborn: ${{ steps.check-hxreborn.outputs.new_patch }}
       check_browzomje: ${{ steps.check-browzomje.outputs.new_patch }}
       check_mightymich: ${{ steps.check-mightymich.outputs.new_patch }}
@@ -267,6 +272,14 @@ jobs:
     secrets: inherit
     with:
       org: "icysymmetra"
+  Patch-amfakh:
+    name: Patch amfakh
+    needs: check
+    if: ${{ needs.check.outputs.check_amfakh == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "amfakh"
   Patch-hxreborn:
     name: Patch hxreborn
     needs: check

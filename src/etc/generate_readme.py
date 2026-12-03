@@ -76,6 +76,7 @@ APP_BADGES = {
     'tiktok-asia': 'TikTok_Asia-000000?style=for-the-badge&logo=tiktok&logoColor=white',
     'truecaller': icon_badge('Truecaller', 'M4 4h5l2 5-3 2q2 4 6 5l2-3 5 2v5C11 22 2 13 4 4z'),
     'waze': 'Waze-33CCFF?style=for-the-badge&logo=waze&logoColor=black',
+    'whatsapp': 'WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white',
     'windscribe': icon_badge('Windscribe', 'M3 7h12a2 2 0 1 0-2-2M3 12h17a2 2 0 1 1-2 2M3 17h11a2 2 0 1 1-2 2'),
     'wps-office': icon_badge('WPS Office', 'M5 3h9l5 5v13H5zM14 3v5h5M8 12h8M8 16h8'),
     'zalo': 'Zalo-0068FF?style=for-the-badge&logo=zalo&logoColor=white',

@@ -155,6 +155,11 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=waze-gps-maps-traffic-alerts-live-navigation",
 			"example_url": "https://www.apkmirror.com/apk/waze/waze-gps-maps-traffic-alerts-live-navigation/waze-navigation-live-traffic-5-21-0-0-release/"
 		},
+		"com.whatsapp": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=whatsapp-messenger",
+			"example_url": "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-2-26-46-82-release/",
+			"example_url2": "https://www.apkmirror.com/apk/whatsapp-inc/whatsapp-messenger/whatsapp-messenger-2-26-46-82-release/"
+		},
 		"com.windscribe.vpn": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=windscribe-vpn",
 			"example_url": "https://www.apkmirror.com/apk/windscribe/windscribe-vpn/windscribe-fast-secure-vpn-4-1-2274-release/"

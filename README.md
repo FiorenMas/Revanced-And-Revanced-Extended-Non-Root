@@ -96,6 +96,7 @@ Download
 [![Twitter](https://img.shields.io/badge/Twitter-%231DA1F2.svg?style=for-the-badge&logo=x&logoColor=white)](#twitter)
 [![Viber](https://img.shields.io/badge/Viber-8B66A9?style=for-the-badge&logo=viber&logoColor=white)](#viber)
 [![Waze](https://img.shields.io/badge/Waze-33CCFF?style=for-the-badge&logo=waze&logoColor=black)](#waze)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](#whatsapp)
 [![Windscribe](https://img.shields.io/badge/Windscribe-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyA3aDEyYTIgMiAwIDEgMC0yLTJNMyAxMmgxN2EyIDIgMCAxIDEtMiAyTTMgMTdoMTFhMiAyIDAgMSAxLTIgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#windscribe)
 [![WPS Office](https://img.shields.io/badge/WPS%20Office-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNSAzaDlsNSA1djEzSDV6TTE0IDN2NWg1TTggMTJoOE04IDE2aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#wps-office)
 [![Zalo](https://img.shields.io/badge/Zalo-0068FF?style=for-the-badge&logo=zalo&logoColor=white)](#zalo)
@@ -1610,6 +1611,23 @@ Web version:
 
 ---
 
+### [WhatsApp:](https://play.google.com/store/apps/details?id=com.whatsapp)
+
+#### [MightyMich:](https://github.com/mich111discord/MightyMichs-Patches)
+
+<table>
+  <tr>
+    <td><a href="../../releases/download/all/whatsapp-arm64-v8a-mightymich.apk">Arm64-v8a</a></td>
+    <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22e5f1838661e6%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22whatsapp-mightymich%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Awhatsapp%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-mightymich%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22whatsapp-mightymich%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
+  </tr>
+</table>
+
+> [!WARNING]
+> Modified WhatsApp clients may cause account restrictions or bans. Back up your chats before changing clients. See the [patch author's warning](https://github.com/mich111discord/MightyMichs-Patches/blob/main/patches/src/main/kotlin/mightymich/morphe/patches/com.whatsapp/README_GUI.md).
+> The download becomes available after the first successful build.
+
+---
+
 ### [Windscribe:](https://play.google.com/store/apps/details?id=com.windscribe.vpn)
 
 #### [rushiranpise:](https://github.com/rushiranpise/morphe-patches)
@@ -1824,6 +1842,13 @@ Web version:
   <summary>heval99</summary>
 
 [Patches](https://github.com/heval99/Heval-Morphe-Patches) - [GPL-3.0](https://github.com/heval99/Heval-Morphe-Patches/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>MightyMich (mich111discord)</summary>
+
+[Patches](https://github.com/mich111discord/MightyMichs-Patches) - [GPL-3.0](https://github.com/mich111discord/MightyMichs-Patches/blob/main/LICENSE)
 
 </details>
 

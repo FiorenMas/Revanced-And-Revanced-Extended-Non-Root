@@ -32,6 +32,7 @@ on:
           - 'docbt'
           - 'hxreborn'
           - 'browzomje'
+          - 'MightyMich'
           - 'Venus'
           - 'Bettercord'
           - 'rushiranpise'
@@ -449,6 +450,26 @@ jobs:
       - name: Releasing APK files
         id: release-browzomje
         if: steps.check-gh-browzomje.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_mightymich:
+    name: Patch MightyMich
+    if: ${{ github.event.inputs.org == 'MightyMich' || inputs.org == 'MightyMich' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-mightymich
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-mightymich
+        if: steps.check-gh-mightymich.outputs.internet_error == '0'
+        run: bash src/build/mightymich.sh
+      - name: Releasing APK files
+        id: release-mightymich
+        if: steps.check-gh-mightymich.outputs.internet_error == '0'
         uses: ./.github/actions/release
   patch_venus:
     name: Patch Venus

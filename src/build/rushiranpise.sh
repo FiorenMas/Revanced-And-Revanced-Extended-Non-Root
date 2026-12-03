@@ -51,6 +51,20 @@ rushiranpise_dl(){
 	#get_apk "com.dubox.drive" "terabox" "bundle"
 	#patch "terabox" "rushiranpise"
 }
+5() {
+	rushiranpise_dl
+	# Patch Adobe Acrobat
+	get_patches_key "adobe-acrobat-rushiranpise"
+	detect_version "com.adobe.reader"
+	local acrobat_version="$version"
+	if ! get_apk "com.adobe.reader" "adobe-acrobat" "bundle" "arm64-v8a"; then
+		# APKMirror may group full version names under a shorter release title.
+		version="${acrobat_version%.*}"
+		get_apk "com.adobe.reader" "adobe-acrobat" "bundle" "arm64-v8a"
+	fi
+	version="$acrobat_version"
+	patch "adobe-acrobat" "rushiranpise"
+}
 case "$1" in
     1)
         1
@@ -63,5 +77,8 @@ case "$1" in
         ;;
     4)
         4
+        ;;
+    5)
+        5
         ;;
 esac

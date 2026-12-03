@@ -178,7 +178,77 @@ jobs:
         id: check-Revanced-Experiments
         if: steps.check-gh.outputs.internet_error == '0'
         run: bash src/etc/ci.sh Aunali321/ReVancedExperiments latest telegram-revanced-experiments.apk
+      - name: Check new patch TickTick (badfella)
+        id: check-ticktick-badfella
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh XBadFellaX/BadFella-Patches patch-stable ticktick-arm64-v8a-badfella.apk
+      - name: Check new patch TickTick (badfella) Beta
+        id: check-ticktick-badfella-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh XBadFellaX/BadFella-Patches patch-beta ticktick-arm64-v8a-beta-badfella.apk
+      - name: Check new patch Adobe Acrobat (rushiranpise)
+        id: check-adobe-acrobat-rushiranpise
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh rushiranpise/morphe-patches patch-stable adobe-acrobat-rushiranpise.apk
+      - name: Check new patch Adobe Acrobat (rushiranpise) Beta
+        id: check-adobe-acrobat-rushiranpise-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh rushiranpise/morphe-patches patch-beta adobe-acrobat-beta-rushiranpise.apk
+      - name: Check new patch Network Analyzer (hxreborn)
+        id: check-network-analyzer-hxreborn
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh hxreborn/morphe-patches patch-stable network-analyzer-hxreborn.apk
+      - name: Check new patch Network Analyzer (hxreborn) Beta
+        id: check-network-analyzer-hxreborn-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh hxreborn/morphe-patches patch-beta network-analyzer-beta-hxreborn.apk
+      - name: Check new patch Shazam (heval99)
+        id: check-shazam-heval99
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches patch-stable shazam-arm64-v8a-heval99.apk
+      - name: Check new patch Shazam (heval99) Beta
+        id: check-shazam-heval99-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches patch-beta shazam-arm64-v8a-beta-heval99.apk
+      - name: Check new patch FX File Explorer (heval99)
+        id: check-fx-file-explorer-heval99
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches patch-stable fx-file-explorer-heval99.apk
+      - name: Check new patch FX File Explorer (heval99) Beta
+        id: check-fx-file-explorer-heval99-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches patch-beta fx-file-explorer-beta-heval99.apk
+      - name: Check new patch Flightradar24 (jagjordi)
+        id: check-flightradar24-jagjordi
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh jagjordi/morphe-patches patch-stable flightradar24-arm64-v8a-jagjordi.apk
+      - name: Check new patch Flightradar24 (jagjordi) Beta
+        id: check-flightradar24-jagjordi-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh jagjordi/morphe-patches patch-beta flightradar24-arm64-v8a-beta-jagjordi.apk
+      - name: Check new patch Smart Life (amfakh)
+        id: check-smart-life-amfakh
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh amfakh/fakh-patches patch-stable smart-life-amfakh.apk
+      - name: Check new patch Smart Life (amfakh) Beta
+        id: check-smart-life-amfakh-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh amfakh/fakh-patches patch-beta smart-life-beta-amfakh.apk
     outputs:
+      check_ticktick_badfella: ${{ steps.check-ticktick-badfella.outputs.new_patch }}
+      check_ticktick_badfella_beta: ${{ steps.check-ticktick-badfella-beta.outputs.new_patch }}
+      check_adobe_acrobat_rushiranpise: ${{ steps.check-adobe-acrobat-rushiranpise.outputs.new_patch }}
+      check_adobe_acrobat_rushiranpise_beta: ${{ steps.check-adobe-acrobat-rushiranpise-beta.outputs.new_patch }}
+      check_network_analyzer_hxreborn: ${{ steps.check-network-analyzer-hxreborn.outputs.new_patch }}
+      check_network_analyzer_hxreborn_beta: ${{ steps.check-network-analyzer-hxreborn-beta.outputs.new_patch }}
+      check_shazam_heval99: ${{ steps.check-shazam-heval99.outputs.new_patch }}
+      check_shazam_heval99_beta: ${{ steps.check-shazam-heval99-beta.outputs.new_patch }}
+      check_fx_file_explorer_heval99: ${{ steps.check-fx-file-explorer-heval99.outputs.new_patch }}
+      check_fx_file_explorer_heval99_beta: ${{ steps.check-fx-file-explorer-heval99-beta.outputs.new_patch }}
+      check_flightradar24_jagjordi: ${{ steps.check-flightradar24-jagjordi.outputs.new_patch }}
+      check_flightradar24_jagjordi_beta: ${{ steps.check-flightradar24-jagjordi-beta.outputs.new_patch }}
+      check_smart_life_amfakh: ${{ steps.check-smart-life-amfakh.outputs.new_patch }}
+      check_smart_life_amfakh_beta: ${{ steps.check-smart-life-amfakh-beta.outputs.new_patch }}
       check_morphe: ${{ steps.check-morphe.outputs.new_patch }}
       check_morphe_beta: ${{ steps.check-morphe-beta.outputs.new_patch }}
       check_reseam: ${{ steps.check-reseam.outputs.new_patch }}
@@ -359,7 +429,7 @@ jobs:
   Patch-heval99:
     name: Patch heval99
     needs: check
-    if: ${{ needs.check.outputs.check_heval99 == 1 }}
+    if: ${{ needs.check.outputs.check_heval99 == 1 || needs.check.outputs.check_shazam_heval99 == 1 || needs.check.outputs.check_fx_file_explorer_heval99 == 1 }}
     uses: ./.github/workflows/manual-patch.yml
     secrets: inherit
     with:
@@ -367,7 +437,7 @@ jobs:
   Patch-heval99-Beta:
     name: Patch heval99 Beta
     needs: check
-    if: ${{ needs.check.outputs.check_heval99_beta == 1 }}
+    if: ${{ needs.check.outputs.check_heval99_beta == 1 || needs.check.outputs.check_shazam_heval99_beta == 1 || needs.check.outputs.check_fx_file_explorer_heval99_beta == 1 }}
     uses: ./.github/workflows/manual-patch.yml
     secrets: inherit
     with:
@@ -391,7 +461,7 @@ jobs:
   Patch-rushiranpise:
     name: Patch rushiranpise
     needs: check
-    if: ${{ needs.check.outputs.check_rushiranpise == 1 }}
+    if: ${{ needs.check.outputs.check_rushiranpise == 1 || needs.check.outputs.check_adobe_acrobat_rushiranpise == 1 }}
     uses: ./.github/workflows/manual-patch.yml
     secrets: inherit
     with:
@@ -399,7 +469,7 @@ jobs:
   Patch-rushiranpise-Beta:
     name: Patch rushiranpise Beta
     needs: check
-    if: ${{ needs.check.outputs.check_rushiranpise_beta == 1 }}
+    if: ${{ needs.check.outputs.check_rushiranpise_beta == 1 || needs.check.outputs.check_adobe_acrobat_rushiranpise_beta == 1 }}
     uses: ./.github/workflows/manual-patch.yml
     secrets: inherit
     with:
@@ -423,7 +493,7 @@ jobs:
   Patch-hxreborn:
     name: Patch hxreborn
     needs: check
-    if: ${{ needs.check.outputs.check_hxreborn == 1 }}
+    if: ${{ needs.check.outputs.check_hxreborn == 1 || needs.check.outputs.check_network_analyzer_hxreborn == 1 }}
     uses: ./.github/workflows/manual-patch.yml
     secrets: inherit
     with:
@@ -431,7 +501,7 @@ jobs:
   Patch-hxreborn-Beta:
     name: Patch hxreborn Beta
     needs: check
-    if: ${{ needs.check.outputs.check_hxreborn_beta == 1 }}
+    if: ${{ needs.check.outputs.check_hxreborn_beta == 1 || needs.check.outputs.check_network_analyzer_hxreborn_beta == 1 }}
     uses: ./.github/workflows/manual-patch.yml
     secrets: inherit
     with:
@@ -524,3 +594,51 @@ jobs:
     secrets: inherit
     with:
       org: "Revanced Experiments"
+  Patch-badfella:
+    name: Patch BadFella
+    needs: check
+    if: ${{ needs.check.outputs.check_ticktick_badfella == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "BadFella"
+  Patch-badfella-Beta:
+    name: Patch BadFella Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_ticktick_badfella_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "BadFella Beta"
+  Patch-jagjordi:
+    name: Patch jagjordi
+    needs: check
+    if: ${{ needs.check.outputs.check_flightradar24_jagjordi == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "jagjordi"
+  Patch-jagjordi-Beta:
+    name: Patch jagjordi Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_flightradar24_jagjordi_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "jagjordi Beta"
+  Patch-amfakh:
+    name: Patch amfakh
+    needs: check
+    if: ${{ needs.check.outputs.check_smart_life_amfakh == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "amfakh"
+  Patch-amfakh-Beta:
+    name: Patch amfakh Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_smart_life_amfakh_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "amfakh Beta"

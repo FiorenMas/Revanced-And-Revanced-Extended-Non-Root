@@ -30,6 +30,12 @@ APP_ICON = 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
 
 
 APP_BADGES = {
+    'adobe-acrobat': icon_badge('Adobe Acrobat', 'M6 3h8l4 4v14H6zM14 3v5h4M9 16l3-6 3 6M10 14h4', 'B30B00'),
+    'flightradar24': icon_badge('Flightradar24', 'M12 2v20M2 12l10-5 10 5M7 19l5-3 5 3', 'F6C343'),
+    'network-analyzer': icon_badge('Network Analyzer', 'M12 3v6M5 15v-3h14v3M12 12v3M9 3h6v6H9zM2 15h6v6H2zM9 15h6v6H9zM16 15h6v6h-6z'),
+    'shazam': 'Shazam-0088FF?style=for-the-badge&logo=shazam&logoColor=white',
+    'smart-life': icon_badge('Smart Life', 'M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6', 'FF5A1F'),
+    'ticktick': 'TickTick-4772FA?style=for-the-badge&logo=ticktick&logoColor=white',
     'youtube': 'YouTube-%23FF0000.svg?style=for-the-badge&logo=YouTube&logoColor=white',
     'youtube-music': 'YouTube_Music-FF0000?style=for-the-badge&logo=youtubemusic&logoColor=white',
     'facebook': 'Facebook-%231877F2.svg?style=for-the-badge&logo=Facebook&logoColor=white',

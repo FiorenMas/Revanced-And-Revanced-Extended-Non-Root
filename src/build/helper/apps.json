@@ -16,6 +16,11 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=adguard",
 			"example_url": "https://www.apkmirror.com/apk/adguard-software-limited/adguard/adguard-for-android-4-12-81-release/"
 		},
+		"com.adobe.reader": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=adobe-acrobat",
+			"example_url": "https://www.apkmirror.com/apk/adobe/adobe-acrobat/adobe-acrobat-reader-edit-pdf-25-8-0-release/",
+			"example_url2": "https://www.apkmirror.com/apk/adobe/adobe-acrobat/acrobat-reader-pdf-converter-26-12-0-51787-release/"
+		},
 		"com.alibaba.aliexpresshd": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=aliexpress-shopping-app",
 			"example_url": "https://www.apkmirror.com/apk/alibaba-mobile/aliexpress-shopping-app/aliexpress-shopping-app-8-180-1-release/"
@@ -59,6 +64,10 @@
 		"com.facebook.orca": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=messenger",
 			"example_url": "https://www.apkmirror.com/apk/facebook-2/messenger/facebook-messenger-560-0-0-55-69-release/"
+		},
+		"com.flightradar24free": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=flightradar24-flight-tracker-2",
+			"example_url": "https://www.apkmirror.com/apk/flightradar24-ab/flightradar24-flight-tracker-2/flightradar24-flight-tracker-11-12-0-release/"
 		},
 		"com.google.android.apps.magazines": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=google-news",
@@ -120,6 +129,12 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=reddit",
 			"example_url": "https://www.apkmirror.com/apk/redditinc/reddit/reddit-2026-18-0-release/"
 		},
+		"com.shazam.android": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=shazam",
+			"example_url": "https://www.apkmirror.com/apk/apple-inc/shazam/shazam-find-music-concerts-16-68-0-release/",
+			"example_url2": "https://www.apkmirror.com/apk/apple-inc-2/shazam/shazam-find-music-concerts-16-68-0-release/",
+			"strip_version_suffix": true
+		},
 		"com.soundcloud.android": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=soundcloud-soundcloud",
 			"example_url": "https://www.apkmirror.com/apk/soundcloud/soundcloud-soundcloud/soundcloud-play-music-songs-2026-04-30-release-release/"
@@ -127,6 +142,10 @@
 		"com.teslacoilsw.launcher": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=nova-launcher",
 			"example_url": "https://www.apkmirror.com/apk/instabridge-sweden-ab/nova-launcher/nova-launcher-87300-8-7-3-release/"
+		},
+		"com.ticktick.task": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=ticktick-to-do-list-with-reminder-day-planner",
+			"example_url": "https://www.apkmirror.com/apk/ticktick-limited/ticktick-to-do-list-with-reminder-day-planner/ticktickto-do-list-calendar-8-3-1-1-release/"
 		},
 		"com.truecaller": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=truecaller-caller-id-block",
@@ -136,6 +155,12 @@
 		"com.tumblr": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=tumblr",
 			"example_url": "https://www.apkmirror.com/apk/tumblr-inc/tumblr/tumblr-social-media-art-blog-44-4-0-108-release/"
+		},
+		"com.tuya.smartlife": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=smart-life-smart-living",
+			"example_url": "https://www.apkmirror.com/apk/volcano-technology-limited/smart-life-smart-living/smartlife-smart-living-7-13-3-release/",
+			"example_url2": "https://www.apkmirror.com/apk/volcano-technology-limited/smart-life-smart-living/smart-life-smart-living-7-11-3-release/",
+			"strip_version_suffix": true
 		},
 		"com.twitter.android": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=twitter",
@@ -180,9 +205,14 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=pixiv",
 			"example_url": "https://www.apkmirror.com/apk/pixiv-inc/pixiv/pixiv-6-180-1-release/"
 		},
+		"net.techet.netanalyzerlite.an": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=network-analyzer",
+			"example_url": "https://www.apkmirror.com/apk/jiri-techet/network-analyzer/network-analyzer-5-1-release/"
+		},
 		"nextapp.fx": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=fx-file-explorer",
-			"example_url": "https://www.apkmirror.com/apk/nextapp-inc/fx-file-explorer/fx-file-explorer-9-1-0-0-release/"
+			"example_url": "https://www.apkmirror.com/apk/nextapp-inc/fx-file-explorer/fx-file-explorer-9-1-0-0-release/",
+			"example_url2": "https://www.apkmirror.com/apk/nextapp-inc/fx-file-explorer/fx-file-explorer-9-1-0-8-release/"
 		},
 		"org.telegram.messenger": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=telegram",

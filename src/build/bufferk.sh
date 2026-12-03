@@ -4,7 +4,7 @@ source ./src/build/utils.sh
 # Download requirements
 bufferk_dl(){
 	dl_gh "morphe-desktop" "MorpheApp" "latest"
-	dl_gh "morphe-patches" "bufferk" "latest"
+	dl_patch_release "bufferk/morphe-patches"
 }
 1() {
 	bufferk_dl

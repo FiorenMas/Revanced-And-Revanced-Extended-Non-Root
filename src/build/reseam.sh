@@ -3,7 +3,7 @@
 source ./src/build/utils.sh
 # Download requirements
 Reseam_dl(){
-	dl_gh "patches" "Reseam" "latest"
+	dl_patch_release "Reseam/patches"
 	dl_gh "reseam" "Reseam" "latest"
 }
 1() {

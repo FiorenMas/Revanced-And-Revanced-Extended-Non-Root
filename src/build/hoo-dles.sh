@@ -4,7 +4,7 @@ source ./src/build/utils.sh
 # Download requirements
 hoo-dles_dl(){
 	dl_gh "morphe-desktop" "MorpheApp" "latest"
-	dl_gh "morphe-patches" "hoo-dles" "latest"
+	dl_patch_release "hoo-dles/morphe-patches"
 }
 1() {
 	hoo-dles_dl

@@ -4,7 +4,7 @@ source ./src/build/utils.sh
 # Download requirements
 arandomhooman_dl(){
 	dl_gh "morphe-desktop" "MorpheApp" "latest"
-	dl_gh "hoomans-morphe-patches" "arandomhooman" "latest"
+	dl_patch_release "arandomhooman/hoomans-morphe-patches"
 }
 1() {
 	arandomhooman_dl

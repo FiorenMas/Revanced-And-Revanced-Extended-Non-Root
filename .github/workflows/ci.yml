@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       repository: ${{ github.repository }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
@@ -28,15 +29,27 @@ jobs:
       - name: Check new patch Reseam
         id: check-reseam
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh Reseam/patches latest youtube-reseam.apk
+        run: bash src/etc/ci.sh Reseam/patches patch-stable youtube-reseam.apk
+      - name: Check new patch Reseam Beta
+        id: check-reseam-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh Reseam/patches patch-beta youtube-beta-reseam.apk
       - name: Check new patch RVX lavinhoque33 YouTube
         id: check-lavinhoque33-youtube
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh lavinhoque33/revanced-patches latest youtube-lavinhoque33.apk
+        run: bash src/etc/ci.sh lavinhoque33/revanced-patches patch-stable youtube-lavinhoque33.apk
+      - name: Check new patch RVX lavinhoque33 YouTube Beta
+        id: check-lavinhoque33-youtube-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh lavinhoque33/revanced-patches patch-beta youtube-beta-lavinhoque33.apk
       - name: Check new patch RVX lavinhoque33 YouTube Music
         id: check-lavinhoque33-youtube-music
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh lavinhoque33/revanced-patches latest youtube-music-arm64-v8a-lavinhoque33.apk
+        run: bash src/etc/ci.sh lavinhoque33/revanced-patches patch-stable youtube-music-arm64-v8a-lavinhoque33.apk
+      - name: Check new patch RVX lavinhoque33 YouTube Music Beta
+        id: check-lavinhoque33-youtube-music-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh lavinhoque33/revanced-patches patch-beta youtube-music-arm64-v8a-beta-lavinhoque33.apk
       - name: Check new patch Revanced Extended forked by Anddea Stable Version
         id: check-rve-anddea-stable
         if: steps.check-gh.outputs.internet_error == '0'
@@ -56,59 +69,111 @@ jobs:
       - name: Check new patch DeReVanced
         id: check-derv
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh RookieEnough/De-ReVanced latest gg-photos-arm64-v8a-derevanced.apk
+        run: bash src/etc/ci.sh RookieEnough/De-ReVanced patch-stable gg-photos-arm64-v8a-derevanced.apk
+      - name: Check new patch DeReVanced Beta
+        id: check-derv-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh RookieEnough/De-ReVanced patch-beta gg-photos-arm64-v8a-beta-derevanced.apk
       - name: Check new patch HushFacebook
         id: check-hushfacebook
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh SysAdminDoc/Hushfacebook latest facebook-arm64-v8a-hushfacebook.apk
+        run: bash src/etc/ci.sh SysAdminDoc/Hushfacebook patch-stable facebook-arm64-v8a-hushfacebook.apk
+      - name: Check new patch HushFacebook Beta
+        id: check-hushfacebook-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh SysAdminDoc/Hushfacebook patch-beta facebook-arm64-v8a-beta-hushfacebook.apk
       - name: Check new patch hoo-dles
         id: check-hoo-dles
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh hoo-dles/morphe-patches latest protonvpn-hoo-dles.apk
+        run: bash src/etc/ci.sh hoo-dles/morphe-patches patch-stable protonvpn-hoo-dles.apk
       - name: Check new patch bufferk
         id: check-bufferk
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh bufferk/morphe-patches latest brave-browser-arm64-v8a-bufferk.apk
+        run: bash src/etc/ci.sh bufferk/morphe-patches patch-stable brave-browser-arm64-v8a-bufferk.apk
+      - name: Check new patch bufferk Beta
+        id: check-bufferk-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh bufferk/morphe-patches patch-beta brave-browser-arm64-v8a-beta-bufferk.apk
       - name: Check new patch heval99
         id: check-heval99
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches latest truecaller-arm64-v8a-heval99.apk
+        run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches patch-stable truecaller-arm64-v8a-heval99.apk
+      - name: Check new patch heval99 Beta
+        id: check-heval99-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches patch-beta truecaller-arm64-v8a-beta-heval99.apk
       - name: Check new patch arandomhooman
         id: check-arandomhooman
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh arandomhooman/hoomans-morphe-patches latest twitch-arandomhooman.apk
+        run: bash src/etc/ci.sh arandomhooman/hoomans-morphe-patches patch-stable twitch-arandomhooman.apk
+      - name: Check new patch arandomhooman Beta
+        id: check-arandomhooman-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh arandomhooman/hoomans-morphe-patches patch-beta twitch-beta-arandomhooman.apk
       - name: Check new patch rushiranpise
         id: check-rushiranpise
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh rushiranpise/morphe-patches latest adguard-rushiranpise.apk
+        run: bash src/etc/ci.sh rushiranpise/morphe-patches patch-stable adguard-rushiranpise.apk
+      - name: Check new patch rushiranpise Beta
+        id: check-rushiranpise-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh rushiranpise/morphe-patches patch-beta adguard-beta-rushiranpise.apk
       - name: Check new patch icysymmetra
         id: check-icysymmetra
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh icysymmetra/tiktok-patches-for-morphe latest tiktok-icysymmetra.apk
+        run: bash src/etc/ci.sh icysymmetra/tiktok-patches-for-morphe patch-stable tiktok-icysymmetra.apk
+      - name: Check new patch icysymmetra Beta
+        id: check-icysymmetra-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh icysymmetra/tiktok-patches-for-morphe patch-beta tiktok-beta-icysymmetra.apk
       - name: Check new patch docbt
         id: check-docbt
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh docbt/patched-up latest googlenews-docbt.apk
+        run: bash src/etc/ci.sh docbt/patched-up patch-stable googlenews-docbt.apk
+      - name: Check new patch docbt Beta
+        id: check-docbt-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh docbt/patched-up patch-beta googlenews-beta-docbt.apk
       - name: Check new patch hxreborn
         id: check-hxreborn
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh hxreborn/morphe-patches latest aliexpress-hxreborn.apk
+        run: bash src/etc/ci.sh hxreborn/morphe-patches patch-stable aliexpress-hxreborn.apk
+      - name: Check new patch hxreborn Beta
+        id: check-hxreborn-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh hxreborn/morphe-patches patch-beta aliexpress-beta-hxreborn.apk
       - name: Check new patch browzomje
         id: check-browzomje
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh browzomje/browzomje-patches latest pinterest-browzomje.apk
+        run: bash src/etc/ci.sh browzomje/browzomje-patches patch-stable pinterest-browzomje.apk
+      - name: Check new patch browzomje Beta
+        id: check-browzomje-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh browzomje/browzomje-patches patch-beta pinterest-beta-browzomje.apk
       - name: Check new patch MightyMich
         id: check-mightymich
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh mich111discord/MightyMichs-Patches latest whatsapp-arm64-v8a-mightymich.apk
+        run: bash src/etc/ci.sh mich111discord/MightyMichs-Patches patch-stable whatsapp-arm64-v8a-mightymich.apk
+      - name: Check new patch MightyMich Beta
+        id: check-mightymich-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh mich111discord/MightyMichs-Patches patch-beta whatsapp-arm64-v8a-beta-mightymich.apk
       - name: Check new patch Venus
         id: check-venus
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh VenusIsJaded/Venus-Patches latest discord-venus.apk
+        run: bash src/etc/ci.sh VenusIsJaded/Venus-Patches patch-stable discord-venus.apk
+      - name: Check new patch Venus Beta
+        id: check-venus-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh VenusIsJaded/Venus-Patches patch-beta discord-beta-venus.apk
       - name: Check new patch Bettercord
         id: check-bettercord
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh Kevz-ozz/Bettercord-Patches latest discord-bettercord.apk
+        run: bash src/etc/ci.sh Kevz-ozz/Bettercord-Patches patch-stable discord-bettercord.apk
+      - name: Check new patch Bettercord Beta
+        id: check-bettercord-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh Kevz-ozz/Bettercord-Patches patch-beta discord-beta-bettercord.apk
       - name: Check new patch Revanced Experiments
         id: check-Revanced-Experiments
         if: steps.check-gh.outputs.internet_error == '0'
@@ -117,26 +182,42 @@ jobs:
       check_morphe: ${{ steps.check-morphe.outputs.new_patch }}
       check_morphe_beta: ${{ steps.check-morphe-beta.outputs.new_patch }}
       check_reseam: ${{ steps.check-reseam.outputs.new_patch }}
+      check_reseam_beta: ${{ steps.check-reseam-beta.outputs.new_patch }}
       check_lavinhoque33_youtube: ${{ steps.check-lavinhoque33-youtube.outputs.new_patch }}
+      check_lavinhoque33_youtube_beta: ${{ steps.check-lavinhoque33-youtube-beta.outputs.new_patch }}
       check_lavinhoque33_youtube_music: ${{ steps.check-lavinhoque33-youtube-music.outputs.new_patch }}
+      check_lavinhoque33_youtube_music_beta: ${{ steps.check-lavinhoque33-youtube-music-beta.outputs.new_patch }}
       check_rve_anddea_stable: ${{ steps.check-rve-anddea-stable.outputs.new_patch }}
       check_rve_anddea_beta: ${{ steps.check-rve-anddea-beta.outputs.new_patch }}
       check_twitter_piko_stable: ${{ steps.check-twitter-piko-stable.outputs.new_patch }}
       check_twitter_piko_beta: ${{ steps.check-twitter-piko-beta.outputs.new_patch }}
       check_derv: ${{ steps.check-derv.outputs.new_patch }}
+      check_derv_beta: ${{ steps.check-derv-beta.outputs.new_patch }}
       check_hushfacebook: ${{ steps.check-hushfacebook.outputs.new_patch }}
+      check_hushfacebook_beta: ${{ steps.check-hushfacebook-beta.outputs.new_patch }}
       check_hoo_dles: ${{ steps.check-hoo-dles.outputs.new_patch }}
       check_bufferk: ${{ steps.check-bufferk.outputs.new_patch }}
+      check_bufferk_beta: ${{ steps.check-bufferk-beta.outputs.new_patch }}
       check_heval99: ${{ steps.check-heval99.outputs.new_patch }}
+      check_heval99_beta: ${{ steps.check-heval99-beta.outputs.new_patch }}
       check_arandomhooman: ${{ steps.check-arandomhooman.outputs.new_patch }}
+      check_arandomhooman_beta: ${{ steps.check-arandomhooman-beta.outputs.new_patch }}
       check_rushiranpise: ${{ steps.check-rushiranpise.outputs.new_patch }}
+      check_rushiranpise_beta: ${{ steps.check-rushiranpise-beta.outputs.new_patch }}
       check_icysymmetra: ${{ steps.check-icysymmetra.outputs.new_patch }}
+      check_icysymmetra_beta: ${{ steps.check-icysymmetra-beta.outputs.new_patch }}
       check_hxreborn: ${{ steps.check-hxreborn.outputs.new_patch }}
+      check_hxreborn_beta: ${{ steps.check-hxreborn-beta.outputs.new_patch }}
       check_browzomje: ${{ steps.check-browzomje.outputs.new_patch }}
+      check_browzomje_beta: ${{ steps.check-browzomje-beta.outputs.new_patch }}
       check_mightymich: ${{ steps.check-mightymich.outputs.new_patch }}
+      check_mightymich_beta: ${{ steps.check-mightymich-beta.outputs.new_patch }}
       check_venus: ${{ steps.check-venus.outputs.new_patch }}
+      check_venus_beta: ${{ steps.check-venus-beta.outputs.new_patch }}
       check_bettercord: ${{ steps.check-bettercord.outputs.new_patch }}
+      check_bettercord_beta: ${{ steps.check-bettercord-beta.outputs.new_patch }}
       check_docbt: ${{ steps.check-docbt.outputs.new_patch }}
+      check_docbt_beta: ${{ steps.check-docbt-beta.outputs.new_patch }}
       check_Revanced_Experiments: ${{ steps.check-Revanced-Experiments.outputs.new_patch }}
 
   Patch-Morphe:
@@ -163,6 +244,14 @@ jobs:
     secrets: inherit
     with:
       org: "Reseam"
+  Patch-Reseam-Beta:
+    name: Patch Reseam Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_reseam_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "Reseam Beta"
   Patch-RVX-lavinhoque33:
     name: Patch RVX lavinhoque33
     needs: check
@@ -171,6 +260,14 @@ jobs:
     secrets: inherit
     with:
       org: "RVX-lavinhoque33"
+  Patch-RVX-lavinhoque33-Beta:
+    name: Patch RVX lavinhoque33 Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_lavinhoque33_youtube_beta == 1 || needs.check.outputs.check_lavinhoque33_youtube_music_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "RVX-lavinhoque33 Beta"
   Patch-RVE-anddea-stable:
     name: Patch RVX Anddea Stable
     needs: check
@@ -211,6 +308,14 @@ jobs:
     secrets: inherit
     with:
       org: "DeRevanced"
+  Patch-DeRevanced-Beta:
+    name: Patch DeRevanced Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_derv_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "DeRevanced Beta"
   Patch-hush-facebook:
     name: Patch HushFacebook
     needs: check
@@ -219,6 +324,14 @@ jobs:
     secrets: inherit
     with:
       org: "HushFacebook"
+  Patch-hush-facebook-Beta:
+    name: Patch HushFacebook Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_hushfacebook_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "HushFacebook Beta"
 #  Patch-hoo-dles:
 #    name: Patch hoo-dles
 #    needs: check
@@ -235,6 +348,14 @@ jobs:
     secrets: inherit
     with:
       org: "bufferk"
+  Patch-bufferk-Beta:
+    name: Patch bufferk Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_bufferk_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "bufferk Beta"
   Patch-heval99:
     name: Patch heval99
     needs: check
@@ -243,6 +364,14 @@ jobs:
     secrets: inherit
     with:
       org: "heval99"
+  Patch-heval99-Beta:
+    name: Patch heval99 Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_heval99_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "heval99 Beta"
   Patch-arandomhooman:
     name: Patch arandomhooman
     needs: check
@@ -251,6 +380,14 @@ jobs:
     secrets: inherit
     with:
       org: "arandomhooman"
+  Patch-arandomhooman-Beta:
+    name: Patch arandomhooman Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_arandomhooman_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "arandomhooman Beta"
   Patch-rushiranpise:
     name: Patch rushiranpise
     needs: check
@@ -259,6 +396,14 @@ jobs:
     secrets: inherit
     with:
       org: "rushiranpise"
+  Patch-rushiranpise-Beta:
+    name: Patch rushiranpise Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_rushiranpise_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "rushiranpise Beta"
   Patch-icysymmetra:
     name: Patch icysymmetra
     needs: check
@@ -267,6 +412,14 @@ jobs:
     secrets: inherit
     with:
       org: "icysymmetra"
+  Patch-icysymmetra-Beta:
+    name: Patch icysymmetra Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_icysymmetra_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "icysymmetra Beta"
   Patch-hxreborn:
     name: Patch hxreborn
     needs: check
@@ -275,6 +428,14 @@ jobs:
     secrets: inherit
     with:
       org: "hxreborn"
+  Patch-hxreborn-Beta:
+    name: Patch hxreborn Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_hxreborn_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "hxreborn Beta"
   Patch-browzomje:
     name: Patch browzomje
     needs: check
@@ -283,6 +444,14 @@ jobs:
     secrets: inherit
     with:
       org: "browzomje"
+  Patch-browzomje-Beta:
+    name: Patch browzomje Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_browzomje_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "browzomje Beta"
   Patch-MightyMich:
     name: Patch MightyMich
     needs: check
@@ -291,6 +460,14 @@ jobs:
     secrets: inherit
     with:
       org: "MightyMich"
+  Patch-MightyMich-Beta:
+    name: Patch MightyMich Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_mightymich_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "MightyMich Beta"
   Patch-Venus:
     name: Patch Venus
     needs: check
@@ -299,6 +476,14 @@ jobs:
     secrets: inherit
     with:
       org: "Venus"
+  Patch-Venus-Beta:
+    name: Patch Venus Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_venus_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "Venus Beta"
   Patch-Bettercord:
     name: Patch Bettercord
     needs: check
@@ -307,6 +492,14 @@ jobs:
     secrets: inherit
     with:
       org: "Bettercord"
+  Patch-Bettercord-Beta:
+    name: Patch Bettercord Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_bettercord_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "Bettercord Beta"
   Patch-docbt:
     name: Patch docbt
     needs: check
@@ -315,6 +508,14 @@ jobs:
     secrets: inherit
     with:
       org: "docbt"
+  Patch-docbt-Beta:
+    name: Patch docbt Beta
+    needs: check
+    if: ${{ needs.check.outputs.check_docbt_beta == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "docbt Beta"
   Patch-Revanced-Experiments:
     name: Patch Revanced Experiments
     needs: check

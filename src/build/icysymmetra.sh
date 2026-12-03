@@ -4,7 +4,7 @@ source ./src/build/utils.sh
 #################################################
 # Download requirements
 dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_gh "tiktok-patches-for-morphe" "icysymmetra" "latest"
+dl_patch_release "icysymmetra/tiktok-patches-for-morphe"
 #################################################
 # Patch Tiktok:
 get_patches_key "tiktok-icysymmetra"

@@ -4,7 +4,7 @@ source ./src/build/utils.sh
 #################################################
 # Download requirements
 dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_gh "MightyMichs-Patches" "mich111discord" "latest"
+dl_patch_release "mich111discord/MightyMichs-Patches"
 #################################################
 # Patch WhatsApp (Arm64-v8a)
 get_patches_key "whatsapp-mightymich"

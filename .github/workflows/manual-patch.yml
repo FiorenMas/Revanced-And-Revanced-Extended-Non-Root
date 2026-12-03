@@ -31,6 +31,7 @@ on:
           - 'docbt'
           - 'browzomje'
           - 'Venus'
+          - 'Bettercord'
           - 'rushiranpise'
           - 'Scrazzz Patches'
           - 'Dropped Patches - indrastorms'
@@ -426,6 +427,26 @@ jobs:
       - name: Releasing APK files
         id: release-venus
         if: steps.check-gh-venus.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_bettercord:
+    name: Patch Bettercord
+    if: ${{ github.event.inputs.org == 'Bettercord' || inputs.org == 'Bettercord' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-bettercord
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-bettercord
+        if: steps.check-gh-bettercord.outputs.internet_error == '0'
+        run: bash src/build/bettercord.sh
+      - name: Releasing APK files
+        id: release-bettercord
+        if: steps.check-gh-bettercord.outputs.internet_error == '0'
         uses: ./.github/actions/release
   patch_docbt:
     name: Patch docbt

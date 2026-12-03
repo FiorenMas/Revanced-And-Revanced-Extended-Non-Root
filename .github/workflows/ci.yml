@@ -93,6 +93,10 @@ jobs:
         id: check-venus
         if: steps.check-gh.outputs.internet_error == '0'
         run: bash src/etc/ci.sh VenusIsJaded/Venus-Patches latest discord-venus.apk
+      - name: Check new patch Bettercord
+        id: check-bettercord
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh Kevz-ozz/Bettercord-Patches latest discord-bettercord.apk
       - name: Check new patch Revanced Experiments
         id: check-Revanced-Experiments
         if: steps.check-gh.outputs.internet_error == '0'
@@ -116,6 +120,7 @@ jobs:
       check_icysymmetra: ${{ steps.check-icysymmetra.outputs.new_patch }}
       check_browzomje: ${{ steps.check-browzomje.outputs.new_patch }}
       check_venus: ${{ steps.check-venus.outputs.new_patch }}
+      check_bettercord: ${{ steps.check-bettercord.outputs.new_patch }}
       check_docbt: ${{ steps.check-docbt.outputs.new_patch }}
       check_Revanced_Experiments: ${{ steps.check-Revanced-Experiments.outputs.new_patch }}
 
@@ -255,6 +260,14 @@ jobs:
     secrets: inherit
     with:
       org: "Venus"
+  Patch-Bettercord:
+    name: Patch Bettercord
+    needs: check
+    if: ${{ needs.check.outputs.check_bettercord == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "Bettercord"
   Patch-docbt:
     name: Patch docbt
     needs: check

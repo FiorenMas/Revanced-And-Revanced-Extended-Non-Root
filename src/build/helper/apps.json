@@ -120,6 +120,12 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=reddit",
 			"example_url": "https://www.apkmirror.com/apk/redditinc/reddit/reddit-2026-18-0-release/"
 		},
+		"com.shazam.android": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=shazam",
+			"example_url": "https://www.apkmirror.com/apk/apple-inc/shazam/shazam-find-music-concerts-16-68-0-release/",
+			"example_url2": "https://www.apkmirror.com/apk/apple-inc-2/shazam/shazam-find-music-concerts-16-68-0-release/",
+			"strip_version_suffix": true
+		},
 		"com.soundcloud.android": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=soundcloud-soundcloud",
 			"example_url": "https://www.apkmirror.com/apk/soundcloud/soundcloud-soundcloud/soundcloud-play-music-songs-2026-04-30-release-release/"

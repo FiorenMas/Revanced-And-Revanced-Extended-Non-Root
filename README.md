@@ -81,6 +81,7 @@ Download
 [![Psiphon](https://img.shields.io/badge/Psiphon-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgM2w4IDN2NmMwIDUtNCA4LTggMTAtNC0yLTgtNS04LTEwVjZ6TTggMTJsMyAzIDUtNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#psiphon)
 [![RAR](https://img.shields.io/badge/RAR-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCAzaDE2djE4SDR6TTEyIDN2M2gydjNoLTJ2M2gydjNoLTJ2MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#rar)
 [![Reddit](https://img.shields.io/badge/Reddit-%23FF4500.svg?style=for-the-badge&logo=Reddit&logoColor=white)](#reddit)
+[![Shazam](https://img.shields.io/badge/Shazam-0088FF?style=for-the-badge&logo=shazam&logoColor=white)](#shazam)
 [![Smart Launcher](https://img.shields.io/badge/Smart%20Launcher-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgM2w5IDUtOSA1LTktNXpNMyAxMmw5IDUgOS01TTMgMTZsOSA1IDktNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#smart-launcher)
 [![Solid Explorer File Manager](https://img.shields.io/badge/Solid%20Explorer%20File%20Manager-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMiA1aDhsMiAzaDEwbC0zIDEySDJ6TTIgMTFoMTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#solid-explorer-file-manager)
 [![SoundCloud](https://img.shields.io/badge/soundcloud-FF5500?style=for-the-badge&logo=soundcloud&logoColor=white)](#soundcloud)
@@ -1141,6 +1142,19 @@ And if you can't install Messenger back again because they check the sign, the a
 </table>
 
 </details>
+
+---
+
+### [Shazam:](https://play.google.com/store/apps/details?id=com.shazam.android)
+
+#### [heval99:](https://github.com/heval99/Heval-Morphe-Patches)
+
+<table>
+  <tr>
+    <td><a href="../../releases/download/all/shazam-arm64-v8a-heval99.apk">Arm64-v8a</a></td>
+    <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22735fb37035ac%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22shazam-heval99%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ashazam%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-heval99%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22shazam-heval99%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
+  </tr>
+</table>
 
 ---
 

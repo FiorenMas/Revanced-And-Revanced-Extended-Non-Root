@@ -73,6 +73,10 @@ jobs:
         id: check-heval99
         if: steps.check-gh.outputs.internet_error == '0'
         run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches latest truecaller-arm64-v8a-heval99.apk
+      - name: Check new patch heval99 Shazam
+        id: check-heval99-shazam
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches latest shazam-arm64-v8a-heval99.apk
       - name: Check new patch arandomhooman
         id: check-arandomhooman
         if: steps.check-gh.outputs.internet_error == '0'
@@ -128,6 +132,7 @@ jobs:
       check_hoo_dles: ${{ steps.check-hoo-dles.outputs.new_patch }}
       check_bufferk: ${{ steps.check-bufferk.outputs.new_patch }}
       check_heval99: ${{ steps.check-heval99.outputs.new_patch }}
+      check_heval99_shazam: ${{ steps.check-heval99-shazam.outputs.new_patch }}
       check_arandomhooman: ${{ steps.check-arandomhooman.outputs.new_patch }}
       check_rushiranpise: ${{ steps.check-rushiranpise.outputs.new_patch }}
       check_icysymmetra: ${{ steps.check-icysymmetra.outputs.new_patch }}
@@ -238,7 +243,7 @@ jobs:
   Patch-heval99:
     name: Patch heval99
     needs: check
-    if: ${{ needs.check.outputs.check_heval99 == 1 }}
+    if: ${{ needs.check.outputs.check_heval99 == 1 || needs.check.outputs.check_heval99_shazam == 1 }}
     uses: ./.github/workflows/manual-patch.yml
     secrets: inherit
     with:

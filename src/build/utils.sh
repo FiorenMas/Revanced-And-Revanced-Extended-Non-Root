@@ -384,6 +384,11 @@ get_apk() {
 	green_log "[+] Detected version: ${version:-latest} [$pkg_name]"
 	green_log "[+] Downloading $apk_name (type=$pkg_type arch=${arch:-any} dpi=$dpi)"
 
+	# Some APKMirror release slugs omit a suffix present in the APK version name.
+	local lookup_version="$version"
+	if [[ $(jq -r --arg pkg "$pkg_name" '.apkmirror[$pkg].strip_version_suffix // false' "$apps_json") == "true" ]]; then
+		lookup_version="${version%%-*}"
+	fi
 	local version_href=""
 
 	if [[ ${#example_urls[@]} -gt 0 && -n "$version" ]]; then
@@ -391,7 +396,7 @@ get_apk() {
 		for example_url in "${example_urls[@]}"; do
 			version_href="${example_url#$base_url}"
 			slug_ver=$(echo "$version_href" | grep -oP '\d+(-\d+)+' | tail -1)
-			target_ver=$(echo "$version" | tr '.' '-' | grep -oP '\d+(-\d+)+')
+			target_ver=$(echo "$lookup_version" | tr '.' '-' | grep -oP '\d+(-\d+)+')
 			if [[ -n "$slug_ver" ]]; then
 				version_href="${version_href/$slug_ver/$target_ver}"
 			fi
@@ -421,7 +426,7 @@ get_apk() {
 			local slug_ver
 			slug_ver=$(echo "$version_href" | grep -oP '\d+(-\d+)+' | tail -1)
 			local target_ver
-			target_ver=$(echo "$version" | tr '.' '-' | grep -oP '\d+(-\d+)+')
+			target_ver=$(echo "$lookup_version" | tr '.' '-' | grep -oP '\d+(-\d+)+')
 			if [[ -n "$slug_ver" ]]; then
 				version_href="${version_href/$slug_ver/$target_ver}"
 			fi
@@ -434,7 +439,7 @@ get_apk() {
 
 	if [[ "$html" == *"Page Not Found"* ]] || [[ "$html" == *"404 Whoops"* ]]; then
 		yellow_log "[!] Version page not found, searching uploads pages..."
-		local target_ver_dot="$version"
+		local target_ver_dot="$lookup_version"
 		local near_version_href="" near_version_value=""
 		version_href=""
 		for page_num in $(seq 1 10); do

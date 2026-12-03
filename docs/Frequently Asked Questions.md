@@ -27,7 +27,7 @@ For YouTube and YouTube Music using lavinhoque33's ReVanced Extended patches, se
 
 For AliExpress using hxreborn's Morphe patches, select `hxreborn` in the `1. Manual Patch` workflow.
 
-For Truecaller using Heval Morphe Patches, select `heval99` in the `1. Manual Patch` workflow.
+For Truecaller and Shazam using Heval Morphe Patches, select `heval99` in the `1. Manual Patch` workflow.
 
 For WhatsApp using MightyMich patches, select `MightyMich` in the `1. Manual Patch` workflow.
 
@@ -47,7 +47,7 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 
 For AliExpress, use [aliexpress-hxreborn](../src/patches/aliexpress-hxreborn).
 
-For Truecaller using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
+For Truecaller and Shazam using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99) and [shazam-heval99](../src/patches/shazam-heval99), respectively. See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
 
 For WhatsApp, use [whatsapp-mightymich](../src/patches/whatsapp-mightymich). The default patch selection is provided by [MightyMich](https://github.com/mich111discord/MightyMichs-Patches).
 
@@ -61,7 +61,7 @@ You should open the folder [Revanced-And-Revanced-Extended-Non-Root/src/options/
 
 For AliExpress, use [hxreborn.json](../src/options/hxreborn.json).
 
-For Truecaller using Heval Morphe Patches, use [heval99.json](../src/options/heval99.json).
+For Truecaller and Shazam using Heval Morphe Patches, use [heval99.json](../src/options/heval99.json).
 
 For WhatsApp, use [mightymich.json](../src/options/mightymich.json).
 

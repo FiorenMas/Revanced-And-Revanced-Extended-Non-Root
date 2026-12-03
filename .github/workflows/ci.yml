@@ -81,6 +81,10 @@ jobs:
         id: check-rushiranpise
         if: steps.check-gh.outputs.internet_error == '0'
         run: bash src/etc/ci.sh rushiranpise/morphe-patches latest adguard-rushiranpise.apk
+      - name: Check new patch Adobe Acrobat
+        id: check-adobe-acrobat
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh rushiranpise/morphe-patches latest adobe-acrobat-rushiranpise.apk
       - name: Check new patch icysymmetra
         id: check-icysymmetra
         if: steps.check-gh.outputs.internet_error == '0'
@@ -130,6 +134,7 @@ jobs:
       check_heval99: ${{ steps.check-heval99.outputs.new_patch }}
       check_arandomhooman: ${{ steps.check-arandomhooman.outputs.new_patch }}
       check_rushiranpise: ${{ steps.check-rushiranpise.outputs.new_patch }}
+      check_adobe_acrobat: ${{ steps.check-adobe-acrobat.outputs.new_patch }}
       check_icysymmetra: ${{ steps.check-icysymmetra.outputs.new_patch }}
       check_hxreborn: ${{ steps.check-hxreborn.outputs.new_patch }}
       check_browzomje: ${{ steps.check-browzomje.outputs.new_patch }}
@@ -254,7 +259,7 @@ jobs:
   Patch-rushiranpise:
     name: Patch rushiranpise
     needs: check
-    if: ${{ needs.check.outputs.check_rushiranpise == 1 }}
+    if: ${{ needs.check.outputs.check_rushiranpise == 1 || needs.check.outputs.check_adobe_acrobat == 1 }}
     uses: ./.github/workflows/manual-patch.yml
     secrets: inherit
     with:

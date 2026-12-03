@@ -25,6 +25,8 @@ Follow these steps to run the workflow for Manual Patch apps!
 
 For YouTube and YouTube Music using lavinhoque33's ReVanced Extended patches, select `RVX-lavinhoque33` in the `1. Manual Patch` workflow.
 
+For Adobe Acrobat using Rushi Morphe patches, select `rushiranpise` in the `1. Manual Patch` workflow.
+
 For AliExpress using hxreborn's Morphe patches, select `hxreborn` in the `1. Manual Patch` workflow.
 
 For Truecaller using Heval Morphe Patches, select `heval99` in the `1. Manual Patch` workflow.
@@ -45,6 +47,8 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 * For Revanced Extended forked by lavinhoque33: https://github.com/lavinhoque33/revanced-patches
 * For Revanced Extended Android 6 & 7: https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended
 
+For Adobe Acrobat, use [adobe-acrobat-rushiranpise](../src/patches/adobe-acrobat-rushiranpise). See the [patch list](https://github.com/rushiforai/morphe-patches/blob/main/PATCHES.md) for available patches.
+
 For AliExpress, use [aliexpress-hxreborn](../src/patches/aliexpress-hxreborn).
 
 For Truecaller using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
@@ -58,6 +62,8 @@ For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavin
 ### Q: I want to use a custom file options.json. How can I do it?
 
 You should open the folder [Revanced-And-Revanced-Extended-Non-Root/src/options/](../src/options). It contains files revanced-extended.json, anddea.json... edit those file the same as you would options.json
+
+For Adobe Acrobat, use [rushiranpise.json](../src/options/rushiranpise.json).
 
 For AliExpress, use [hxreborn.json](../src/options/hxreborn.json).
 
@@ -80,6 +86,8 @@ Example Youtube apps include patches:
 ### Q: I am facing errors using your apps, what do I do?
 
 I’m so sorry about this, but my repository only patches apps from “scripts” by other devs. I can’t fix errors when apps face errors, so if you get errors, please make an issue in [Revanced](https://github.com/revanced/revanced-patches), [Revanced Extended](https://github.com/inotia00/revanced-patches/tree/revanced-extended) or [Revanced Extended Android 6 & 7](https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended) repositories.
+
+For issues with Rushi Morphe patches, use the [patch issue tracker](https://github.com/rushiforai/morphe-patches/issues).
 
 For issues with hxreborn patches, use the [hxreborn patch issue tracker](https://github.com/hxreborn/morphe-patches/issues).
 

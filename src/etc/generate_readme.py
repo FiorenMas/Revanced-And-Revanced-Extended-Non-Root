@@ -50,6 +50,7 @@ APP_BADGES = {
     'proton-mail': 'ProtonMail-8B89CC?style=for-the-badge&logo=protonmail&logoColor=white',
     'prime-video': icon_badge('Amazon Prime', 'M3 4h18v16H3zM10 8l6 4-6 4z', '0F79AF'),
     'telegram': 'Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white',
+    'adobe-acrobat': icon_badge('Adobe Acrobat', 'M6 3h8l4 4v14H6zM14 3v5h4M9 16l3-6 3 6M10 14h4', 'B30B00'),
     'adguard': 'Adguard-387D44?style=for-the-badge&logo=adguard&logoColor=white',
     'aliexpress': icon_badge('AliExpress', 'M3 4h2l3 11h11l2-8H6M9 20h.1M18 20h.1', 'FF4747'),
     'amazon-shopping': icon_badge('Amazon Shopping', 'M3 4h2l3 11h11l2-8H6M9 20h.1M18 20h.1'),

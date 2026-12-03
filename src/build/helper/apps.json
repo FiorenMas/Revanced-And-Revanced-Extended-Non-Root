@@ -12,6 +12,11 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=wps-office-pdf",
 			"example_url": "https://www.apkmirror.com/apk/wps-software-pte-ltd/wps-office-pdf/wps-office-pdf-word-sheet-18-25-2-release/"
 		},
+		"com.adobe.reader": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=adobe-acrobat",
+			"example_url": "https://www.apkmirror.com/apk/adobe/adobe-acrobat/adobe-acrobat-reader-edit-pdf-25-8-0-release/",
+			"example_url2": "https://www.apkmirror.com/apk/adobe/adobe-acrobat/acrobat-reader-pdf-converter-26-12-0-51787-release/"
+		},
 		"com.adguard.android": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=adguard",
 			"example_url": "https://www.apkmirror.com/apk/adguard-software-limited/adguard/adguard-for-android-4-12-81-release/"

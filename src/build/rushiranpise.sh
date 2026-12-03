@@ -39,6 +39,17 @@ rushiranpise_dl(){
 	get_patches_key "windscribe-rushiranpise"
 	get_apk "com.windscribe.vpn" "windscribe" "apk"
 	patch "windscribe" "rushiranpise"
+	# Patch Adobe Acrobat
+	get_patches_key "adobe-acrobat-rushiranpise"
+	detect_version "com.adobe.reader"
+	local acrobat_version="$version"
+	if ! get_apk "com.adobe.reader" "adobe-acrobat" "bundle" "arm64-v8a"; then
+		# APKMirror may group full version names under a shorter release title.
+		version="${acrobat_version%.*}"
+		get_apk "com.adobe.reader" "adobe-acrobat" "bundle" "arm64-v8a" || return 1
+	fi
+	version="$acrobat_version"
+	patch "adobe-acrobat" "rushiranpise"
 }
 4() {
 	rushiranpise_dl

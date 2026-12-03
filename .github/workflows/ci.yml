@@ -97,6 +97,10 @@ jobs:
         id: check-browzomje
         if: steps.check-gh.outputs.internet_error == '0'
         run: bash src/etc/ci.sh browzomje/browzomje-patches latest pinterest-browzomje.apk
+      - name: Check new patch MightyMich
+        id: check-mightymich
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh mich111discord/MightyMichs-Patches latest whatsapp-arm64-v8a-mightymich.apk
       - name: Check new patch Venus
         id: check-venus
         if: steps.check-gh.outputs.internet_error == '0'
@@ -129,6 +133,7 @@ jobs:
       check_icysymmetra: ${{ steps.check-icysymmetra.outputs.new_patch }}
       check_hxreborn: ${{ steps.check-hxreborn.outputs.new_patch }}
       check_browzomje: ${{ steps.check-browzomje.outputs.new_patch }}
+      check_mightymich: ${{ steps.check-mightymich.outputs.new_patch }}
       check_venus: ${{ steps.check-venus.outputs.new_patch }}
       check_bettercord: ${{ steps.check-bettercord.outputs.new_patch }}
       check_docbt: ${{ steps.check-docbt.outputs.new_patch }}
@@ -278,6 +283,14 @@ jobs:
     secrets: inherit
     with:
       org: "browzomje"
+  Patch-MightyMich:
+    name: Patch MightyMich
+    needs: check
+    if: ${{ needs.check.outputs.check_mightymich == 1 }}
+    uses: ./.github/workflows/manual-patch.yml
+    secrets: inherit
+    with:
+      org: "MightyMich"
   Patch-Venus:
     name: Patch Venus
     needs: check

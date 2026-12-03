@@ -130,7 +130,8 @@
 		},
 		"com.truecaller": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=truecaller-caller-id-block",
-			"example_url": "https://www.apkmirror.com/apk/true-software-scandinavia-ab/truecaller-caller-id-block/truecaller-trusted-caller-id-26-17-6-release/"
+			"example_url": "https://www.apkmirror.com/apk/true-software-scandinavia-ab/truecaller-caller-id-block/truecaller-trusted-caller-id-26-17-6-release/",
+			"example_url2": "https://www.apkmirror.com/apk/true-software-scandinavia-ab/truecaller-caller-id-block/truecaller-spam-call-blocker-26-45-5-release/"
 		},
 		"com.tumblr": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=tumblr",

@@ -1411,6 +1411,15 @@ Web version:
   </tr>
 </table>
 
+#### [heval99:](https://github.com/heval99/Heval-Morphe-Patches)
+
+<table>
+  <tr>
+    <td><a href="../../releases/download/all/truecaller-arm64-v8a-heval99.apk">Arm64-v8a</a></td>
+    <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%228ac76675ce6e%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22truecaller-heval99%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atruecaller%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-heval99%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22truecaller-heval99%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
+  </tr>
+</table>
+
 <details>
   <summary>Outdated patches</summary>
 
@@ -1808,6 +1817,13 @@ Web version:
   <summary>bufferk</summary>
 
 [Patches](https://github.com/bufferk/morphe-patches) - [GPL-3.0](https://github.com/bufferk/morphe-patches/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>heval99</summary>
+
+[Patches](https://github.com/heval99/Heval-Morphe-Patches) - [GPL-3.0](https://github.com/heval99/Heval-Morphe-Patches/blob/main/LICENSE)
 
 </details>
 

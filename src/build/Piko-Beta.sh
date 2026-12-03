@@ -3,7 +3,7 @@
 source src/build/utils.sh
 piko_dl(){
     dl_gh "morphe-desktop" "MorpheApp" "latest"
-    dl_gh "piko" "crimera" "prerelease"
+    PATCH_CHANNEL=beta dl_patch_release "crimera/piko"
 }
 
 1() {

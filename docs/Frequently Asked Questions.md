@@ -27,6 +27,8 @@ For YouTube and YouTube Music using lavinhoque33's ReVanced Extended patches, se
 
 For AliExpress using hxreborn's Morphe patches, select `hxreborn` in the `1. Manual Patch` workflow.
 
+For Truecaller using Heval Morphe Patches, select `heval99` in the `1. Manual Patch` workflow.
+
 And then go to Readme click download your patched apps!
 
 ---
@@ -43,6 +45,8 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 
 For AliExpress, use [aliexpress-hxreborn](../src/patches/aliexpress-hxreborn).
 
+For Truecaller using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
+
 For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavinhoque33) and [youtube-music-lavinhoque33](../src/patches/youtube-music-lavinhoque33). Keep `GmsCore support` enabled for non-root installations.
 
 ---
@@ -52,6 +56,8 @@ For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavin
 You should open the folder [Revanced-And-Revanced-Extended-Non-Root/src/options/](../src/options). It contains files revanced-extended.json, anddea.json... edit those file the same as you would options.json
 
 For AliExpress, use [hxreborn.json](../src/options/hxreborn.json).
+
+For Truecaller using Heval Morphe Patches, use [heval99.json](../src/options/heval99.json).
 
 For lavinhoque33 builds, use [lavinhoque33.json](../src/options/lavinhoque33.json).
 
@@ -70,6 +76,8 @@ Example Youtube apps include patches:
 I’m so sorry about this, but my repository only patches apps from “scripts” by other devs. I can’t fix errors when apps face errors, so if you get errors, please make an issue in [Revanced](https://github.com/revanced/revanced-patches), [Revanced Extended](https://github.com/inotia00/revanced-patches/tree/revanced-extended) or [Revanced Extended Android 6 & 7](https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended) repositories.
 
 For issues with hxreborn patches, use the [hxreborn patch issue tracker](https://github.com/hxreborn/morphe-patches/issues).
+
+For issues with Heval Morphe Patches, use the [heval99 patch issue tracker](https://github.com/heval99/Heval-Morphe-Patches/issues).
 
 For issues with lavinhoque33 patches, use the [lavinhoque33 patch issue tracker](https://github.com/lavinhoque33/revanced-patches/issues).
 

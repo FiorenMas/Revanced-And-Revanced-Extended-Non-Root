@@ -26,6 +26,7 @@ on:
           - 'HushFacebook'
           - 'hoo-dles'
           - 'bufferk'
+          - 'heval99'
           - 'arandomhooman'
           - 'icysymmetra'
           - 'docbt'
@@ -344,6 +345,26 @@ jobs:
       - name: Releasing APK files
         id: release-bufferk
         if: steps.check-gh-bufferk.outputs.internet_error == '0'
+        uses: ./.github/actions/release
+  patch_heval99:
+    name: Patch heval99
+    if: ${{ github.event.inputs.org == 'heval99' || inputs.org == 'heval99' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Preparing to patch
+        uses: ./.github/actions/preparing
+      - name: Check github connection
+        id: check-gh-heval99
+        run: bash src/etc/connection.sh
+      - name: Patch apk
+        id: patch-heval99
+        if: steps.check-gh-heval99.outputs.internet_error == '0'
+        run: bash src/build/heval99.sh
+      - name: Releasing APK files
+        id: release-heval99
+        if: steps.check-gh-heval99.outputs.internet_error == '0'
         uses: ./.github/actions/release
   patch_arandomhooman:
     name: Patch arandomhooman

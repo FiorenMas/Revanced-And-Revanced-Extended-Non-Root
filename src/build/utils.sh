@@ -63,6 +63,27 @@ dl_patch_release() {
 
 # Download Github assets requirement:
 dl_gh() {
+  # Morphe is required by every .mpp build. Use the authenticated release
+  # downloader and stop before fetching APKs if the CLI is still unavailable.
+  if [[ "$1" == "morphe-desktop" && "$2" == "MorpheApp" && "$3" == "latest" ]]; then
+    local attempt
+    local jars=()
+    for attempt in 1 2 3; do
+      if gh release download --repo "$2/$1" --pattern 'morphe-desktop-*-all.jar' --clobber; then
+        jars=(morphe-desktop-*.jar)
+        if [[ ${#jars[@]} -eq 1 && -s "${jars[0]}" ]] && unzip -tq "${jars[0]}"; then
+          green_log "[+] Downloaded ${jars[0]} from $2"
+          return 0
+        fi
+      fi
+      yellow_log "[!] Morphe Desktop download attempt $attempt/3 failed"
+      if [[ "$attempt" -lt 3 ]]; then
+        sleep $((attempt * 5))
+      fi
+    done
+    red_log "[-] Cannot download a valid Morphe Desktop JAR"
+    exit 1
+  fi
   if [ $3 == "prerelease" ]; then
     local repo=$1
     for repo in $1 ; do
@@ -1086,6 +1107,7 @@ morphe_patch() {
 	local mpp_args="" mpp_file out="./release/$app$patch_suffix-$options_key.apk"
 	local split_args="" continue_flag=" --continue-on-error" auto_args=""
 	local bundles=()
+	[[ "${MORPHE_STRICT:-0}" == "1" ]] && continue_flag=""
 
 	if [ -n "$abi" ]; then
 		split_args=" --striplibs $abi"

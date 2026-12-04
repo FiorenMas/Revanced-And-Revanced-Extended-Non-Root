@@ -38,7 +38,7 @@ patch_suffix=""
 [[ "${PATCH_CHANNEL:-stable}" == "beta" ]] && patch_suffix="-beta"
 
 dl_patch_release() {
-  local channel=${PATCH_CHANNEL:-stable} release assets name url
+  local channel=${PATCH_CHANNEL:-stable} release assets name url attempt
   if ! release=$(patch_release "$1" "$channel"); then
     red_log "[-] Cannot resolve $channel patch release for $1"
     exit 1
@@ -53,100 +53,150 @@ dl_patch_release() {
   fi
   green_log "[+] $1 ($channel): $(jq -r '.tag_name' <<< "$release")"
   while IFS=$'\t' read -r name url; do
-    green_log "[+] Downloading $name from $1"
-    if ! wget -q -O "$name" "$url"; then
-      red_log "[-] Download failed: $name"
-      exit 1
+    if [[ -s "$name" ]]; then
+      green_log "[+] Using existing patch bundle $name"
+      continue
     fi
+    rm -f "$name"
+    green_log "[+] Downloading $name from $1"
+    for attempt in 1 2 3; do
+      if wget -q -O "$name" "$url" && [[ -s "$name" ]]; then
+        break
+      fi
+      rm -f "$name"
+      if [[ "$attempt" -eq 3 ]]; then
+        red_log "[-] Download failed: $name"
+        exit 1
+      fi
+      yellow_log "[!] Retry $attempt/3 downloading $name"
+      sleep "$attempt"
+    done
   done < <(jq -r '.[] | [.name, .browser_download_url] | @tsv' <<< "$assets")
 }
 
-# Download Github assets requirement:
+# Download GitHub release assets. CLI tools are handled separately from patch bundles.
 dl_gh() {
-  # Morphe is required by every .mpp build. Use the authenticated release
-  # downloader and stop before fetching APKs if the CLI is still unavailable.
-  if [[ "$1" == "morphe-desktop" && "$2" == "MorpheApp" && "$3" == "latest" ]]; then
-    local attempt
-    local jars=()
+  local repo=$1 owner=$2 tag=$3 cli_kind="" cli_asset="" release_json endpoint url name attempt jar prerelease_tag
+  local -a cli_files=() release_ref=()
+
+  case "$owner/$repo" in
+    MorpheApp/morphe-desktop)
+      cli_kind="morphe"
+      cli_asset="morphe-desktop-*-all.jar"
+      ;;
+    Reseam/reseam)
+      cli_kind="reseam"
+      cli_asset="reseam-linux-x64"
+      ;;
+  esac
+
+  if [[ -n "$cli_kind" ]]; then
+    if [[ "$cli_kind" == "morphe" ]]; then
+      while IFS= read -r jar; do
+        [[ -n "$jar" ]] && cli_files+=("$jar")
+      done < <(compgen -G 'morphe-desktop-*-all.jar' || true)
+      if [[ ${#cli_files[@]} -eq 1 ]] && [[ -s "${cli_files[0]}" ]] && unzip -tq "${cli_files[0]}" >/dev/null 2>&1; then
+        green_log "[+] Using existing Morphe CLI ${cli_files[0]}"
+        return 0
+      fi
+      rm -f morphe-desktop-*-all.jar
+    elif [[ -s ./reseam-linux-x64 ]] && chmod +x ./reseam-linux-x64; then
+      green_log "[+] Using existing Reseam CLI ./reseam-linux-x64"
+      return 0
+    else
+      rm -f ./reseam-linux-x64
+    fi
+
+    if [[ "$tag" == "prerelease" ]]; then
+      prerelease_tag=$(gh api "repos/$owner/$repo/releases?per_page=100" --jq '[.[] | select(.draft == false and .prerelease == true)][0].tag_name') || {
+        red_log "[-] Cannot resolve the latest prerelease for $owner/$repo"
+        exit 1
+      }
+      if [[ -z "$prerelease_tag" || "$prerelease_tag" == "null" ]]; then
+        red_log "[-] No prerelease found for $owner/$repo"
+        exit 1
+      fi
+      release_ref=("$prerelease_tag")
+    elif [[ "$tag" != "latest" ]]; then
+      release_ref=("$tag")
+    fi
     for attempt in 1 2 3; do
-      if gh release download --repo "$2/$1" --pattern 'morphe-desktop-*-all.jar' --clobber; then
-        jars=(morphe-desktop-*.jar)
-        if [[ ${#jars[@]} -eq 1 && -s "${jars[0]}" ]] && unzip -tq "${jars[0]}"; then
-          green_log "[+] Downloaded ${jars[0]} from $2"
+      if gh release download "${release_ref[@]}" --repo "$owner/$repo" --pattern "$cli_asset" --clobber; then
+        if [[ "$cli_kind" == "morphe" ]]; then
+          cli_files=()
+          while IFS= read -r jar; do
+            [[ -n "$jar" ]] && cli_files+=("$jar")
+          done < <(compgen -G 'morphe-desktop-*-all.jar' || true)
+          if [[ ${#cli_files[@]} -eq 1 ]] && [[ -s "${cli_files[0]}" ]] && unzip -tq "${cli_files[0]}" >/dev/null 2>&1; then
+            green_log "[+] Downloaded and verified ${cli_files[0]} from $owner"
+            return 0
+          fi
+          rm -f morphe-desktop-*-all.jar
+        elif [[ -s ./reseam-linux-x64 ]] && chmod +x ./reseam-linux-x64; then
+          green_log "[+] Downloaded and verified ./reseam-linux-x64 from $owner"
           return 0
+        else
+          rm -f ./reseam-linux-x64
         fi
       fi
-      yellow_log "[!] Morphe Desktop download attempt $attempt/3 failed"
       if [[ "$attempt" -lt 3 ]]; then
+        yellow_log "[!] $owner/$repo CLI download attempt $attempt/3 failed"
         sleep $((attempt * 5))
       fi
     done
-    red_log "[-] Cannot download a valid Morphe Desktop JAR"
+    red_log "[-] Cannot download a valid $owner/$repo CLI"
     exit 1
   fi
-  if [ $3 == "prerelease" ]; then
-    local repo=$1
-    for repo in $1 ; do
-      local owner=$2 tag=$3 found=0 assets=0
-      releases=$(wget -qO- "https://api.github.com/repos/$owner/$repo/releases")
-      while read -r line; do
-        if [[ $line == *"\"tag_name\":"* ]]; then
-          tag_name=$(echo $line | cut -d '"' -f 4)
-          if [ "$tag" == "latest" ] || [ "$tag" == "prerelease" ]; then
-            found=1
-          else
-            found=0
-          fi
-        fi
-        if [[ $line == *"\"prerelease\":"* ]]; then
-          prerelease=$(echo $line | cut -d ' ' -f 2 | tr -d ',')
-          if [ "$tag" == "prerelease" ] && [ "$prerelease" == "true" ] ; then
-            found=1
-          elif [ "$tag" == "prerelease" ] && [ "$prerelease" == "false" ]; then
-            found=1
-          fi
-        fi
-        if [[ $line == *"\"assets\":"* ]]; then
-          if [ $found -eq 1 ]; then
-            assets=1
-          fi
-        fi
-        if [[ $line == *"\"browser_download_url\":"* ]]; then
-          if [ $assets -eq 1 ]; then
-            url=$(echo $line | cut -d '"' -f 4)
-            if [[ $url != *.asc ]]; then
-              name=$(basename "$url")
-              wget -q -O "$name" "$url"
-              green_log "[+] Downloading $name from $owner"
-            fi
-          fi
-        fi
-        if [[ $line == *"],"* ]]; then
-          if [ $assets -eq 1 ]; then
-            assets=0
-            break
-          fi
-        fi
-      done <<< "$releases"
-    done
-  else
-    for repo in $1 ; do
-      tags=$( [ "$3" == "latest" ] && echo "latest" || echo "tags/$3" )
-      wget -qO- "https://api.github.com/repos/$2/$repo/releases/$tags" \
-        | jq -r '.assets[] | "\(.browser_download_url) \(.name)"' \
-        | while read -r url names; do
-          if [[ $url != *.asc ]]; then
-            if [[ "$3" == "latest" && "$names" == *dev* ]]; then
-              continue
-            fi
-            green_log "[+] Downloading $names from $2"
-            wget -q -O "$names" $url
-          fi
-        done
-    done
-  fi
-}
 
+  if [[ "$tag" == "prerelease" ]]; then
+    release_json=$(wget -qO- "https://api.github.com/repos/$owner/$repo/releases") || {
+      red_log "[-] Cannot retrieve releases for $owner/$repo"
+      exit 1
+    }
+    release_json=$(jq -ce '[.[] | select(.draft == false and .prerelease == true)][0] // empty' <<< "$release_json") || {
+      red_log "[-] No prerelease found for $owner/$repo"
+      exit 1
+    }
+  else
+    [[ "$tag" == "latest" ]] && endpoint="latest" || endpoint="tags/$tag"
+    release_json=$(wget -qO- "https://api.github.com/repos/$owner/$repo/releases/$endpoint") || {
+      red_log "[-] Cannot retrieve $owner/$repo release $tag"
+      exit 1
+    }
+  fi
+
+  if [[ -z "$release_json" || "$release_json" == "null" ]]; then
+    red_log "[-] No matching release found for $owner/$repo ($tag)"
+    exit 1
+  fi
+
+  while IFS=$'\t' read -r url name; do
+    [[ -n "$url" && -n "$name" && "$url" != *.asc ]] || continue
+    [[ "$tag" != "latest" || "$name" != *dev* ]] || continue
+
+    if [[ "$name" == *.mpp || "$name" == *.reseam ]]; then
+      if [[ -s "$name" ]]; then
+        green_log "[+] Using existing patch bundle $name"
+        continue
+      fi
+      rm -f "$name"
+    fi
+
+    green_log "[+] Downloading $name from $owner"
+    for attempt in 1 2 3; do
+      if wget -q -O "$name" "$url" && [[ -s "$name" ]]; then
+        break
+      fi
+      rm -f "$name"
+      if [[ "$attempt" -eq 3 ]]; then
+        red_log "[-] Download failed: $name"
+        exit 1
+      fi
+      yellow_log "[!] Retry $attempt/3 downloading $name"
+      sleep "$attempt"
+    done
+  done < <(jq -r '.assets[]? | [.browser_download_url, .name] | @tsv' <<< "$release_json")
+}
 dl_gl() {
   local repo=$1 owner=$2 tag=${3:-latest}
   local project_path="${owner}%2F${repo}"

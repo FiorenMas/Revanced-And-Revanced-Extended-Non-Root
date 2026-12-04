@@ -101,6 +101,10 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=camscanner-phone-pdf-creator",
 			"example_url": "https://www.apkmirror.com/apk/intsig-pte/camscanner-phone-pdf-creator/camscanner-scanner-pdf-maker-7-20-0-2606230000-release/"
 		},
+		"com.michaldrabik.showly2": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=showly",
+			"example_url": "https://www.apkmirror.com/apk/trakt/showly/showly-track-shows-movies-3-73-0-release/"
+		},
 		"com.microblink.photomath": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=photomath",
 			"example_url": "https://www.apkmirror.com/apk/google-inc/photomath/photomath-8-47-1-release/"
@@ -141,7 +145,7 @@
 		},
 		"com.teslacoilsw.launcher": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=nova-launcher",
-			"example_url": "https://www.apkmirror.com/apk/instabridge-sweden-ab/nova-launcher/nova-launcher-87300-8-7-3-release/"
+			"example_url": "https://www.apkmirror.com/apk/instabridge-sweden-ab/nova-launcher/nova-launcher-home-screen-90200-9-0-2-release/"
 		},
 		"com.ticktick.task": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=ticktick-to-do-list-with-reminder-day-planner",
@@ -225,6 +229,10 @@
 		"tv.twitch.android.app": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=twitch",
 			"example_url": "https://www.apkmirror.com/apk/twitch-interactive-inc/twitch/twitch-live-streaming-29-3-1-release/"
+		},
+		"yqtrack.app": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=all-in-one-package-tracking",
+			"example_url": "https://www.apkmirror.com/apk/17track/all-in-one-package-tracking/17track-package-tracker-3-1-6899-release/"
 		}
 	},
 	"apkpure": {

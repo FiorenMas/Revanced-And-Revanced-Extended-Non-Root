@@ -74,8 +74,8 @@ arandomhooman|arandomhooman.sh|1,2|check-arandomhooman||
 arandomhooman Beta|arandomhooman-beta.sh|1,2|check-arandomhooman-beta||
 icysymmetra|icysymmetra.sh||check-icysymmetra|stable|
 icysymmetra Beta|icysymmetra-beta.sh||check-icysymmetra-beta|beta|
-hxreborn|hxreborn.sh|aliexpress,network-analyzer|check-hxreborn,check-network-analyzer-hxreborn||
-hxreborn Beta|hxreborn-beta.sh|aliexpress,network-analyzer|check-hxreborn-beta,check-network-analyzer-hxreborn-beta||
+hxreborn|hxreborn.sh|aliexpress,network-analyzer,showly|check-hxreborn,check-network-analyzer-hxreborn,check-showly-hxreborn||
+hxreborn Beta|hxreborn-beta.sh|aliexpress,network-analyzer,showly|check-hxreborn-beta,check-network-analyzer-hxreborn-beta,check-showly-hxreborn-beta||
 browzomje|browzomje.sh||check-browzomje|stable|
 browzomje Beta|browzomje-beta.sh||check-browzomje-beta|beta|
 MightyMich|mightymich.sh||check-mightymich|stable|
@@ -95,4 +95,8 @@ jagjordi|jagjordi.sh||check-flightradar24-jagjordi|stable|
 jagjordi Beta|jagjordi-beta.sh||check-flightradar24-jagjordi-beta|beta|
 amfakh|amfakh.sh||check-smart-life-amfakh|stable|
 amfakh Beta|amfakh-beta.sh||check-smart-life-amfakh-beta|beta|
+rimixyz|rimixyz.sh||check-17track-rimixyz|stable|
+rimixyz Beta|rimixyz-beta.sh||check-17track-rimixyz-beta|beta|
+hyzor|hyzor.sh||check-nova-launcher-hyzor|stable|
+hyzor Beta|hyzor-beta.sh||check-nova-launcher-hyzor-beta|beta|
 PROVIDERS

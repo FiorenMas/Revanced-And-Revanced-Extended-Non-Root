@@ -62,6 +62,7 @@ Download
 [![Adobe Acrobat](https://img.shields.io/badge/Adobe%20Acrobat-B30B00?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNiAzaDhsNCA0djE0SDZ6TTE0IDN2NWg0TTkgMTZsMy02IDMgNk0xMCAxNGg0IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)](#adobe-acrobat)
 [![AliExpress](https://img.shields.io/badge/AliExpress-FF4747?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyA0aDJsMyAxMWgxMWwyLThINk05IDIwaC4xTTE4IDIwaC4xIiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)](#aliexpress)
 [![Amazon Shopping](https://img.shields.io/badge/Amazon%20Shopping-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyA0aDJsMyAxMWgxMWwyLThINk05IDIwaC4xTTE4IDIwaC4xIiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)](#amazon-shopping)
+[![Android Auto](https://img.shields.io/badge/Android%20Auto-34A853?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAxNmwyLTdoMTRsMiA3TTUgMTZoMTRNNyAxNnYzTTE3IDE2djNNNyAxMmgxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#android-auto)
 [![Battery Guru](https://img.shields.io/badge/Battery%20Guru-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMiA2aDE4djEySDJ6TTIyIDEwdjRNMTIgOGwtMyA0aDVsLTMgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#battery-guru)
 [![Brave Browser](https://img.shields.io/badge/Brave_Browser-FB542B?style=for-the-badge&logo=brave&logoColor=white)](#brave-browser)
 [![CamScanner](https://img.shields.io/badge/CamScanner-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyA4VjNoNU0xNiAzaDV2NU0yMSAxNnY1aC01TTggMjFIM3YtNU03IDhoMTBNNyAxMmgxME03IDE2aDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#camscanner)
@@ -100,6 +101,7 @@ Download
 [![TickTick](https://img.shields.io/badge/TickTick-4772FA?style=for-the-badge&logo=ticktick&logoColor=white)](#ticktick)
 [![TikTok](https://img.shields.io/badge/TikTok-%23000000.svg?style=for-the-badge&logo=TikTok&logoColor=white)](#tiktok)
 [![TikTok Asia](https://img.shields.io/badge/TikTok_Asia-000000?style=for-the-badge&logo=tiktok&logoColor=white)](#tiktok-asia)
+[![Trakt](https://img.shields.io/badge/Trakt-ED1C24?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTggOGg4TTggMTJoNU04IDE2aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#trakt)
 [![Truecaller](https://img.shields.io/badge/Truecaller-475569?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDVsMiA1LTMgMnEyIDQgNiA1bDItMyA1IDJ2NUMxMSAyMiAyIDEzIDQgNHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#truecaller)
 [![Tumblr](https://img.shields.io/badge/Tumblr-%2336465D.svg?style=for-the-badge&logo=Tumblr&logoColor=white)](#tumblr)
 [![Twitch](https://img.shields.io/badge/Twitch-%239146FF.svg?style=for-the-badge&logo=Twitch&logoColor=white)](#twitch)
@@ -667,6 +669,22 @@ And if you can't install Messenger back again because they check the sign, the a
 
 ---
 
+### [Android Auto:](https://play.google.com/store/apps/details?id=com.google.android.projection.gearhead)
+
+#### [Gearhead:](https://github.com/ccloud-admin/gearhead-patches)
+
+| [Stable version](https://github.com/ccloud-admin/gearhead-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a (Android 10+)](../../releases/download/all/android-auto-arm64-v8a-gearhead.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2259d66815345c%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22android-auto-gearhead%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aandroid%5C%5C%5C%5C-auto%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-gearhead%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22android-auto-gearhead%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
+| [Beta version](https://github.com/ccloud-admin/gearhead-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a (Android 10+)](../../releases/download/all/android-auto-arm64-v8a-beta-gearhead.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22bc017f1398fd%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22android-auto-beta-gearhead%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Aandroid%5C%5C%5C%5C-auto%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-gearhead%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22android-auto-beta-gearhead%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
+> **Non-root limitation:** The patch author's README marks non-rooted use as untested. The build currently uses Android Auto 18.2.6646 (arm64, Android 10+). Since a non-root build is re-signed, it is not yet known whether it will still connect to a car. The patch only changes Android Auto's installer check; it does not remove driving restrictions or make ordinary phone apps Android Auto-compatible.
+
+---
+
 ### [Battery Guru:](https://play.google.com/store/apps/details?id=com.paget96.batteryguru)
 
 #### [arandomhooman:](https://github.com/arandomhooman/hoomans-morphe-patches)
@@ -701,7 +719,7 @@ And if you can't install Messenger back again because they check the sign, the a
 
 ---
 
-### [CamScanner:]()
+### [CamScanner:](https://play.google.com/store/apps/details?id=com.intsig.camscanner)
 
 <details>
   <summary>Outdated patches</summary>
@@ -720,6 +738,14 @@ And if you can't install Messenger back again because they check the sign, the a
 | [Arm64-v8a](../../releases/download/all/camscanner-beta-hoo-dles.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22c26e88f48bfe%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22camscanner-beta-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Acamscanner%5C%5C%5C%5C-beta%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22camscanner-beta-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
 </details>
+
+#### [heval99 (Beta only):](https://github.com/heval99/Heval-Morphe-Patches)
+
+| [Beta version](https://github.com/heval99/Heval-Morphe-Patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/camscanner-beta-heval99.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22a61cf8fccf3f%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22camscanner-beta-heval99%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Acamscanner%5C%5C%5C%5C-beta%5C%5C%5C%5C-heval99%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22camscanner-beta-heval99%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
+> CamScanner is currently available in the Heval pre-release bundle, not its latest stable release. The current target is Heval `v3.3.0-dev.11` with CamScanner `7.29.6.2611250000`; the beta build follows the latest published pre-release patch bundle.
 
 ---
 
@@ -1752,6 +1778,22 @@ Web version:
 
 ---
 
+### [Trakt:](https://play.google.com/store/apps/details?id=tv.trakt.trakt)
+
+#### [hyzor:](https://github.com/hyzor/hyzor-morphe-patches)
+
+| [Stable version](https://github.com/hyzor/hyzor-morphe-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/trakt-arm64-v8a-hyzor.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2264d177b93cdb%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22trakt-hyzor%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atrakt%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-hyzor%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22trakt-hyzor%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
+| [Beta version](https://github.com/hyzor/hyzor-morphe-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a](../../releases/download/all/trakt-arm64-v8a-beta-hyzor.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2288a46c16e919%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22trakt-beta-hyzor%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atrakt%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-hyzor%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22trakt-beta-hyzor%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
+> The upstream bundle targets Trakt `3.31.0` and includes a Fix sign-in patch for OAuth on re-signed builds. Back up app data and uninstall the stock installation before installing the re-signed APK.
+
+---
+
 ### [Truecaller:](https://play.google.com/store/apps/details?id=com.truecaller)
 
 #### [Bufferk:](https://github.com/bufferk/morphe-patches)
@@ -2003,6 +2045,15 @@ Web version:
 | --- | --- |
 | [Universal](../../releases/download/all/waze-beta-rushiranpise.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2259a3c7943638%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22waze-beta-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Awaze%5C%5C%5C%5C-beta%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22waze-beta-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
 
+#### [Forsigh:](https://github.com/Forsigh/waze-patches)
+
+| [Stable version](https://github.com/Forsigh/waze-patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a (Android 10+)](../../releases/download/all/waze-arm64-v8a-forsigh.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22970d0ff09cd2%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22waze-forsigh%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Awaze%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-forsigh%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22waze-forsigh%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
+
+> The stable patch release targets Waze 5.28.4.900, which is available from the configured APKMirror source. The upstream beta targets Waze 5.29.0.0, but that stock version is not yet available from the configured source, so no automated beta build is offered. The beta release notes also mark phone-dependent behaviour as unverified.
+
 ---
 
 ### [WhatsApp:](https://play.google.com/store/apps/details?id=com.whatsapp)
@@ -2252,6 +2303,27 @@ Web version:
 </details>
 
 <details>
+  <summary>ccloud-admin</summary>
+
+[Patches](https://github.com/ccloud-admin/gearhead-patches) - [GPL-3.0](https://github.com/ccloud-admin/gearhead-patches/blob/main/LICENSE) - [NOTICE](https://github.com/ccloud-admin/gearhead-patches/blob/main/NOTICE)
+
+</details>
+
+<details>
+  <summary>Forsigh</summary>
+
+[Patches](https://github.com/Forsigh/waze-patches) - [GPL-3.0](https://github.com/Forsigh/waze-patches/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>6zev</summary>
+
+[Patches](https://github.com/6zev/morphe-patches) - [GPL-3.0](https://github.com/6zev/morphe-patches/blob/main/LICENSE) - [NOTICE](https://github.com/6zev/morphe-patches/blob/main/NOTICE)
+
+</details>
+
+<details>
   <summary>MightyMich (mich111discord)</summary>
 
 [Patches](https://github.com/mich111discord/MightyMichs-Patches) - [GPL-3.0](https://github.com/mich111discord/MightyMichs-Patches/blob/main/LICENSE)
@@ -2327,3 +2399,14 @@ Web version:
 [tdl](https://github.com/iyear/tdl) - [AGPL-3.0](https://github.com/iyear/tdl/blob/master/LICENSE)
 
 ---
+
+## Manual-only patch sources
+
+### tvQuickActions Pro
+
+- **Package:** `dev.vodik7.tvquickactions`
+- **Patch source:** [6zev/morphe-patches](https://github.com/6zev/morphe-patches)
+- **Current supported app version:** `3.8.0`
+- **Current published patch list:** `Unlock premium` (bundle README describes additional source patches; the generated patch list currently exposes this one patch).
+
+The upstream repository documents adding its source URL in Morphe Manager and patching an original, unmodified copy of the app. This repository does not have a verified automated stock-APK source for this package, and the upstream project does not currently publish a `.mpp` release asset. For that reason, tvQuickActions is documented as manual-only rather than adding a build target that would fail CI. Use your own original APK and follow the upstream instructions; uninstall the original app before installing the re-signed build and back up its data first. Match the APK architecture to the target device when using the native-engine patch.

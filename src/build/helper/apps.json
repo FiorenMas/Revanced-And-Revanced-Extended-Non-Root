@@ -233,6 +233,13 @@
 		"yqtrack.app": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=all-in-one-package-tracking",
 			"example_url": "https://www.apkmirror.com/apk/17track/all-in-one-package-tracking/17track-package-tracker-3-1-6899-release/"
+		},
+		"com.google.android.projection.gearhead": {
+			"list_url": "https://www.apkmirror.com/apk/google-inc/android-auto/"
+		},
+		"tv.trakt.trakt": {
+			"list_url": "https://www.apkmirror.com/apk/trakt/trakt/",
+			"example_url": "https://www.apkmirror.com/apk/trakt/trakt/trakt-tv-shows-movies-3-31-0-release/"
 		}
 	},
 	"apkpure": {

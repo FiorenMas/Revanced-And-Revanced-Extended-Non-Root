@@ -29,6 +29,16 @@ For AliExpress, Network Analyzer and Showly using hxreborn's Morphe patches, sel
 
 For 17TRACK and Nova Launcher using rimixyz and hyzor patches, select `rimixyz` or `hyzor`, respectively. Both have separate `Beta` choices.
 
+For Trakt using hyzor patches, select `hyzor Trakt` or `hyzor Trakt Beta`.
+
+For Android Auto using Gearhead Patches, select `gearhead` or `gearhead Beta`. The patch author marks non-rooted use as untested; a re-signed Android Auto may not connect to a car.
+
+For Waze using Forsigh patches, select `forsigh`. This is an additional stable build alongside the existing rushiranpise Waze builds. The Forsigh beta currently targets Waze 5.29.0.0, which is not yet available from the configured APKMirror source, so it is not an automated build choice.
+
+For CamScanner using Heval Morphe Patches, select `heval99 CamScanner Beta`. CamScanner is currently present in the Heval pre-release bundle only.
+
+For tvQuickActions Pro, add `https://github.com/6zev/morphe-patches` as a patch source in Morphe Manager and patch your own original APK. It is manual-only because the upstream source does not currently publish a `.mpp` release asset and the repository has no verified automated stock-APK source for this package.
+
 For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, select `heval99` in the `1. Manual Patch` workflow.
 
 For WhatsApp using MightyMich patches, select `MightyMich` in the `1. Manual Patch` workflow.
@@ -50,6 +60,11 @@ And then go to Readme click download your patched apps!
 You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/`. It contains a lot of folders that are named after the apps you’re patching. Each folder has two files: exclude-patches and include-patches. Edit these files with the patches you like, putting one patch per line, following the patches list here:
 
 * For 17TRACK using rimixyz: https://github.com/rimixyz/morphe-patches
+* For Trakt using hyzor: https://github.com/hyzor/hyzor-morphe-patches
+* For Android Auto using Gearhead Patches: https://github.com/ccloud-admin/gearhead-patches
+* For Waze using Forsigh: https://github.com/Forsigh/waze-patches
+* For CamScanner using Heval Morphe Patches: https://github.com/heval99/Heval-Morphe-Patches
+* For tvQuickActions Pro: https://github.com/6zev/morphe-patches
 * For Nova Launcher using hyzor: https://github.com/hyzor/hyzor-morphe-patches
 * For AliExpress, Network Analyzer and Showly using hxreborn: https://github.com/hxreborn/morphe-patches
 * For Revanced: https://github.com/revanced/revanced-patches
@@ -60,6 +75,12 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 For AliExpress, use [aliexpress-hxreborn](../src/patches/aliexpress-hxreborn).
 
 For 17TRACK, Showly and Nova Launcher, use [17track-rimixyz](../src/patches/17track-rimixyz), [showly-hxreborn](../src/patches/showly-hxreborn) and [nova-launcher-hyzor](../src/patches/nova-launcher-hyzor), respectively.
+
+For Trakt, Android Auto and Waze, use [trakt-hyzor](../src/patches/trakt-hyzor), [android-auto-gearhead](../src/patches/android-auto-gearhead) and [waze-forsigh](../src/patches/waze-forsigh), respectively.
+
+For CamScanner using Heval Morphe Patches, use [camscanner-heval99](../src/patches/camscanner-heval99). This target currently follows the upstream pre-release channel.
+
+For tvQuickActions Pro, use [tvquickactions-6zev](../src/patches/tvquickactions-6zev) as the reference selection. The automated repository workflow does not build it; add the source directly in Morphe Manager and patch your own original APK.
 
 For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
 
@@ -87,7 +108,9 @@ For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavin
 
 You should open the folder [Revanced-And-Revanced-Extended-Non-Root/src/options/](../src/options). It contains files revanced-extended.json, anddea.json... edit those file the same as you would options.json
 
-For 17TRACK and Nova Launcher, use [rimixyz.json](../src/options/rimixyz.json) and [hyzor.json](../src/options/hyzor.json), respectively.
+For 17TRACK, use [rimixyz.json](../src/options/rimixyz.json). Nova Launcher and Trakt both use [hyzor.json](../src/options/hyzor.json).
+
+For Android Auto, Waze and tvQuickActions, use [gearhead.json](../src/options/gearhead.json), [forsigh.json](../src/options/forsigh.json) and [6zev.json](../src/options/6zev.json), respectively.
 
 For AliExpress, Network Analyzer and Showly, use [hxreborn.json](../src/options/hxreborn.json).
 
@@ -120,6 +143,11 @@ Example Youtube apps include patches:
 I’m so sorry about this, but my repository only patches apps from “scripts” by other devs. I can’t fix errors when apps face errors, so if you get errors, please make an issue in [Revanced](https://github.com/revanced/revanced-patches), [Revanced Extended](https://github.com/inotia00/revanced-patches/tree/revanced-extended) or [Revanced Extended Android 6 & 7](https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended) repositories.
 
 For issues with rimixyz or hyzor patches, use the [rimixyz issue tracker](https://github.com/rimixyz/morphe-patches/issues) or [hyzor issue tracker](https://github.com/hyzor/hyzor-morphe-patches/issues).
+For issues with Gearhead Patches, use the [gearhead issue tracker](https://github.com/ccloud-admin/gearhead-patches/issues).
+
+For issues with Forsigh Waze patches, use the [Forsigh issue tracker](https://github.com/Forsigh/waze-patches/issues).
+
+For issues with tvQuickActions patches, use the [6zev issue tracker](https://github.com/6zev/morphe-patches/issues).
 
 For issues with hxreborn patches, use the [hxreborn patch issue tracker](https://github.com/hxreborn/morphe-patches/issues).
 

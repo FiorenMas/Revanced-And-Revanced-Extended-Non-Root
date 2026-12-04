@@ -285,6 +285,30 @@ jobs:
         id: check-nova-launcher-hyzor-beta
         if: steps.check-gh.outputs.internet_error == '0'
         run: bash src/etc/ci.sh hyzor/hyzor-morphe-patches patch-beta nova-launcher-beta-hyzor.apk
+      - name: Check new patch Trakt (hyzor)
+        id: check-trakt-hyzor
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh hyzor/hyzor-morphe-patches patch-stable trakt-arm64-v8a-hyzor.apk
+      - name: Check new patch Trakt (hyzor) Beta
+        id: check-trakt-hyzor-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh hyzor/hyzor-morphe-patches patch-beta trakt-arm64-v8a-beta-hyzor.apk
+      - name: Check new patch Android Auto (gearhead)
+        id: check-android-auto-gearhead
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh ccloud-admin/gearhead-patches patch-stable android-auto-arm64-v8a-gearhead.apk
+      - name: Check new patch Android Auto (gearhead) Beta
+        id: check-android-auto-gearhead-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh ccloud-admin/gearhead-patches patch-beta android-auto-arm64-v8a-beta-gearhead.apk
+      - name: Check new patch Waze (Forsigh)
+        id: check-waze-forsigh
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh Forsigh/waze-patches patch-stable waze-arm64-v8a-forsigh.apk
+      - name: Check new patch CamScanner (heval99) Beta
+        id: check-camscanner-heval99-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh heval99/Heval-Morphe-Patches patch-beta camscanner-beta-heval99.apk
       - name: Select providers with new or missing patches
         id: select
         env:

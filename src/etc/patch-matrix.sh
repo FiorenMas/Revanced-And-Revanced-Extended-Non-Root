@@ -105,4 +105,10 @@ rimixyz|rimixyz.sh||check-17track-rimixyz|||rimixyz Stable|17TRACK
 rimixyz Beta|rimixyz-beta.sh||check-17track-rimixyz-beta|||rimixyz Beta|17TRACK
 hyzor|hyzor.sh||check-nova-launcher-hyzor|stable||hyzor Stable|Nova Launcher
 hyzor Beta|hyzor-beta.sh||check-nova-launcher-hyzor-beta|beta||hyzor Beta|Nova Launcher
+hyzor Trakt|hyzor.sh|trakt|check-trakt-hyzor|stable||hyzor Trakt Stable|Trakt
+hyzor Trakt Beta|hyzor-beta.sh|trakt|check-trakt-hyzor-beta|beta||hyzor Trakt Beta|Trakt
+gearhead|gearhead.sh||check-android-auto-gearhead|stable||Android Auto (gearhead) Stable|Android Auto
+gearhead Beta|gearhead-beta.sh||check-android-auto-gearhead-beta|beta||Android Auto (gearhead) Beta|Android Auto
+forsigh|waze-forsigh.sh||check-waze-forsigh|stable||Waze (Forsigh) Stable|Waze
+heval99 CamScanner Beta|heval99-beta.sh|camscanner|check-camscanner-heval99-beta|beta||CamScanner (heval99) Beta|CamScanner
 PROVIDERS

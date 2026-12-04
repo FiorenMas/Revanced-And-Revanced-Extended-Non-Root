@@ -56,6 +56,10 @@ on:
           - 'jagjordi Beta'
           - 'amfakh'
           - 'amfakh Beta'
+          - 'rimixyz'
+          - 'rimixyz Beta'
+          - 'hyzor'
+          - 'hyzor Beta'
           - 'Dropped Patches - indrastorms'
   workflow_call:
     inputs:

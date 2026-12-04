@@ -25,7 +25,9 @@ Follow these steps to run the workflow for Manual Patch apps!
 
 For YouTube and YouTube Music using lavinhoque33's ReVanced Extended patches, select `RVX-lavinhoque33` in the `1. Manual Patch` workflow.
 
-For AliExpress and Network Analyzer using hxreborn's Morphe patches, select `hxreborn` in the `1. Manual Patch` workflow.
+For AliExpress, Network Analyzer and Showly using hxreborn's Morphe patches, select `hxreborn` in the `1. Manual Patch` workflow.
+
+For 17TRACK and Nova Launcher using rimixyz and hyzor patches, select `rimixyz` or `hyzor`, respectively. Both have separate `Beta` choices.
 
 For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, select `heval99` in the `1. Manual Patch` workflow.
 
@@ -47,13 +49,17 @@ And then go to Readme click download your patched apps!
 
 You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/`. It contains a lot of folders that are named after the apps you’re patching. Each folder has two files: exclude-patches and include-patches. Edit these files with the patches you like, putting one patch per line, following the patches list here:
 
-* For AliExpress and Network Analyzer using hxreborn: https://github.com/hxreborn/morphe-patches
+* For 17TRACK using rimixyz: https://github.com/rimixyz/morphe-patches
+* For Nova Launcher using hyzor: https://github.com/hyzor/hyzor-morphe-patches
+* For AliExpress, Network Analyzer and Showly using hxreborn: https://github.com/hxreborn/morphe-patches
 * For Revanced: https://github.com/revanced/revanced-patches
 * For Revanced Extended: https://github.com/inotia00/revanced-patches/tree/revanced-extended
 * For Revanced Extended forked by lavinhoque33: https://github.com/lavinhoque33/revanced-patches
 * For Revanced Extended Android 6 & 7: https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended
 
 For AliExpress, use [aliexpress-hxreborn](../src/patches/aliexpress-hxreborn).
+
+For 17TRACK, Showly and Nova Launcher, use [17track-rimixyz](../src/patches/17track-rimixyz), [showly-hxreborn](../src/patches/showly-hxreborn) and [nova-launcher-hyzor](../src/patches/nova-launcher-hyzor), respectively.
 
 For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
 
@@ -81,7 +87,9 @@ For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavin
 
 You should open the folder [Revanced-And-Revanced-Extended-Non-Root/src/options/](../src/options). It contains files revanced-extended.json, anddea.json... edit those file the same as you would options.json
 
-For AliExpress and Network Analyzer, use [hxreborn.json](../src/options/hxreborn.json).
+For 17TRACK and Nova Launcher, use [rimixyz.json](../src/options/rimixyz.json) and [hyzor.json](../src/options/hyzor.json), respectively.
+
+For AliExpress, Network Analyzer and Showly, use [hxreborn.json](../src/options/hxreborn.json).
 
 For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, use [heval99.json](../src/options/heval99.json).
 
@@ -110,6 +118,8 @@ Example Youtube apps include patches:
 ### Q: I am facing errors using your apps, what do I do?
 
 I’m so sorry about this, but my repository only patches apps from “scripts” by other devs. I can’t fix errors when apps face errors, so if you get errors, please make an issue in [Revanced](https://github.com/revanced/revanced-patches), [Revanced Extended](https://github.com/inotia00/revanced-patches/tree/revanced-extended) or [Revanced Extended Android 6 & 7](https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended) repositories.
+
+For issues with rimixyz or hyzor patches, use the [rimixyz issue tracker](https://github.com/rimixyz/morphe-patches/issues) or [hyzor issue tracker](https://github.com/hyzor/hyzor-morphe-patches/issues).
 
 For issues with hxreborn patches, use the [hxreborn patch issue tracker](https://github.com/hxreborn/morphe-patches/issues).
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# hxreborn builds for AliExpress and Network Analyzer
+# hxreborn builds for AliExpress, Network Analyzer and Showly
 source ./src/build/utils.sh
 #################################################
 # Download requirements
@@ -20,6 +20,17 @@ case "${1:-aliexpress}" in
         detect_version "net.techet.netanalyzerlite.an"
         get_apk "net.techet.netanalyzerlite.an" "network-analyzer" "bundle" "universal"
         patch "network-analyzer" "hxreborn"
+        ;;
+    showly)
+        # Patch Showly (Universal)
+        get_patches_key "showly-hxreborn"
+        detect_version "com.michaldrabik.showly2"
+        if [[ -z "$version" ]]; then
+            red_log "[-] No compatible version found for com.michaldrabik.showly2"
+            exit 1
+        fi
+        get_apk "com.michaldrabik.showly2" "showly" "apk" || exit 1
+        patch "showly" "hxreborn"
         ;;
     *)
         red_log "[-] Unknown build: $1"

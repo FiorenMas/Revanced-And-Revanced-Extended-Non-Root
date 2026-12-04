@@ -261,6 +261,30 @@ jobs:
         id: check-smart-life-amfakh-beta
         if: steps.check-gh.outputs.internet_error == '0'
         run: bash src/etc/ci.sh amfakh/fakh-patches patch-beta smart-life-beta-amfakh.apk
+      - name: Check new patch 17TRACK (rimixyz)
+        id: check-17track-rimixyz
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh rimixyz/morphe-patches patch-stable 17track-rimixyz.apk
+      - name: Check new patch 17TRACK (rimixyz) Beta
+        id: check-17track-rimixyz-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh rimixyz/morphe-patches patch-beta 17track-beta-rimixyz.apk
+      - name: Check new patch Showly (hxreborn)
+        id: check-showly-hxreborn
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh hxreborn/morphe-patches patch-stable showly-hxreborn.apk
+      - name: Check new patch Showly (hxreborn) Beta
+        id: check-showly-hxreborn-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh hxreborn/morphe-patches patch-beta showly-beta-hxreborn.apk
+      - name: Check new patch Nova Launcher (hyzor)
+        id: check-nova-launcher-hyzor
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh hyzor/hyzor-morphe-patches patch-stable nova-launcher-hyzor.apk
+      - name: Check new patch Nova Launcher (hyzor) Beta
+        id: check-nova-launcher-hyzor-beta
+        if: steps.check-gh.outputs.internet_error == '0'
+        run: bash src/etc/ci.sh hyzor/hyzor-morphe-patches patch-beta nova-launcher-beta-hyzor.apk
       - name: Select providers with new or missing patches
         id: select
         env:

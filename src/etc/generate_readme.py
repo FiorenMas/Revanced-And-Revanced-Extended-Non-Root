@@ -385,8 +385,6 @@ def generate_readme(readme, repository):
         + '\n'.join(other) + '\n\n</details>',
         '**Dependency:** [MicroG RE](#microg-re) · **Help:** [FAQ](docs/Frequently%20Asked%20Questions.md)',
     ]
-    if '\n### tvQuickActions Pro\n' in readme[catalog_end:]:
-        index.append('**Manual only:** [tvQuickActions Pro](#tvquickactions-pro)')
     index.extend((
         '**Quick start:** Choose an app, expand its name, then select a provider (if needed). '
         'Choose a channel if offered, then tap an APK link; use Universal if unsure and available.',

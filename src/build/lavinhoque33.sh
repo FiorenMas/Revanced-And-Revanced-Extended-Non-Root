@@ -9,9 +9,7 @@ lavinhoque33_dl(){
 1() {
 	lavinhoque33_dl
 	# Patch YouTube:
-	get_patches_key "youtube-lavinhoque33"
-	get_apk "com.google.android.youtube" "youtube" "apk"
-	patch "youtube" "lavinhoque33"
+	patch_app "youtube-lavinhoque33" "lavinhoque33" "com.google.android.youtube" "youtube" "apk"
 	# Remove unused architectures
 	for i in {0..3}; do
 		get_patches_key "youtube-lavinhoque33"
@@ -21,9 +19,7 @@ lavinhoque33_dl(){
 2() {
 	lavinhoque33_dl
 	# Patch YouTube Music (Arm64-v8a):
-	get_patches_key "youtube-music-lavinhoque33"
-	get_apk "com.google.android.apps.youtube.music" "youtube-music-arm64-v8a" "apk" "arm64-v8a"
-	patch "youtube-music-arm64-v8a" "lavinhoque33"
+	patch_app "youtube-music-lavinhoque33" "lavinhoque33" "com.google.android.apps.youtube.music" "youtube-music-arm64-v8a" "apk" "arm64-v8a"
 }
 case "$1" in
     1)

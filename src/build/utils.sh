@@ -74,6 +74,12 @@ dl_patch_release() {
   done < <(jq -r '.[] | [.name, .browser_download_url] | @tsv' <<< "$assets")
 }
 
+# Common setup for providers that use the Morphe CLI and channel-aware patch releases.
+morphe_requirements() {
+  dl_gh "morphe-desktop" "MorpheApp" "latest"
+  dl_patch_release "$1"
+}
+
 # Download GitHub release assets. CLI tools are handled separately from patch bundles.
 dl_gh() {
   local repo=$1 owner=$2 tag=$3 cli_kind="" cli_asset="" release_json endpoint url name attempt jar prerelease_tag
@@ -1185,7 +1191,8 @@ morphe_patch() {
 	return $?
 }
 
-patch() {
+patch_with_mode() {
+	local mode=$3
 	green_log "[+] Patching $1:"
 	if [ ! -f "./download/$1.apk" ]; then
 		red_log "[-] Not found $1.apk"
@@ -1202,9 +1209,9 @@ patch() {
 	echo "Patching with $patch_type"
 	unset CI GITHUB_ACTION GITHUB_ACTIONS GITHUB_ACTOR GITHUB_ENV GITHUB_EVENT_NAME GITHUB_EVENT_PATH GITHUB_HEAD_REF GITHUB_JOB GITHUB_REF GITHUB_REPOSITORY GITHUB_RUN_ID GITHUB_RUN_NUMBER GITHUB_SHA GITHUB_WORKFLOW GITHUB_WORKSPACE RUN_ID RUN_NUMBER
 	if [ "$patch_type" = "morphe" ]; then
-		morphe_patch "$1" "$2" single || { red_log "[-] Morphe patch failed: $1"; exit 1; }
+		morphe_patch "$1" "$2" "$mode" || { red_log "[-] Morphe patch failed: $1"; exit 1; }
 	else
-		reseam_patch "$1" "$2" single || { red_log "[-] Reseam patch failed: $1"; exit 1; }
+		reseam_patch "$1" "$2" "$mode" || { red_log "[-] Reseam patch failed: $1"; exit 1; }
 	fi
 	unset version
 	unset lock_version
@@ -1214,33 +1221,23 @@ patch() {
 	unset exclusivePatches
 }
 
+patch() {
+	patch_with_mode "$1" "$2" single
+}
+
 patch_multi() {
-	green_log "[+] Patching $1:"
-	if [ ! -f "./download/$1.apk" ]; then
-		red_log "[-] Not found $1.apk"
-		exit 1
-	fi
+	patch_with_mode "$1" "$2" multi
+}
 
-	local patch_type
-	patch_type=$(patch_format)
-	if [ -z "$patch_type" ]; then
-		red_log "[-] No patch bundle found (*.mpp or *.reseam)"
-		exit 1
-	fi
-
-	echo "Patching with $patch_type"
-	unset CI GITHUB_ACTION GITHUB_ACTIONS GITHUB_ACTOR GITHUB_ENV GITHUB_EVENT_NAME GITHUB_EVENT_PATH GITHUB_HEAD_REF GITHUB_JOB GITHUB_REF GITHUB_REPOSITORY GITHUB_RUN_ID GITHUB_RUN_NUMBER GITHUB_SHA GITHUB_WORKFLOW GITHUB_WORKSPACE RUN_ID RUN_NUMBER
-	if [ "$patch_type" = "morphe" ]; then
-		morphe_patch "$1" "$2" multi || { red_log "[-] Morphe patch failed: $1"; exit 1; }
-	else
-		reseam_patch "$1" "$2" multi || { red_log "[-] Reseam patch failed: $1"; exit 1; }
-	fi
-	unset version
-	unset lock_version
-	unset excludePatches
-	unset includePatches
-	unset keepPrefix
-	unset exclusivePatches
+# Standard APKMirror build: selection key, options key, package, APK name,
+# followed by the optional type, architecture, DPI and minimum Android version.
+# Custom version selection, split extraction and alternative sources stay explicit.
+patch_app() {
+	local selection=$1 options=$2 package=$3 app=$4
+	shift 4
+	get_patches_key "$selection"
+	get_apk "$package" "$app" "$@" || exit 1
+	patch "$app" "$options"
 }
 
 lspatch() {

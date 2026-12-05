@@ -53,6 +53,8 @@ The scheduled workflow also checks each enabled Beta APK filename. If any varian
 
 And then go to Readme click download your patched apps!
 
+For adding or maintaining automated build providers and app targets, see the [provider maintenance guide](Adding-Patch-Providers.md).
+
 ---
 
 ### Q: I want to use custom patches for patching my apps. How can I do it?

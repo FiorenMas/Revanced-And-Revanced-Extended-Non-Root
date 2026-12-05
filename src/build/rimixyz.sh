@@ -3,8 +3,7 @@
 source ./src/build/utils.sh
 #################################################
 # Download requirements
-dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_patch_release "rimixyz/morphe-patches"
+morphe_requirements "rimixyz/morphe-patches"
 #################################################
 get_patches_key "17track-rimixyz"
 if ! versions=$(list_versions_morphe "yqtrack.app") || [[ -z "$versions" ]]; then

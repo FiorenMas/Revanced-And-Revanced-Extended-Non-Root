@@ -3,8 +3,7 @@
 source ./src/build/utils.sh
 #################################################
 # Download requirements
-dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_patch_release "hxreborn/morphe-patches"
+morphe_requirements "hxreborn/morphe-patches"
 #################################################
 case "${1:-aliexpress}" in
     aliexpress)

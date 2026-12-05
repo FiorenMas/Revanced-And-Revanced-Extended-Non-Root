@@ -3,26 +3,19 @@
 source ./src/build/utils.sh
 # Download requirements
 arandomhooman_dl(){
-	dl_gh "morphe-desktop" "MorpheApp" "latest"
-	dl_patch_release "arandomhooman/hoomans-morphe-patches"
+	morphe_requirements "arandomhooman/hoomans-morphe-patches"
 }
 1() {
 	arandomhooman_dl
 	# Patch Twitch
-	get_patches_key "twitch-arandomhooman"
-	get_apk "tv.twitch.android.app" "twitch" "bundle"
-	patch "twitch" "arandomhooman"
+	patch_app "twitch-arandomhooman" "arandomhooman" "tv.twitch.android.app" "twitch" "bundle"
 	# Patch Tumblr
-	get_patches_key "tumblr-arandomhooman"
-	get_apk "com.tumblr" "tumblr" "bundle"
-	patch "tumblr" "arandomhooman"
+	patch_app "tumblr-arandomhooman" "arandomhooman" "com.tumblr" "tumblr" "bundle"
 }
 2() {
 	arandomhooman_dl
 	# Battery Guru
-	get_patches_key "battery-guru-arandomhooman"
-	get_apk "com.paget96.batteryguru" "battery-guru" "apk"
-	patch "battery-guru" "arandomhooman"
+	patch_app "battery-guru-arandomhooman" "arandomhooman" "com.paget96.batteryguru" "battery-guru" "apk"
 }
 case "$1" in
     1)

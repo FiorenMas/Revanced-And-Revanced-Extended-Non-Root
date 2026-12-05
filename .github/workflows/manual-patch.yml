@@ -91,12 +91,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
-      - name: Expand selected providers
+      - name: Plan isolated build targets (maximum 254 jobs)
         id: plan
         env:
           PATCH_ORG: ${{ inputs.org }}
           PATCH_ORGS: ${{ inputs.orgs }}
-        run: sh src/etc/patch-matrix.sh manual
+        run: sh src/etc/patch-matrix.sh
 
   patch:
     name: Patch ${{ matrix.name }}
@@ -109,20 +109,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6.0.2
-      - name: Preparing to patch
+      - name: Prepare patch tools and download services
         uses: ./.github/actions/preparing
         with:
           install_python_deps: ${{ matrix.setup == 'rushiranpise' && 'true' || 'false' }}
           install_usque: ${{ matrix.setup == 'rushiranpise' && 'true' || 'false' }}
           python_requirements: src/build/helper/ggplay_dl/requirements.txt
-      - name: Check github connection
+      - name: Check GitHub connectivity
         id: check-gh
         run: bash src/etc/connection.sh
       - name: Check experimental support versions
         id: experimental-check
         if: steps.check-gh.outputs.internet_error == '0' && matrix.setup == 'experimental'
         uses: ./.github/actions/experimental-check
-      - name: Patch apk
+      - name: Build APKs for selected targets
         id: patch
         if: steps.check-gh.outputs.internet_error == '0'
         env:
@@ -132,6 +132,6 @@ jobs:
           youtube_music_experimental_support: ${{ steps.experimental-check.outputs.youtube_music_experimental_support }}
           reddit_experimental_support: ${{ steps.experimental-check.outputs.reddit_experimental_support }}
         run: bash src/build/patch-batch.sh
-      - name: Releasing APK files
+      - name: Publish successfully built APKs
         if: ${{ !cancelled() && steps.patch.outputs.has_apks == 'true' }}
         uses: ./.github/actions/release

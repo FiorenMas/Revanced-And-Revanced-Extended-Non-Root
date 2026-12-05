@@ -3,8 +3,7 @@
 source ./src/build/utils.sh
 #################################################
 # Download requirements
-dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_patch_release "Forsigh/waze-patches"
+morphe_requirements "Forsigh/waze-patches"
 #################################################
 get_patches_key "waze-forsigh"
 detect_version "com.waze"

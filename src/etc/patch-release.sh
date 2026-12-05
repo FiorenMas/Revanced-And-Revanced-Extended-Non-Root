@@ -1,14 +1,19 @@
 #!/bin/bash
 
-# Resolve one published patch release for both the build and scheduled check.
-patch_release() (
-    set -o pipefail
-    gh api --paginate "repos/$1/releases?per_page=100" | jq -se --arg channel "$2" '
-        add | map(select(.draft == false and .published_at != null)
+# Select the same published release from either a fetched response or the API.
+patch_release_from_json() {
+    jq -e --arg channel "$2" '
+        map(select(.draft == false and .published_at != null)
             | select($channel == "beta" or .prerelease == false))
         | sort_by(.published_at, (.prerelease | not), .id) | last
         | select(. != null)
-    '
+    ' <<< "$1"
+}
+
+patch_release() (
+    set -o pipefail
+    releases=$(gh api --paginate "repos/$1/releases?per_page=100" | jq -s 'add // []') || exit 1
+    patch_release_from_json "$releases" "$2"
 )
 
 # Only the patch formats consumed by utils.sh; stable keeps the dev-asset exclusion.

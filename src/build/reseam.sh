@@ -85,6 +85,14 @@ Reseam_dl(){
 	get_apk "org.telegram.messenger" "telegram" "apk"
 	patch "telegram" "reseam"
 }
+7() {
+	Reseam_dl
+	# Patch Messenger:
+	# Arm64-v8a
+	get_patches_key "messenger-reseam"
+	get_apk "com.facebook.orca" "messenger-arm64-v8a" "apk" "arm64-v8a" "nodpi" "Android 9.0+"
+	patch "messenger-arm64-v8a" "reseam"
+}
 case "$1" in
     1)
         1
@@ -103,5 +111,8 @@ case "$1" in
         ;;
     6)
         6
+        ;;
+    7)
+        7
         ;;
 esac

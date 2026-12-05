@@ -58,8 +58,8 @@ jq -Rrse --arg mode "$1" '
 ' <<'PROVIDERS' >> "${GITHUB_OUTPUT}"
 Morphe|morphe.sh|1,2,3|check-morphe|||Morphe Stable|YouTube;Reddit;YouTube Music
 Morphe Beta|morphe-beta.sh|1,2,3|check-morphe-beta||experimental|Morphe Beta|YouTube;Reddit;YouTube Music
-Reseam|reseam.sh|1,2,3,4,5,6|check-reseam|||Reseam Stable|YouTube + YouTube Music;Reddit + Twitter;TikTok + Instagram;Twitch + Discord;Pinterest + Threads;Telegram
-Reseam Beta|reseam-beta.sh|1,2,3,4,5,6|check-reseam-beta|||Reseam Beta|YouTube + YouTube Music;Reddit + Twitter;TikTok + Instagram;Twitch + Discord;Pinterest + Threads;Telegram
+Reseam|reseam.sh|1,2,3,4,5,6,7|check-reseam|||Reseam Stable|YouTube + YouTube Music;Reddit + Twitter;TikTok + Instagram;Twitch + Discord;Pinterest + Threads;Telegram;Messenger
+Reseam Beta|reseam-beta.sh|1,2,3,4,5,6,7|check-reseam-beta|||Reseam Beta|YouTube + YouTube Music;Reddit + Twitter;TikTok + Instagram;Twitch + Discord;Pinterest + Threads;Telegram;Messenger
 DeRevanced|DeRevanced.sh|1,2,3,4,5,6,7,8,9,10|check-derv|||DeRevanced Stable|Google Photos;Messenger + Facebook;Pixiv + Twitch;Tumblr + SoundCloud;RAR;Photomath;Proton Mail + Threads;Viber;Google Recorder;TikTok + TikTok Asia
 DeRevanced Beta|DeRevanced-beta.sh|1,2,3,4,5,6,7,8,9,10|check-derv-beta|||DeRevanced Beta|Google Photos;Messenger + Facebook;Pixiv + Twitch;Tumblr + SoundCloud;RAR;Photomath;Proton Mail + Threads;Viber;Google Recorder;TikTok + TikTok Asia
 RVX-lavinhoque33|lavinhoque33.sh|1,2|check-lavinhoque33-youtube,check-lavinhoque33-youtube-music|||RVX (lavinhoque33) Stable|YouTube;YouTube Music

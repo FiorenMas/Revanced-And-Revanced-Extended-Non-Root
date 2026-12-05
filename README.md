@@ -1006,6 +1006,19 @@ And if you can't install Messenger back again because they check the sign, the a
 
 ### [Messenger:](https://play.google.com/store/apps/details?id=com.facebook.orca)
 
+#### [Reseam:](https://github.com/Reseam/patches)
+
+<table>
+  <tr>
+    <td><a href="../../releases/download/all/messenger-arm64-v8a-reseam.apk">Arm64-v8a &amp; Android 9+</a></td>
+    <td><a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22276f15d325df%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22messenger-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Amessenger%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22messenger-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D"><img src="https://img.shields.io/badge/Add_to-Obtainium-2D7D46" alt="Add to Obtainium"></a></td>
+  </tr>
+</table>
+
+| [Beta version](https://github.com/Reseam/patches/releases) |  |
+| --- | --- |
+| [Arm64-v8a &amp; Android 9+](../../releases/download/all/messenger-arm64-v8a-beta-reseam.apk) | [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22192d658d6b1f%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22messenger-beta-reseam%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Amessenger%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-reseam%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22messenger-beta-reseam%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D) |
+
 #### [gnadgnaoh:](https://github.com/gnadgnaoh/NexAlloy)
 
 <table>

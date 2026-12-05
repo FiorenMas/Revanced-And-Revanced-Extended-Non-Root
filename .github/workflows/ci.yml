@@ -43,6 +43,7 @@ jobs:
           twitter-beta-reseam.apk tiktok-beta-reseam.apk instagram-arm64-v8a-beta-reseam.apk
           twitch-beta-reseam.apk twitch-arm64-v8a-beta-reseam.apk discord-beta-reseam.apk
           pinterest-beta-reseam.apk threads-arm64-v8a-beta-reseam.apk telegram-beta-reseam.apk
+          messenger-arm64-v8a-beta-reseam.apk
           youtube-arm64-v8a-beta-reseam.apk youtube-armeabi-v7a-beta-reseam.apk youtube-x86_64-beta-reseam.apk
           youtube-x86-beta-reseam.apk
       - name: Check new patch RVX lavinhoque33 YouTube

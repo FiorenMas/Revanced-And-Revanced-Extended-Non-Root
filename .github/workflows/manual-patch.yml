@@ -60,6 +60,12 @@ on:
           - 'rimixyz Beta'
           - 'hyzor'
           - 'hyzor Beta'
+          - 'hyzor Trakt'
+          - 'hyzor Trakt Beta'
+          - 'gearhead'
+          - 'gearhead Beta'
+          - 'forsigh'
+          - 'heval99 CamScanner Beta'
           - 'Dropped Patches - indrastorms'
   workflow_call:
     inputs:

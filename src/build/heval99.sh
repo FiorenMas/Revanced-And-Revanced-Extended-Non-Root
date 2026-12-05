@@ -1,5 +1,5 @@
 #!/bin/bash
-# heval99 builds for Truecaller, Shazam and FX File Explorer
+# heval99 builds for Truecaller, Shazam, FX File Explorer and CamScanner
 source ./src/build/utils.sh
 #################################################
 # Download requirements
@@ -27,6 +27,13 @@ case "${1:-truecaller}" in
         detect_version "nextapp.fx"
         get_apk "nextapp.fx" "fx-file-explorer" "apk"
         patch "fx-file-explorer" "heval99"
+        ;;
+    camscanner)
+        # CamScanner is currently available in the Heval pre-release channel.
+        get_patches_key "camscanner-heval99"
+        detect_version "com.intsig.camscanner"
+        get_apk "com.intsig.camscanner" "camscanner" "bundle"
+        patch "camscanner" "heval99"
         ;;
     *)
         red_log "[-] Unknown build: $1"

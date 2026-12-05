@@ -30,6 +30,7 @@ APP_ICON = 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'
 
 
 APP_BADGES = {
+    'android-auto': icon_badge('Android Auto', 'M3 16l2-7h14l2 7M5 16h14M7 16v3M17 16v3M7 12h10', '34A853'),
     'adobe-acrobat': icon_badge('Adobe Acrobat', 'M6 3h8l4 4v14H6zM14 3v5h4M9 16l3-6 3 6M10 14h4', 'B30B00'),
     'flightradar24': icon_badge('Flightradar24', 'M12 2v20M2 12l10-5 10 5M7 19l5-3 5 3', 'F6C343'),
     'network-analyzer': icon_badge('Network Analyzer', 'M12 3v6M5 15v-3h14v3M12 12v3M9 3h6v6H9zM2 15h6v6H2zM9 15h6v6H9zM16 15h6v6h-6z'),
@@ -78,6 +79,7 @@ APP_BADGES = {
     'solid-explorer-file-manager': icon_badge('Solid Explorer File Manager', 'M2 5h8l2 3h10l-3 12H2zM2 11h19'),
     'strava': 'Strava-FC5200?style=for-the-badge&logo=strava&logoColor=white',
     'tasker': icon_badge('Tasker', 'M7 3h10v18H7zM9 12l2 2 4-5'),
+    'trakt': icon_badge('Trakt', 'M4 4h16v16H4zM8 8h8M8 12h5M8 16h8', 'ED1C24'),
     'terabox': icon_badge('TeraBox', 'M6 19h12a4 4 0 0 0 1-8 7 7 0 0 0-13-2 5 5 0 0 0 0 10zM12 15V9M9 12l3-3 3 3'),
     'tiktok-asia': 'TikTok_Asia-000000?style=for-the-badge&logo=tiktok&logoColor=white',
     'truecaller': icon_badge('Truecaller', 'M4 4h5l2 5-3 2q2 4 6 5l2-3 5 2v5C11 22 2 13 4 4z'),

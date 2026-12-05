@@ -3,8 +3,7 @@
 source ./src/build/utils.sh
 #################################################
 # Download requirements
-dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_patch_release "amfakh/fakh-patches"
+morphe_requirements "amfakh/fakh-patches"
 #################################################
 # Patch Smart Life (ARM64-v8a + ARMv7a)
 get_patches_key "smart-life-amfakh"

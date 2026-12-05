@@ -1,0 +1,25 @@
+name: Validate patch configuration
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+      - '.github/actions/**'
+      - 'src/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: Validate scripts, provider choices and full matrix budget
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6.0.2
+      - name: Check shell syntax
+        run: |
+          for script in src/build/*.sh src/etc/*.sh; do
+            bash -n "$script" || exit 1
+          done
+          sh -n src/etc/patch-matrix.sh
+      - name: Validate catalog and plan every provider (no APK builds)
+        run: bash src/etc/validate-catalog.sh

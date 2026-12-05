@@ -3,24 +3,19 @@
 source ./src/build/utils.sh
 # Download requirements
 bufferk_dl(){
-	dl_gh "morphe-desktop" "MorpheApp" "latest"
-	dl_patch_release "bufferk/morphe-patches"
+	morphe_requirements "bufferk/morphe-patches"
 }
 1() {
 	bufferk_dl
 	# Patch Brave Browser
 	#Arm64-v8a
-	get_patches_key "brave-browser-bufferk"
-	get_apk "com.brave.browser" "brave-browser-arm64-v8a" "bundle" "arm64-v8a"
-	patch "brave-browser-arm64-v8a" "bufferk"
+	patch_app "brave-browser-bufferk" "bufferk" "com.brave.browser" "brave-browser-arm64-v8a" "bundle" "arm64-v8a"
 }
 2() {
 	bufferk_dl
 	# Patch Truecaller:
 	# Arm64-v8a
-	get_patches_key "truecaller-bufferk"
-	get_apk "com.truecaller" "truecaller-arm64-v8a" "bundle"
-	patch "truecaller-arm64-v8a" "bufferk"
+	patch_app "truecaller-bufferk" "bufferk" "com.truecaller" "truecaller-arm64-v8a" "bundle"
 	# Patch Medium
 	#get_patches_key "medium-bufferk"
 	#near_version="1"

@@ -3,8 +3,7 @@
 source ./src/build/utils.sh
 #################################################
 # Download requirements
-dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_patch_release "jagjordi/morphe-patches"
+morphe_requirements "jagjordi/morphe-patches"
 #################################################
 # Patch Flightradar24 (Arm64-v8a)
 get_patches_key "flightradar24-jagjordi"

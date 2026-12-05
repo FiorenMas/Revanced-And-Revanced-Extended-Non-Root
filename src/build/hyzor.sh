@@ -3,8 +3,7 @@
 source ./src/build/utils.sh
 #################################################
 # Download requirements
-dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_patch_release "hyzor/hyzor-morphe-patches"
+morphe_requirements "hyzor/hyzor-morphe-patches"
 #################################################
 case "${1:-nova-launcher}" in
     nova-launcher)

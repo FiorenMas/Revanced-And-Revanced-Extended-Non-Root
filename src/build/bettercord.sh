@@ -3,8 +3,7 @@
 source ./src/build/utils.sh
 #################################################
 # Download requirements
-dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_patch_release "Kevz-ozz/Bettercord-Patches"
+morphe_requirements "Kevz-ozz/Bettercord-Patches"
 #################################################
 # Patch Discord
 get_patches_key "discord-bettercord"

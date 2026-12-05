@@ -1,49 +1,27 @@
 #!/bin/bash
-# Revanced Extended forked by Anddea build
+# Revanced Extended forked by Anddea. Keep the historical APK names.
 source src/build/utils.sh
-# Download requirements
+variant=${BUILD_VARIANT:-stable}
+case "$variant" in
+    stable) dl_gh "revanced-patches" "anddea" "latest" ;;
+    beta) PATCH_CHANNEL=beta dl_patch_release "anddea/revanced-patches" ;;
+    *) red_log "[-] Unknown Anddea channel: $variant"; exit 1 ;;
+esac
+dl_gh "reseam" "Reseam" "latest"
 
-anddea_dl(){
-	dl_gh "revanced-patches" "anddea" "latest"
-	dl_gh "reseam" "Reseam" "latest"
-}
-
-1() {
-	anddea_dl
-	# Patch YouTube:
-	get_patches_key "youtube-rve-anddea"
-	get_apk "com.google.android.youtube" "youtube-stable" "apk"
-	patch "youtube-stable" "anddea"
-	# Remove unused architectures
-	for i in {0..3}; do
-		split_arch "youtube-stable" "anddea"
-	done
-}
-2() {
-	anddea_dl
-	# Patch YouTube Music Extended:
-	# Arm64-v8a
-	get_patches_key "youtube-music-rve-anddea"
-	get_apk "com.google.android.apps.youtube.music" "youtube-music-stable-arm64-v8a" "apk" "arm64-v8a"
-	patch "youtube-music-stable-arm64-v8a" "anddea"
-	# Armeabi-v7a
-	get_patches_key "youtube-music-rve-anddea"
-	get_apk "com.google.android.apps.youtube.music" "youtube-music-stable-armeabi-v7a" "apk" "armeabi-v7a"
-	patch "youtube-music-stable-armeabi-v7a" "anddea"
-	# x86_64
-	get_patches_key "youtube-music-rve-anddea"
-	get_apk "com.google.android.apps.youtube.music" "youtube-music-stable-x86_64" "apk" "x86_64"
-	patch "youtube-music-stable-x86_64" "anddea"
-	# x86
-	get_patches_key "youtube-music-rve-anddea"
-	get_apk "com.google.android.apps.youtube.music" "youtube-music-stable-x86" "apk" "x86"
-	patch "youtube-music-stable-x86" "anddea"
-}
 case "$1" in
     1)
-        1
+        patch_app "youtube-rve-anddea" "anddea" "com.google.android.youtube" "youtube-$variant" "apk"
+        for i in "${!archs[@]}"; do
+            # Preserve the existing Beta selection reload before architecture builds.
+            if [[ "$variant" == beta ]]; then get_patches_key "youtube-rve-anddea"; fi
+            split_arch "youtube-$variant" "anddea"
+        done
         ;;
     2)
-        2
+        for arch in "${archs[@]}"; do
+            patch_app "youtube-music-rve-anddea" "anddea" "com.google.android.apps.youtube.music" "youtube-music-$variant-$arch" "apk" "$arch"
+        done
         ;;
+    *) red_log "[-] Unknown Anddea target: $1"; exit 1 ;;
 esac

@@ -3,8 +3,7 @@
 source ./src/build/utils.sh
 #################################################
 # Download requirements
-dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_patch_release "XBadFellaX/BadFella-Patches"
+morphe_requirements "XBadFellaX/BadFella-Patches"
 #################################################
 # Patch TickTick (Arm64-v8a)
 get_patches_key "ticktick-badfella"

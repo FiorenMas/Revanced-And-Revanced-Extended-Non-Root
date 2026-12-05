@@ -3,8 +3,7 @@
 source ./src/build/utils.sh
 #################################################
 # Download requirements
-dl_gh "morphe-desktop" "MorpheApp" "latest"
-dl_patch_release "heval99/Heval-Morphe-Patches"
+morphe_requirements "heval99/Heval-Morphe-Patches"
 #################################################
 case "${1:-truecaller}" in
     truecaller)

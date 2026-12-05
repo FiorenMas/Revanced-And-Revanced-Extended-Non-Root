@@ -82,7 +82,7 @@ For CamScanner using Heval Morphe Patches, use [camscanner-heval99](../src/patch
 
 For tvQuickActions Pro, use [tvquickactions-6zev](../src/patches/tvquickactions-6zev) as the reference selection. The automated repository workflow does not build it; add the source directly in Morphe Manager and patch your own original APK.
 
-For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
+For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). The Truecaller selection includes all optional patches listed by Heval; features supported by Patch settings can then be controlled in-app. Some patches make build-time changes rather than adding runtime switches. See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
 
 For WhatsApp, use [whatsapp-mightymich](../src/patches/whatsapp-mightymich). The default patch selection is provided by [MightyMich](https://github.com/mich111discord/MightyMichs-Patches).
 

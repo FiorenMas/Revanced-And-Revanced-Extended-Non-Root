@@ -1161,7 +1161,8 @@ morphe_auto_exclude() {
 morphe_patch() {
 	local app="$1" options_key="$2" mode="$3" abi="$4"
 	local mpp_args="" mpp_file out="./release/$app$patch_suffix-$options_key.apk"
-	local split_args="" continue_flag=" --continue-on-error" auto_args=""
+	local split_args="" continue_flag=" --continue-on-error" auto_args="" force_flag=" --force"
+	[[ "${MORPHE_FORCE:-1}" == "0" ]] && force_flag=""
 	local bundles=()
 	[[ "${MORPHE_STRICT:-0}" == "1" ]] && continue_flag=""
 
@@ -1187,7 +1188,7 @@ morphe_patch() {
 		auto_args=$(morphe_auto_exclude "$keepPrefix" "${bundles[@]}") || return 1
 	fi
 
-	eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore --force$continue_flag --out="$out" ./download/$app.apk
+	eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore$force_flag$continue_flag --out="$out" ./download/$app.apk
 	return $?
 }
 

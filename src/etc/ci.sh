@@ -2,6 +2,7 @@
 # Check all scheduled providers, reusing authenticated, paginated API responses.
 set -euo pipefail
 source src/etc/patch-release.sh
+source src/etc/6zev-compatibility.sh
 
 api_pages() {
     gh api --paginate "$1" | jq -cs 'add // []'
@@ -53,6 +54,11 @@ while IFS= read -r provider; do
             ;;
         *) echo "Unknown check mode: $mode" >&2; exit 1 ;;
     esac
+    if [[ "$choice" == "$TVQA_CHOICE" && -n "$date1" ]] && ! tvqa_compatible_asset "$release"; then
+        echo "::warning::No compatible stable Free-edition 6zev bundle; skipping $choice"
+        echo "::endgroup::"
+        continue
+    fi
     if [[ -z "$date1" ]]; then
         echo "::warning::No matching published patch asset for $choice; skipping"
     else

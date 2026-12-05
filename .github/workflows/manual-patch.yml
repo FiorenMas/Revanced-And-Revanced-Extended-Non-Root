@@ -66,6 +66,7 @@ on:
           - 'gearhead Beta'
           - 'forsigh'
           - 'heval99 CamScanner Beta'
+          - '6zev'
           - 'Dropped Patches - indrastorms'
   workflow_call:
     inputs:
@@ -96,7 +97,7 @@ jobs:
         env:
           PATCH_ORG: ${{ inputs.org }}
           PATCH_ORGS: ${{ inputs.orgs }}
-        run: sh src/etc/patch-matrix.sh
+        run: bash src/etc/plan-patches.sh
 
   patch:
     name: Patch ${{ matrix.name }}

@@ -33,7 +33,7 @@ jobs:
       - name: Check new patch Reseam
         id: check-reseam
         if: steps.check-gh.outputs.internet_error == '0'
-        run: bash src/etc/ci.sh Reseam/patches patch-stable youtube-reseam.apk messenger-arm64-v8a-reseam.apk
+        run: bash src/etc/ci.sh Reseam/patches patch-stable youtube-reseam.apk
       - name: Check new patch Reseam Beta
         id: check-reseam-beta
         if: steps.check-gh.outputs.internet_error == '0'

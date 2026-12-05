@@ -63,3 +63,33 @@ The **Validate patch configuration** workflow checks shell syntax, catalog field
 manual choices, build script paths and the maximum matrix size without
 patching APKs or calling release APIs. Full builds still depend on the external
 patch bundles, tools and stock APK sources.
+
+## Update the README download catalog
+
+Keep each app in its own `<details>` panel, with an explicit anchor in its visible
+summary and the original app link inside. Copy an existing panel for a new app.
+Keep provider links (standalone bold Markdown links or `####` headings),
+release-channel labels, APK links and any compatibility notes within that panel.
+The generator automatically groups multiple top-level providers into collapsible
+panels and leaves single-provider apps expanded within their app panel. Keep
+Outdated patches and Lite sections separate as before. Add new architecture links to the corresponding channel
+list item; the generator refreshes its Obtainium badge using the documented
+filenames. For a new download block, use the same list format without a badge;
+the generator adds it. Keep Stable, Beta and other editions separate.
+
+The jump index retains the original app badges in the compact `flat-square`
+style. Popular badges stay visible, the other badges share an expandable A–Z
+index, and letter links jump to the first listed app for that letter. The
+generator updates the counts and return links automatically. For a new app,
+optionally add a branded badge to `APP_BADGES` in the generator; otherwise it
+uses the existing generic app pictogram.
+
+Regenerate the compact jump index and download list after editing:
+
+```bash
+python3 src/etc/generate_readme.py --output README.md
+python3 src/etc/generate_readme.py --check
+```
+
+Use the default repository when preparing upstream contributions so Obtainium
+imports continue to target the published upstream APKs.

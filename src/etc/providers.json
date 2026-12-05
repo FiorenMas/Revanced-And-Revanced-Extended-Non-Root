@@ -438,5 +438,12 @@
     "targets": {"camscanner": "CamScanner"},
     "check": {"repo": "heval99/Heval-Morphe-Patches", "mode": "patch-beta",
       "assets": ["camscanner-beta-heval99.apk"]}
+  },
+  {
+    "choice": "6zev", "label": "tvQuickActions Free (6zev) Stable",
+    "script": "6zev.sh",
+    "targets": {"": "tvQuickActions Free"},
+    "check": {"repo": "6zev/morphe-patches", "mode": "patch-stable",
+      "assets": ["tvquickactions-free-arm64-v8a-6zev.apk"]}
   }
 ]

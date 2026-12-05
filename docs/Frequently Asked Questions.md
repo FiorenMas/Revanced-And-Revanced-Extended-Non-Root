@@ -37,7 +37,7 @@ For Waze using Forsigh patches, select `forsigh`. This is an additional stable b
 
 For CamScanner using Heval Morphe Patches, select `heval99 CamScanner Beta`. CamScanner is currently present in the Heval pre-release bundle only.
 
-For tvQuickActions Pro, add `https://github.com/6zev/morphe-patches` as a patch source in Morphe Manager and patch your own original APK. It is manual-only because the upstream source does not currently publish a `.mpp` release asset and the repository has no verified automated stock-APK source for this package.
+For tvQuickActions Free using 6zev patches, select `6zev`. This target is also checked by the scheduled workflow. Both skip the build until a stable bundle declares Free-package compatibility. See [tvQuickActions Free](../README.md#tvquickactions-free).
 
 For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, select `heval99` in the `1. Manual Patch` workflow.
 
@@ -66,7 +66,7 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 * For Android Auto using Gearhead Patches: https://github.com/ccloud-admin/gearhead-patches
 * For Waze using Forsigh: https://github.com/Forsigh/waze-patches
 * For CamScanner using Heval Morphe Patches: https://github.com/heval99/Heval-Morphe-Patches
-* For tvQuickActions Pro: https://github.com/6zev/morphe-patches
+* For tvQuickActions Free using 6zev: https://github.com/6zev/morphe-patches
 * For Nova Launcher using hyzor: https://github.com/hyzor/hyzor-morphe-patches
 * For AliExpress, Network Analyzer and Showly using hxreborn: https://github.com/hxreborn/morphe-patches
 * For Revanced: https://github.com/revanced/revanced-patches
@@ -82,7 +82,7 @@ For Trakt, Android Auto and Waze, use [trakt-hyzor](../src/patches/trakt-hyzor),
 
 For CamScanner using Heval Morphe Patches, use [camscanner-heval99](../src/patches/camscanner-heval99). This target currently follows the upstream pre-release channel.
 
-For tvQuickActions Pro, use [tvquickactions-6zev](../src/patches/tvquickactions-6zev) as the reference selection. The automated repository workflow does not build it; add the source directly in Morphe Manager and patch your own original APK.
+For tvQuickActions Free, use [tvquickactions-6zev](../src/patches/tvquickactions-6zev). The build uses the Free stock APK and requires a compatible 6zev release.
 
 For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). The Truecaller selection includes all optional patches listed by Heval; features supported by Patch settings can then be controlled in-app. Some patches make build-time changes rather than adding runtime switches. See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
 

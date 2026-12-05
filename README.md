@@ -135,7 +135,7 @@ Download
 
 **Dependency:** [MicroG RE](#microg-re) · **Help:** [FAQ](docs/Frequently%20Asked%20Questions.md)
 
-**Manual only:** [tvQuickActions Pro](#tvquickactions-pro)
+**Compatibility-gated build:** [tvQuickActions Free](#tvquickactions-free)
 
 **Quick start:** Choose an app, expand its name, then select a provider (if needed). Choose a channel if offered, then tap an APK link; use Universal if unsure and available.
 
@@ -2071,13 +2071,14 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 
 ---
 
-## Manual-only patch sources
+## Compatibility-gated builds
 
-### tvQuickActions Pro
+### tvQuickActions Free
 
-- **Package:** `dev.vodik7.tvquickactions`
-- **Patch source:** [6zev/morphe-patches](https://github.com/6zev/morphe-patches)
-- **Current supported app version:** `3.8.0`
-- **Current published patch list:** `Unlock premium` (bundle README describes additional source patches; the generated patch list currently exposes this one patch).
+- **Stock package:** `dev.vodik7.tvquickactions.free`
+- **Stock source:** [APKPure](https://apkpure.net/tvquickactions-mapper-for-tv/dev.vodik7.tvquickactions.free/download) (`3.5.3-free`, ARM64 XAPK).
+- **Patch source:** [6zev/morphe-patches](https://github.com/6zev/morphe-patches) (Stable, `Unlock premium`).
+- **Workflow choice:** `6zev`; also checked by the scheduled release workflow.
+- **Release asset name:** `tvquickactions-free-arm64-v8a-6zev.apk` (not available until a successful build).
 
-The upstream repository documents adding its source URL in Morphe Manager and patching an original, unmodified copy of the app. This repository does not have a verified automated stock-APK source for this package, and the upstream project does not currently publish a `.mpp` release asset. For that reason, tvQuickActions is documented as manual-only rather than adding a build target that would fail CI. Use your own original APK and follow the upstream instructions; uninstall the original app before installing the re-signed build and back up its data first. Match the APK architecture to the target device when using the native-engine patch.
+The target uses the Free edition, merges the stock XAPK and verifies the published archive hash, package, version and ARM64 libraries. It is automatically skipped before build planning unless the selected stable bundle explicitly supports the Free package and stock version. The current 6zev v1.7.15 bundle declares Pro only; changing a package label does not prove its bytecode patches work on Free. No Pro APK or manual app patching is required by this integration. No Free build has been verified yet.

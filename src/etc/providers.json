@@ -61,6 +61,14 @@
                  "tiktok-asia-beta-derevanced.apk"]}
   },
   {
+    "choice": "Loki", "label": "Loki Stable",
+    "script": "loki.sh",
+    "batch": "stable",
+    "targets": {"": "Google Photos"},
+    "check": {"repo": "lokesh-sparrow/loki-patches", "mode": "patch-stable",
+      "assets": ["gg-photos-arm64-v8a-loki.apk"]}
+  },
+  {
     "choice": "RVX-lavinhoque33", "label": "RVX (lavinhoque33) Stable",
     "script": "lavinhoque33.sh",
     "targets": {"1": "YouTube", "2": "YouTube Music"},

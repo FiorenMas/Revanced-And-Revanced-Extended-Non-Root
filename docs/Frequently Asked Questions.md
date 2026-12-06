@@ -59,6 +59,7 @@ For adding or maintaining automated build providers and app targets, see the [pr
 
 You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/`. It contains a lot of folders that are named after the apps you’re patching. Each folder has two files: exclude-patches and include-patches. Edit these files with the patches you like, putting one patch per line, following the patches list here:
 
+* For Google Photos using Loki Patches: https://github.com/lokesh-sparrow/loki-patches
 * For 17TRACK using rimixyz: https://github.com/rimixyz/morphe-patches
 * For Trakt using hyzor: https://github.com/hyzor/hyzor-morphe-patches
 * For Android Auto using Gearhead Patches: https://github.com/ccloud-admin/gearhead-patches
@@ -70,6 +71,8 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 * For Revanced Extended: https://github.com/inotia00/revanced-patches/tree/revanced-extended
 * For Revanced Extended forked by lavinhoque33: https://github.com/lavinhoque33/revanced-patches
 * For Revanced Extended Android 6 & 7: https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended
+
+For Google Photos using Loki Patches, use [gg-photos-loki](../src/patches/gg-photos-loki). The stable build uses Loki's default Google Photos patches and requires MicroG RE signed in to the same Google account. See the [Loki Google Photos guide](https://github.com/lokesh-sparrow/loki-patches/blob/main/docs/apps/google-photos.md).
 
 For AliExpress, use [aliexpress-hxreborn](../src/patches/aliexpress-hxreborn).
 

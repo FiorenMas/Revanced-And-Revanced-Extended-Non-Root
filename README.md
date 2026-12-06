@@ -135,8 +135,6 @@ Download
 
 **Dependency:** [MicroG RE](#microg-re) · **Help:** [FAQ](docs/Frequently%20Asked%20Questions.md)
 
-**Manual only:** [tvQuickActions Pro](#tvquickactions-pro)
-
 **Quick start:** Choose an app, expand its name, then select a provider (if needed). Choose a channel if offered, then tap an APK link; use Universal if unsure and available.
 
 For automatic updates, use the Add to Obtainium badge for your chosen build family to import it into [Obtainium](https://github.com/ImranR98/Obtainium). It attempts to select a compatible APK by CPU architecture; if needed, select one manually. Stable, Beta and other editions remain separate.
@@ -1986,13 +1984,6 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 </details>
 
 <details>
-  <summary>6zev</summary>
-
-[Patches](https://github.com/6zev/morphe-patches) - [GPL-3.0](https://github.com/6zev/morphe-patches/blob/main/LICENSE) - [NOTICE](https://github.com/6zev/morphe-patches/blob/main/NOTICE)
-
-</details>
-
-<details>
   <summary>MightyMich (mich111discord)</summary>
 
 [Patches](https://github.com/mich111discord/MightyMichs-Patches) - [GPL-3.0](https://github.com/mich111discord/MightyMichs-Patches/blob/main/LICENSE)
@@ -2068,16 +2059,3 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 [tdl](https://github.com/iyear/tdl) - [AGPL-3.0](https://github.com/iyear/tdl/blob/master/LICENSE)
 
 </details>
-
----
-
-## Manual-only patch sources
-
-### tvQuickActions Pro
-
-- **Package:** `dev.vodik7.tvquickactions`
-- **Patch source:** [6zev/morphe-patches](https://github.com/6zev/morphe-patches)
-- **Current supported app version:** `3.8.0`
-- **Current published patch list:** `Unlock premium` (bundle README describes additional source patches; the generated patch list currently exposes this one patch).
-
-The upstream repository documents adding its source URL in Morphe Manager and patching an original, unmodified copy of the app. This repository does not have a verified automated stock-APK source for this package, and the upstream project does not currently publish a `.mpp` release asset. For that reason, tvQuickActions is documented as manual-only rather than adding a build target that would fail CI. Use your own original APK and follow the upstream instructions; uninstall the original app before installing the re-signed build and back up its data first. Match the APK architecture to the target device when using the native-engine patch.

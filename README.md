@@ -28,19 +28,12 @@ There are many open-source scripts for patching various apps like YouTube, YouTu
 
 Choose an app, a patch provider and an APK that matches your CPU architecture (Universal if available and unsure). See the [download index](#app-index).
 
-<details>
-  <summary>Illustrated download guide</summary>
-
-![Illustrated download guide](docs/image/Readme.png)
-
-</details>
-
 > [!NOTE]
 > If you want to use YouTube, YouTube Music, or Google Photos, you need to download and install [MicroG RE](https://github.com/MorpheApp/MicroG-RE)
 >
 > This repository does not create new releases; it only releases new files.
 >
-> All the code is open-source, and the APK files used for patching are downloaded from a trusted site, so it is safe for you to use.
+> The build scripts are open-source. Stock APK sources vary by app; review the linked sources before installing a modified APK.
 ---
 <h1 align="center">
 Download
@@ -60,7 +53,7 @@ Download
 <details open>
   <summary><h2>List of available apps</h2></summary>
 
-**Jump to an app** (60 downloadable apps)
+**Jump to an app** (61 downloadable apps)
 
 **Popular:**
 
@@ -72,8 +65,7 @@ Download
 
 **Browse A–Z:** [0–9](#17track) · [A](#adguard) · [B](#battery-guru) · [C](#camscanner) · [D](#discord) · [E](#eyeconcaller) · [F](#flightradar24) · [G](#google-news) · [L](#lightroom) · [M](#messenger) · [N](#network-analyzer) · [P](#photomath) · [R](#rar) · [S](#shazam) · [T](#tasker) · [V](#viber) · [W](#waze) · [Z](#zalo)
 
-<details>
-  <summary>All other app icons (A–Z) · 55</summary>
+**All other app icons (A–Z) · 56:**
 
 [![17TRACK](https://img.shields.io/badge/17TRACK-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAzaDd2N0gzek0xNCAzaDd2N2gtN3pNMyAxNGg3djdIM3pNMTQgMTRoN3Y3aC03eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#17track)
 [![Adguard](https://img.shields.io/badge/Adguard-387D44?style=flat-square&logo=adguard&logoColor=white)](#adguard)
@@ -122,6 +114,7 @@ Download
 [![Trakt](https://img.shields.io/badge/Trakt-ED1C24?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTggOGg4TTggMTJoNU04IDE2aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#trakt)
 [![Truecaller](https://img.shields.io/badge/Truecaller-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDVsMiA1LTMgMnEyIDQgNiA1bDItMyA1IDJ2NUMxMSAyMiAyIDEzIDQgNHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#truecaller)
 [![Tumblr](https://img.shields.io/badge/Tumblr-%2336465D.svg?style=flat-square&logo=Tumblr&logoColor=white)](#tumblr)
+[![tvQuickActions Pro](https://img.shields.io/badge/tvQuickActions%20Pro-1565C0?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyA1aDE4djEySDN6TTggMjFoOE0xMiAxN3Y0TTkgOGw1IDMtNSAzeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#tvquickactions-pro)
 [![Twitch](https://img.shields.io/badge/Twitch-%239146FF.svg?style=flat-square&logo=Twitch&logoColor=white)](#twitch)
 [![Twitter](https://img.shields.io/badge/Twitter-%231DA1F2.svg?style=flat-square&logo=x&logoColor=white)](#twitter)
 [![Viber](https://img.shields.io/badge/Viber-8B66A9?style=flat-square&logo=viber&logoColor=white)](#viber)
@@ -130,8 +123,6 @@ Download
 [![Windscribe](https://img.shields.io/badge/Windscribe-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyA3aDEyYTIgMiAwIDEgMC0yLTJNMyAxMmgxN2EyIDIgMCAxIDEtMiAyTTMgMTdoMTFhMiAyIDAgMSAxLTIgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#windscribe)
 [![WPS Office](https://img.shields.io/badge/WPS%20Office-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNSAzaDlsNSA1djEzSDV6TTE0IDN2NWg1TTggMTJoOE04IDE2aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#wps-office)
 [![Zalo](https://img.shields.io/badge/Zalo-0068FF?style=flat-square&logo=zalo&logoColor=white)](#zalo)
-
-</details>
 
 **Dependency:** [MicroG RE](#microg-re) · **Help:** [FAQ](docs/Frequently%20Asked%20Questions.md)
 
@@ -1595,6 +1586,21 @@ Original app: [Tumblr:](https://play.google.com/store/apps/details?id=com.tumblr
 </details>
 
 <details>
+  <summary><a name="tvquickactions-pro"></a><strong>tvQuickActions Pro</strong></summary>
+
+Original app: [tvQuickActions Pro:](https://tvdevinfo.com/tvquickactions/free_vs_pro/)
+
+**[6zev:](https://github.com/6zev/morphe-patches)**
+
+- **[Stable](https://github.com/6zev/morphe-patches/releases)** — [Universal](../../releases/download/all/tvquickactions-pro-6zev.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22e0feae2e7634%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tvquickactions-pro-6zev%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atvquickactions%5C%5C%5C%5C-pro%5C%5C%5C%5C-6zev%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tvquickactions-pro-6zev%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+> Targets the Pro edition (`dev.vodik7.tvquickactions`), not the Free edition. The tested stock version is discovered from the selected patch release and matched to the [official APK changelog](https://tvdevinfo.com/tvquickactions/changelog/). Built automatically when the Stable patch bundle is updated or the APK is missing; the download becomes available after the first successful release. Back up settings before switching from the original signature. See the [patch author's compatibility notes](https://github.com/6zev/morphe-patches#-supported-versions).
+
+[↑ Back to app index](#app-index)
+
+</details>
+
+<details>
   <summary><a name="twitch"></a><strong>Twitch</strong> · 3 providers</summary>
 
 Original app: [Twitch:](https://play.google.com/store/apps/details?id=tv.twitch.android.app)
@@ -1828,8 +1834,6 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 
 </details>
 
-</details>
-
 <details>
   <summary>lavinhoque33</summary>
 
@@ -1840,9 +1844,11 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 <details>
   <summary>Morphe</summary>
 
-[Patches](https://github.com/MorpheApp/morphe-patches) - [GPL-3.0](https://github.com/MorpheApp/morphe-patches/blob/main/LICENSE)
+[Patches](https://github.com/MorpheApp/morphe-patches) - [GPL-3.0](https://github.com/MorpheApp/morphe-patches/blob/main/LICENSE) - [NOTICE](https://github.com/MorpheApp/morphe-patches/blob/main/NOTICE)
 
-[CLI](https://github.com/MorpheApp/morphe-cli) - [GPL-3.0](https://github.com/MorpheApp/morphe-cli/blob/main/LICENSE)
+[Desktop / CLI](https://github.com/MorpheApp/morphe-desktop) - [GPL-3.0](https://github.com/MorpheApp/morphe-desktop/blob/main/LICENSE) - [NOTICE](https://github.com/MorpheApp/morphe-desktop/blob/main/NOTICE)
+
+[MicroG RE](https://github.com/MorpheApp/MicroG-RE) - [Apache-2.0](https://github.com/MorpheApp/MicroG-RE#license)
 
 </details>
 
@@ -1861,6 +1867,8 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 [Patches](https://github.com/crimera/piko) - [GPL-3.0](https://github.com/crimera/piko/blob/main/LICENSE)
 
 [Integrations](https://github.com/crimera/revanced-integrations) - [GPL-3.0](https://github.com/crimera/revanced-integrations/blob/main/LICENSE)
+
+[New X patch builds](https://github.com/crimera/piko-newx) - license not separately identified in the build repository.
 
 </details>
 
@@ -1953,7 +1961,7 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 </details>
 
 <details>
-  <summary>docbt</summary>
+  <summary>rushiranpise</summary>
 
 [Patches](https://github.com/rushiranpise/morphe-patches) - [GPL-3.0](https://github.com/rushiranpise/morphe-patches/blob/main/LICENSE)
 
@@ -2018,6 +2026,8 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 <details>
   <summary>Revanced</summary>
 
+[Patches](https://gitlab.com/ReVanced/revanced-patches) - [GPL-3.0](https://gitlab.com/ReVanced/revanced-patches/-/blob/main/LICENSE)
+
 [CLI](https://github.com/revanced/revanced-cli) - [GPL-3.0](https://github.com/revanced/revanced-cli/blob/main/LICENSE)
 
 </details>
@@ -2057,16 +2067,123 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 
 </details>
 
+<details>
+  <summary>6zev</summary>
+
+[Patches](https://github.com/6zev/morphe-patches) - [GPL-3.0](https://github.com/6zev/morphe-patches/blob/main/LICENSE) - [NOTICE](https://github.com/6zev/morphe-patches/blob/main/NOTICE)
+
+</details>
+
+<details>
+  <summary>Loki (lokesh-sparrow)</summary>
+
+[Patches](https://github.com/lokesh-sparrow/loki-patches) - [GPL-3.0](https://github.com/lokesh-sparrow/loki-patches/blob/main/LICENSE) - [NOTICE](https://github.com/lokesh-sparrow/loki-patches/blob/main/NOTICE)
+
+</details>
+
+<details>
+  <summary>SysAdminDoc</summary>
+
+[Patches](https://github.com/SysAdminDoc/Hushfacebook) - [GPL-3.0](https://github.com/SysAdminDoc/Hushfacebook/blob/main/LICENSE) - [NOTICE](https://github.com/SysAdminDoc/Hushfacebook/blob/main/NOTICE)
+
+</details>
+
+<details>
+  <summary>browzomje</summary>
+
+[Patches](https://github.com/browzomje/browzomje-patches) - [GPL-3.0](https://github.com/browzomje/browzomje-patches/blob/main/LICENSE) - [NOTICE](https://github.com/browzomje/browzomje-patches/blob/main/NOTICE)
+
+</details>
+
+<details>
+  <summary>hoo-dles</summary>
+
+[Patches](https://github.com/hoo-dles/morphe-patches) - GPL-3.0 (original repository currently unavailable)
+
+</details>
+
+<details>
+  <summary>ImranR98</summary>
+
+[Obtainium](https://github.com/ImranR98/Obtainium) - [GPL-3.0](https://github.com/ImranR98/Obtainium/blob/main/LICENSE.txt)
+
+</details>
+
+<details>
+  <summary>Diniboy1123</summary>
+
+[usque](https://github.com/Diniboy1123/usque) - [MIT](https://github.com/Diniboy1123/usque/blob/main/LICENSE.md)
+
+</details>
+
+<details>
+  <summary>sarperavci</summary>
+
+[CloudflareBypassForScraping](https://github.com/sarperavci/CloudflareBypassForScraping) - [MIT](https://github.com/sarperavci/CloudflareBypassForScraping/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>revenge-mod</summary>
+
+[RevengeXposed](https://github.com/revenge-mod/revenge-xposed) - [GPL-3.0](https://github.com/revenge-mod/revenge-xposed/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>JingMatrix</summary>
+
+[LSPatch](https://github.com/JingMatrix/LSPatch) - [GPL-3.0](https://github.com/JingMatrix/LSPatch#license)
+
+</details>
+
+<details>
+  <summary>7723mod</summary>
+
+[NPatch](https://github.com/7723mod/NPatch) - [GPL-3.0](https://github.com/7723mod/NPatch#license)
+
+</details>
+
+<details>
+  <summary>AuroraStore</summary>
+
 [AuroraStore](https://gitlab.com/AuroraOSS/AuroraStore) - [GPL-3.0](https://gitlab.com/AuroraOSS/AuroraStore/-/blob/master/LICENSE)
+
+</details>
+
+<details>
+  <summary>Markdown Badges</summary>
 
 [Markdown Badges](https://github.com/Ileriayo/markdown-badges) - [MIT](https://github.com/Ileriayo/markdown-badges/blob/master/LICENSE)
 
+</details>
+
+<details>
+  <summary>pup</summary>
+
 [pup](https://github.com/ericchiang/pup) - [MIT](https://github.com/ericchiang/pup/blob/master/LICENSE)
+
+</details>
+
+<details>
+  <summary>APKEditor</summary>
 
 [APKEditor](https://github.com/REAndroid/APKEditor) - [Apache-2.0](https://github.com/REAndroid/APKEditor/blob/master/LICENSE)
 
+</details>
+
+<details>
+  <summary>FlareSolverr</summary>
+
 [FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) - [MIT](https://github.com/FlareSolverr/FlareSolverr/blob/master/LICENSE)
 
+</details>
+
+<details>
+  <summary>tdl</summary>
+
 [tdl](https://github.com/iyear/tdl) - [AGPL-3.0](https://github.com/iyear/tdl/blob/master/LICENSE)
+
+</details>
 
 </details>

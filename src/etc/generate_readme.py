@@ -82,6 +82,7 @@ APP_BADGES = {
     'trakt': icon_badge('Trakt', 'M4 4h16v16H4zM8 8h8M8 12h5M8 16h8', 'ED1C24'),
     'terabox': icon_badge('TeraBox', 'M6 19h12a4 4 0 0 0 1-8 7 7 0 0 0-13-2 5 5 0 0 0 0 10zM12 15V9M9 12l3-3 3 3'),
     'tiktok-asia': 'TikTok_Asia-000000?style=flat-square&logo=tiktok&logoColor=white',
+    'tvquickactions-pro': icon_badge('tvQuickActions Pro', 'M3 5h18v12H3zM8 21h8M12 17v4M9 8l5 3-5 3z', '1565C0'),
     'truecaller': icon_badge('Truecaller', 'M4 4h5l2 5-3 2q2 4 6 5l2-3 5 2v5C11 22 2 13 4 4z'),
     'waze': 'Waze-33CCFF?style=flat-square&logo=waze&logoColor=black',
     'whatsapp': 'WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white',
@@ -381,8 +382,7 @@ def generate_readme(readme, repository):
         f'**Jump to an app** ({len(apps)} downloadable apps)',
         '**Popular:**\n\n' + '\n'.join(popular),
         '**Browse A–Z:** ' + ' · '.join(f'[{letter}](#{anchor})' for letter, anchor in letters.items()),
-        '<details>\n  <summary>All other app icons (A–Z) · ' + str(len(other)) + '</summary>\n\n'
-        + '\n'.join(other) + '\n\n</details>',
+        f'**All other app icons (A–Z) · {len(other)}:**\n\n' + '\n'.join(other),
         '**Dependency:** [MicroG RE](#microg-re) · **Help:** [FAQ](docs/Frequently%20Asked%20Questions.md)',
     ]
     index.extend((

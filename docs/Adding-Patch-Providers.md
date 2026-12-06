@@ -78,8 +78,8 @@ filenames. For a new download block, use the same list format without a badge;
 the generator adds it. Keep Stable, Beta and other editions separate.
 
 The jump index retains the original app badges in the compact `flat-square`
-style. Popular badges stay visible, the other badges share an expandable A–Z
-index, and letter links jump to the first listed app for that letter. The
+style. Popular and other app badges stay visible, and A–Z letter links jump to the
+first listed app for that letter. The
 generator updates the counts and return links automatically. For a new app,
 optionally add a branded badge to `APP_BADGES` in the generator; otherwise it
 uses the existing generic app pictogram.

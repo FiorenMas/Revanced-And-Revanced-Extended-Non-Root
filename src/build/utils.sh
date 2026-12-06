@@ -51,7 +51,8 @@ dl_patch_release() {
     red_log "[-] No patch bundle in selected $channel release for $1"
     exit 1
   fi
-  green_log "[+] $1 ($channel): $(jq -r '.tag_name' <<< "$release")"
+  patch_release_tag=$(jq -er '.tag_name | select(type == "string" and length > 0)' <<< "$release") || exit 1
+  green_log "[+] $1 ($channel): $patch_release_tag"
   while IFS=$'\t' read -r name url; do
     if [[ -s "$name" ]]; then
       green_log "[+] Using existing patch bundle $name"

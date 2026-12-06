@@ -61,6 +61,13 @@
                  "tiktok-asia-beta-derevanced.apk"]}
   },
   {
+    "choice": "6zev tvQuickActions Pro", "label": "6zev Stable",
+    "script": "6zev.sh",
+    "targets": {"": "tvQuickActions Pro"},
+    "check": {"repo": "6zev/morphe-patches", "mode": "patch-stable",
+      "assets": ["tvquickactions-pro-6zev.apk"]}
+  },
+  {
     "choice": "Loki", "label": "Loki Stable",
     "script": "loki.sh",
     "batch": "stable",

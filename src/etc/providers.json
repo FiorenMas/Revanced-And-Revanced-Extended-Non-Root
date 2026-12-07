@@ -20,21 +20,21 @@
   {
     "choice": "Reseam", "label": "Reseam Stable",
     "script": "reseam.sh",
-    "targets": {"1": "YouTube + YouTube Music", "2": "Reddit + Twitter", "3": "TikTok + Instagram", "4": "Twitch + Discord", "5": "Pinterest + Threads", "6": "Telegram", "7": "Messenger"},
+    "targets": {"1": "YouTube + YouTube Music", "2": "Reddit + Twitter", "3": "TikTok + Instagram", "4": "Twitch + Discord", "5": "Pinterest + Threads", "6": "Telegram", "7": "Messenger", "8": "Facebook"},
     "check": {"repo": "Reseam/patches", "mode": "patch-stable",
-      "assets": ["youtube-reseam.apk", "messenger-arm64-v8a-reseam.apk"]}
+      "assets": ["youtube-reseam.apk", "messenger-arm64-v8a-reseam.apk", "facebook-arm64-v8a-reseam.apk"]}
   },
   {
     "choice": "Reseam Beta", "label": "Reseam Beta",
     "script": "reseam-beta.sh",
-    "targets": {"1": "YouTube + YouTube Music", "2": "Reddit + Twitter", "3": "TikTok + Instagram", "4": "Twitch + Discord", "5": "Pinterest + Threads", "6": "Telegram", "7": "Messenger"},
+    "targets": {"1": "YouTube + YouTube Music", "2": "Reddit + Twitter", "3": "TikTok + Instagram", "4": "Twitch + Discord", "5": "Pinterest + Threads", "6": "Telegram", "7": "Messenger", "8": "Facebook"},
     "check": {"repo": "Reseam/patches", "mode": "patch-beta",
       "assets": ["youtube-beta-reseam.apk", "youtube-music-arm64-v8a-beta-reseam.apk", "reddit-beta-reseam.apk",
                  "reddit-arm64-v8a-beta-reseam.apk", "twitter-beta-reseam.apk", "tiktok-beta-reseam.apk",
                  "instagram-arm64-v8a-beta-reseam.apk", "twitch-beta-reseam.apk",
                  "twitch-arm64-v8a-beta-reseam.apk", "discord-beta-reseam.apk", "pinterest-beta-reseam.apk",
                  "threads-arm64-v8a-beta-reseam.apk", "telegram-beta-reseam.apk",
-                 "messenger-arm64-v8a-beta-reseam.apk",
+                 "messenger-arm64-v8a-beta-reseam.apk", "facebook-arm64-v8a-beta-reseam.apk",
                  "youtube-arm64-v8a-beta-reseam.apk", "youtube-armeabi-v7a-beta-reseam.apk",
                  "youtube-x86_64-beta-reseam.apk", "youtube-x86-beta-reseam.apk"]}
   },

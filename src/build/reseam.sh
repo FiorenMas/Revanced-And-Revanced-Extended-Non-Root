@@ -73,6 +73,12 @@ Reseam_dl(){
 	# Arm64-v8a
 	patch_app "messenger-reseam" "reseam" "com.facebook.orca" "messenger-arm64-v8a" "apk" "arm64-v8a" "nodpi" "Android 9.0+"
 }
+8() {
+	Reseam_dl
+	# Patch Facebook:
+	# Arm64-v8a
+	patch_app "facebook-reseam" "reseam" "com.facebook.katana" "facebook-arm64-v8a" "bundle" "arm64-v8a" "nodpi" "Android 11+"
+}
 case "$1" in
     1)
         1
@@ -94,5 +100,8 @@ case "$1" in
         ;;
     7)
         7
+        ;;
+    8)
+        8
         ;;
 esac

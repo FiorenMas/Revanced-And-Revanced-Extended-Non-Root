@@ -6,4 +6,6 @@ source ./src/build/utils.sh
 morphe_requirements "icysymmetra/tiktok-patches-for-morphe"
 #################################################
 # Patch Tiktok:
-patch_app "tiktok-icysymmetra" "icysymmetra" "com.zhiliaoapp.musically" "tiktok" "apk" "arm64-v8a + armeabi-v7a" "nodpi"
+get_patches_key "tiktok-icysymmetra"
+get_apk "com.zhiliaoapp.musically" "tiktok" "apk" "arm64-v8a + armeabi-v7a" "nodpi" || exit 1
+patch "tiktok" "icysymmetra"

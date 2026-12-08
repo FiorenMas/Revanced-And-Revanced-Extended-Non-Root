@@ -6,4 +6,6 @@ source ./src/build/utils.sh
 morphe_requirements "browzomje/browzomje-patches"
 #################################################
 # Patch Pinterest
-patch_app "pinterest-browzomje" "browzomje" "com.pinterest" "pinterest" "apk"
+get_patches_key "pinterest-browzomje"
+get_apk "com.pinterest" "pinterest" "apk" || exit 1
+patch "pinterest" "browzomje"

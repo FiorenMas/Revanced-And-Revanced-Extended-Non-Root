@@ -303,7 +303,7 @@ def render_providers(body):
 
 
 def app_anchor(name):
-    return name.lower().replace(' ', '-')
+    return name.lower().replace(' ', '-').replace('.', '-')
 
 
 def read_app_sections(catalog):

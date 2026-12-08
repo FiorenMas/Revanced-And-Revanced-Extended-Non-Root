@@ -15,7 +15,15 @@ case "$variant" in
     *) red_log "[-] Unknown Piko channel: $variant"; exit 1 ;;
 esac
 case "$1" in
-    1) patch_app "twitter-piko" "piko" "com.twitter.android" "twitter-$variant" "bundle" ;;
-    2) patch_app "instagram-piko" "piko" "com.instagram.android" "$instagram" "bundle" "arm64-v8a" "120-640dpi" "Android 9.0+" ;;
+    1)
+        get_patches_key "twitter-piko"
+        get_apk "com.twitter.android" "twitter-$variant" "bundle" || exit 1
+        patch "twitter-$variant" "piko"
+        ;;
+    2)
+        get_patches_key "instagram-piko"
+        get_apk "com.instagram.android" "$instagram" "bundle" "arm64-v8a" "120-640dpi" "Android 9.0+" || exit 1
+        patch "$instagram" "piko"
+        ;;
     *) red_log "[-] Unknown Piko target: $1"; exit 1 ;;
 esac

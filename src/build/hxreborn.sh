@@ -1,5 +1,5 @@
 #!/bin/bash
-# hxreborn builds for AliExpress, Network Analyzer and Showly
+# hxreborn builds for AliExpress, Network Analyzer, Showly and TradingView
 source ./src/build/utils.sh
 #################################################
 # Download requirements
@@ -30,6 +30,12 @@ case "${1:-aliexpress}" in
         fi
         get_apk "com.michaldrabik.showly2" "showly" "apk" || exit 1
         patch "showly" "hxreborn"
+        ;;
+    tradingview)
+        # Merge stock splits when needed.
+        get_patches_key "tradingview-hxreborn"
+        get_apk "com.tradingview.tradingviewapp" "tradingview" "bundle" "universal" || exit 1
+        patch "tradingview" "hxreborn"
         ;;
     *)
         red_log "[-] Unknown build: $1"

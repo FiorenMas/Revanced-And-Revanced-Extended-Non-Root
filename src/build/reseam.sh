@@ -9,14 +9,18 @@ Reseam_dl(){
 1() {
 	Reseam_dl
 	# Patch YouTube:
-	patch_app "youtube-reseam" "reseam" "com.google.android.youtube" "youtube" "apk"
+	get_patches_key "youtube-reseam"
+	get_apk "com.google.android.youtube" "youtube" "apk" || exit 1
+	patch "youtube" "reseam"
 	# Remove unused architectures
 	for i in {0..3}; do
 		split_arch "youtube" "reseam"
 	done
 	# Patch YouTube Music:
 	# Arm64-v8a
-	patch_app "youtube-music-reseam" "reseam" "com.google.android.apps.youtube.music" "youtube-music-arm64-v8a" "apk" "arm64-v8a"
+	get_patches_key "youtube-music-reseam"
+	get_apk "com.google.android.apps.youtube.music" "youtube-music-arm64-v8a" "apk" "arm64-v8a" || exit 1
+	patch "youtube-music-arm64-v8a" "reseam"
 }
 2() {
 	Reseam_dl
@@ -30,15 +34,21 @@ Reseam_dl(){
 	split_editor "reddit" "reddit-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86_64 split_config.mdpi split_config.ldpi split_config.hdpi split_config.xhdpi split_config.xxhdpi split_config.tvdpi"
 	patch "reddit-arm64-v8a" "reseam"
 	# Patch Twitter:
-	patch_app "twitter-reseam" "reseam" "com.twitter.android" "twitter" "bundle"
+	get_patches_key "twitter-reseam"
+	get_apk "com.twitter.android" "twitter" "bundle" || exit 1
+	patch "twitter" "reseam"
 }
 3() {
 	Reseam_dl
 	# Patch TikTok:
-	patch_app "tiktok-reseam" "reseam" "com.zhiliaoapp.musically" "tiktok" "apk" "arm64-v8a + armeabi-v7a" "nodpi"
+	get_patches_key "tiktok-reseam"
+	get_apk "com.zhiliaoapp.musically" "tiktok" "apk" "arm64-v8a + armeabi-v7a" "nodpi" || exit 1
+	patch "tiktok" "reseam"
 	# Patch Instagram:
 	# Arm64-v8a
-	patch_app "instagram-reseam" "reseam" "com.instagram.android" "instagram-arm64-v8a" "bundle" "arm64-v8a" "120-640dpi" "Android 9.0+"
+	get_patches_key "instagram-reseam"
+	get_apk "com.instagram.android" "instagram-arm64-v8a" "bundle" "arm64-v8a" "120-640dpi" "Android 9.0+" || exit 1
+	patch "instagram-arm64-v8a" "reseam"
 }
 4() {
 	Reseam_dl
@@ -52,32 +62,44 @@ Reseam_dl(){
 	split_editor "twitch" "twitch-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64"
 	patch "twitch-arm64-v8a" "reseam"
 	# Patch Discord:
-	patch_app "discord-reseam" "reseam" "com.discord" "discord" "bundle"
+	get_patches_key "discord-reseam"
+	get_apk "com.discord" "discord" "bundle" || exit 1
+	patch "discord" "reseam"
 }
 5() {
 	Reseam_dl
 	# Patch Pinterest:
-	patch_app "pinterest-reseam" "reseam" "com.pinterest" "pinterest" "apk"
+	get_patches_key "pinterest-reseam"
+	get_apk "com.pinterest" "pinterest" "apk" || exit 1
+	patch "pinterest" "reseam"
 	# Patch Threads:
 	# Arm64-v8a
-	patch_app "threads-reseam" "reseam" "com.instagram.barcelona" "threads-arm64-v8a" "bundle" "arm64-v8a" "160-640dpi" "Android 9.0+"
+	get_patches_key "threads-reseam"
+	get_apk "com.instagram.barcelona" "threads-arm64-v8a" "bundle" "arm64-v8a" "160-640dpi" "Android 9.0+" || exit 1
+	patch "threads-arm64-v8a" "reseam"
 }
 6() {
 	Reseam_dl
 	# Patch Telegram:
-	patch_app "telegram-reseam" "reseam" "org.telegram.messenger" "telegram" "apk"
+	get_patches_key "telegram-reseam"
+	get_apk "org.telegram.messenger" "telegram" "apk" || exit 1
+	patch "telegram" "reseam"
 }
 7() {
 	Reseam_dl
 	# Patch Messenger:
 	# Arm64-v8a
-	patch_app "messenger-reseam" "reseam" "com.facebook.orca" "messenger-arm64-v8a" "apk" "arm64-v8a" "nodpi" "Android 9.0+"
+	get_patches_key "messenger-reseam"
+	get_apk "com.facebook.orca" "messenger-arm64-v8a" "apk" "arm64-v8a" "nodpi" "Android 9.0+" || exit 1
+	patch "messenger-arm64-v8a" "reseam"
 }
 8() {
 	Reseam_dl
 	# Patch Facebook:
 	# Arm64-v8a
-	patch_app "facebook-reseam" "reseam" "com.facebook.katana" "facebook-arm64-v8a" "bundle" "arm64-v8a" "nodpi" "Android 11+"
+	get_patches_key "facebook-reseam"
+	get_apk "com.facebook.katana" "facebook-arm64-v8a" "bundle" "arm64-v8a" "nodpi" "Android 11+" || exit 1
+	patch "facebook-arm64-v8a" "reseam"
 }
 case "$1" in
     1)

@@ -26,6 +26,8 @@ patch "nova-launcher" "indrastorms"
 #################################################
 
 #Patch FX File Explorer:
-patch_app "fx-file-explorer-indrastorms" "indrastorms" "nextapp.fx" "fx-file-explorer" "apk"
+get_patches_key "fx-file-explorer-indrastorms"
+get_apk "nextapp.fx" "fx-file-explorer" "apk" || exit 1
+patch "fx-file-explorer" "indrastorms"
 
 #################################################

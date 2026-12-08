@@ -53,7 +53,7 @@ Download
 <details open>
   <summary><h2>List of available apps</h2></summary>
 
-**Jump to an app** (61 downloadable apps)
+**Jump to an app** (65 downloadable apps)
 
 **Popular:**
 
@@ -63,9 +63,9 @@ Download
 [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?style=flat-square&logo=Instagram&logoColor=white)](#instagram)
 [![Threads](https://img.shields.io/badge/Threads-000000?style=flat-square&logo=Threads&logoColor=white)](#threads)
 
-**Browse A–Z:** [0–9](#17track) · [A](#adguard) · [B](#battery-guru) · [C](#camscanner) · [D](#discord) · [E](#eyeconcaller) · [F](#flightradar24) · [G](#google-news) · [L](#lightroom) · [M](#messenger) · [N](#network-analyzer) · [P](#photomath) · [R](#rar) · [S](#shazam) · [T](#tasker) · [V](#viber) · [W](#waze) · [Z](#zalo)
+**Browse A–Z:** [0–9](#17track) · [A](#adguard) · [B](#battery-guru) · [C](#camscanner) · [D](#discord) · [E](#eyeconcaller) · [F](#flightradar24) · [G](#google-news) · [L](#lightroom) · [M](#medium) · [N](#network-analyzer) · [P](#photomath) · [R](#rar) · [S](#shazam) · [T](#tasker) · [V](#viber) · [W](#waze) · [Z](#zalo)
 
-**All other app icons (A–Z) · 56:**
+**All other app icons (A–Z) · 60:**
 
 [![17TRACK](https://img.shields.io/badge/17TRACK-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAzaDd2N0gzek0xNCAzaDd2N2gtN3pNMyAxNGg3djdIM3pNMTQgMTRoN3Y3aC03eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#17track)
 [![Adguard](https://img.shields.io/badge/Adguard-387D44?style=flat-square&logo=adguard&logoColor=white)](#adguard)
@@ -76,6 +76,7 @@ Download
 [![Battery Guru](https://img.shields.io/badge/Battery%20Guru-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMiA2aDE4djEySDJ6TTIyIDEwdjRNMTIgOGwtMyA0aDVsLTMgNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#battery-guru)
 [![Brave Browser](https://img.shields.io/badge/Brave_Browser-FB542B?style=flat-square&logo=brave&logoColor=white)](#brave-browser)
 [![CamScanner](https://img.shields.io/badge/CamScanner-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyA4VjNoNU0xNiAzaDV2NU0yMSAxNnY1aC01TTggMjFIM3YtNU03IDhoMTBNNyAxMmgxME03IDE2aDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#camscanner)
+[![Chess.com](https://img.shields.io/badge/Chess.com-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAzaDd2N0gzek0xNCAzaDd2N2gtN3pNMyAxNGg3djdIM3pNMTQgMTRoN3Y3aC03eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#chess-com)
 [![Discord](https://img.shields.io/badge/Discord-%235865F2.svg?style=flat-square&logo=discord&logoColor=white)](#discord)
 [![Duolingo](https://img.shields.io/badge/Duolingo-%234DC730.svg?style=flat-square&logo=Duolingo&logoColor=white)](#duolingo)
 [![EyeconCaller](https://img.shields.io/badge/EyeconCaller-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMiAxMnM0LTcgMTAtNyAxMCA3IDEwIDctNCA3LTEwIDdTMiAxMiAyIDEyek0xMiA5YTMgMyAwIDEgMCAwIDYgMyAzIDAgMCAwIDAtNnoiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#eyeconcaller)
@@ -85,7 +86,9 @@ Download
 [![Google Photos](https://img.shields.io/badge/Google_Photos-4285F4?style=flat-square&logo=googlephotos&logoColor=white)](#google-photos)
 [![Google Recorder](https://img.shields.io/badge/Google%20Recorder-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNOSA1YTMgMyAwIDAgMSA2IDB2N2EzIDMgMCAwIDEtNiAwek01IDExdjFhNyA3IDAgMCAwIDE0IDB2LTFNMTIgMTl2M005IDIyaDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#google-recorder)
 [![Lightroom](https://img.shields.io/badge/Adobe%20Lightroom-31A8FF?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTggOHY4aDVNMTUgMTZ2LTZNMTUgMTJxMS0yIDMtMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#lightroom)
+[![Medium](https://img.shields.io/badge/Medium-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAzaDd2N0gzek0xNCAzaDd2N2gtN3pNMyAxNGg3djdIM3pNMTQgMTRoN3Y3aC03eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#medium)
 [![Messenger](https://img.shields.io/badge/Messenger-00B2FF?style=flat-square&logo=messenger&logoColor=white)](#messenger)
+[![Moovit](https://img.shields.io/badge/Moovit-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAzaDd2N0gzek0xNCAzaDd2N2gtN3pNMyAxNGg3djdIM3pNMTQgMTRoN3Y3aC03eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#moovit)
 [![MyFitnessPal](https://img.shields.io/badge/MyFitnessPal-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyA5djZNNiA2djEyTTYgMTJoMTJNMTggNnYxMk0yMSA5djYiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#myfitnesspal)
 [![Network Analyzer](https://img.shields.io/badge/Network%20Analyzer-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgM3Y2TTUgMTV2LTNoMTR2M00xMiAxMnYzTTkgM2g2djZIOXpNMiAxNWg2djZIMnpNOSAxNWg2djZIOXpNMTYgMTVoNnY2aC02eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#network-analyzer)
 [![Nova Launcher](https://img.shields.io/badge/Nova%20Launcher-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgMmwyLjUgNy41TDIyIDEybC03LjUgMi41TDEyIDIybC0yLjUtNy41TDIgMTJsNy41LTIuNXoiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#nova-launcher)
@@ -111,6 +114,7 @@ Download
 [![TickTick](https://img.shields.io/badge/TickTick-4772FA?style=flat-square&logo=ticktick&logoColor=white)](#ticktick)
 [![TikTok](https://img.shields.io/badge/TikTok-%23000000.svg?style=flat-square&logo=TikTok&logoColor=white)](#tiktok)
 [![TikTok Asia](https://img.shields.io/badge/TikTok_Asia-000000?style=flat-square&logo=tiktok&logoColor=white)](#tiktok-asia)
+[![TradingView](https://img.shields.io/badge/TradingView-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAzaDd2N0gzek0xNCAzaDd2N2gtN3pNMyAxNGg3djdIM3pNMTQgMTRoN3Y3aC03eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#tradingview)
 [![Trakt](https://img.shields.io/badge/Trakt-ED1C24?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTggOGg4TTggMTJoNU04IDE2aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#trakt)
 [![Truecaller](https://img.shields.io/badge/Truecaller-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDVsMiA1LTMgMnEyIDQgNiA1bDItMyA1IDJ2NUMxMSAyMiAyIDEzIDQgNHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#truecaller)
 [![Tumblr](https://img.shields.io/badge/Tumblr-%2336465D.svg?style=flat-square&logo=Tumblr&logoColor=white)](#tumblr)
@@ -180,6 +184,8 @@ Requires [MicroG RE](#microg-re)
 
 **[Revanced Extended forked by lavinhoque33:](https://github.com/lavinhoque33/revanced-patches)**
 
+**Beta note:** Reseam previews can use a different package name and signing key from Morphe builds. Back up settings before switching; an in-place update is not guaranteed.
+
 - **[Stable](https://github.com/lavinhoque33/revanced-patches/releases/latest)** — [Universal](../../releases/download/all/youtube-lavinhoque33.apk) · [Arm64-v8a](../../releases/download/all/youtube-arm64-v8a-lavinhoque33.apk) · [Armeabi-v7a](../../releases/download/all/youtube-armeabi-v7a-lavinhoque33.apk) · [x86](../../releases/download/all/youtube-x86-lavinhoque33.apk) · [x86_64](../../releases/download/all/youtube-x86_64-lavinhoque33.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ab53ddc9bf73%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-lavinhoque33%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-armeabi%5C%5C%5C%5C-v7a%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86_64%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-lavinhoque33%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 - **[Beta](https://github.com/lavinhoque33/revanced-patches/releases)** — [Universal](../../releases/download/all/youtube-beta-lavinhoque33.apk) · [Arm64-v8a](../../releases/download/all/youtube-arm64-v8a-beta-lavinhoque33.apk) · [Armeabi-v7a](../../releases/download/all/youtube-armeabi-v7a-beta-lavinhoque33.apk) · [x86](../../releases/download/all/youtube-x86-beta-lavinhoque33.apk) · [x86_64](../../releases/download/all/youtube-x86_64-beta-lavinhoque33.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22dd8a8dc79d9c%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-beta-lavinhoque33%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-armeabi%5C%5C%5C%5C-v7a%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86_64%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-beta-lavinhoque33%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 
@@ -187,6 +193,9 @@ Requires [MicroG RE](#microg-re)
 
 <details>
   <summary>Outdated patches</summary>
+
+<details>
+  <summary>ReVanced</summary>
 
 **[Revanced:](https://github.com/revanced/revanced-patches)**
 
@@ -203,11 +212,20 @@ Requires [MicroG RE](#microg-re)
 
 </details>
 
+</details>
+
+<details>
+  <summary>ReVanced Extended</summary>
+
 **[Revanced Extended:](https://github.com/inotia00/revanced-patches/)**
 
 - **[Stable](https://github.com/inotia00/revanced-patches/releases/latest)** — [Universal](../../releases/download/all/youtube-revanced-extended.apk) · [Arm64-v8a](../../releases/download/all/youtube-arm64-v8a-revanced-extended.apk) · [Armeabi-v7a](../../releases/download/all/youtube-armeabi-v7a-revanced-extended.apk) · [x86](../../releases/download/all/youtube-x86-revanced-extended.apk) · [x86_64](../../releases/download/all/youtube-x86_64-revanced-extended.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%227f86d34cc7cc%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-revanced-extended%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-armeabi%5C%5C%5C%5C-v7a%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86_64%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-revanced-extended%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 - **[Beta](https://github.com/inotia00/revanced-patches/releases)** — [Universal](../../releases/download/all/youtube-beta-revanced-extended.apk) · [Arm64-v8a](../../releases/download/all/youtube-beta-arm64-v8a-revanced-extended.apk) · [Armeabi-v7a](../../releases/download/all/youtube-beta-armeabi-v7a-revanced-extended.apk) · [x86](../../releases/download/all/youtube-beta-x86-revanced-extended.apk) · [x86_64](../../releases/download/all/youtube-beta-x86_64-revanced-extended.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%222b3356b5d4aa%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-beta-revanced-extended%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-beta%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-beta%5C%5C%5C%5C-armeabi%5C%5C%5C%5C-v7a%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-beta%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-beta%5C%5C%5C%5C-x86%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-beta%5C%5C%5C%5C-x86_64%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-beta-revanced-extended%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 
+</details>
+
+<details>
+  <summary>ReVanced Extended for Android 6 &amp; 7</summary>
 
 **[Revanced Extended For Android 6 & 7:](https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended)**
 
@@ -215,10 +233,16 @@ Requires [MicroG RE](#microg-re)
 
 - [Universal](../../releases/download/all/youtube-revanced-extended-android-6-7.apk) · [Arm64-v8a](../../releases/download/all/youtube-arm64-v8a-revanced-extended-android-6-7.apk) · [Armeabi-v7a](../../releases/download/all/youtube-armeabi-v7a-revanced-extended-android-6-7.apk) · [x86](../../releases/download/all/youtube-x86-revanced-extended-android-6-7.apk) · [x86_64](../../releases/download/all/youtube-x86_64-revanced-extended-android-6-7.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ff8fc9779a01%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-revanced-extended-android-6-7%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C-android%5C%5C%5C%5C-6%5C%5C%5C%5C-7%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-armeabi%5C%5C%5C%5C-v7a%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C-android%5C%5C%5C%5C-6%5C%5C%5C%5C-7%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C-android%5C%5C%5C%5C-6%5C%5C%5C%5C-7%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C-android%5C%5C%5C%5C-6%5C%5C%5C%5C-7%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86_64%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C-android%5C%5C%5C%5C-6%5C%5C%5C%5C-7%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-revanced-extended-android-6-7%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 
+</details>
+
+<details>
+  <summary>ReVanced Extended for Android 5</summary>
 
 **[Revanced Extended For Android 5:](https://github.com/d4n3436/revanced-patches-android5)**
 
 - [Universal](../../releases/download/all/youtube-revanced-extended-android-5.apk) · [Arm64-v8a](../../releases/download/all/youtube-arm64-v8a-revanced-extended-android-5.apk) · [Armeabi-v7a](../../releases/download/all/youtube-armeabi-v7a-revanced-extended-android-5.apk) · [x86](../../releases/download/all/youtube-x86-revanced-extended-android-5.apk) · [x86_64](../../releases/download/all/youtube-x86_64-revanced-extended-android-5.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2256fe2d2e3965%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-revanced-extended-android-5%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C-android%5C%5C%5C%5C-5%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-armeabi%5C%5C%5C%5C-v7a%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C-android%5C%5C%5C%5C-5%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C-android%5C%5C%5C%5C-5%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C-android%5C%5C%5C%5C-5%5C%5C%5C%5C.apk%7Cyoutube%5C%5C%5C%5C-x86_64%5C%5C%5C%5C-revanced%5C%5C%5C%5C-extended%5C%5C%5C%5C-android%5C%5C%5C%5C-5%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-revanced-extended-android-5%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+</details>
 
 </details>
 
@@ -267,6 +291,8 @@ Requires [MicroG RE](#microg-re)
   <summary><strong>Revanced Extended forked by lavinhoque33</strong></summary>
 
 **[Revanced Extended forked by lavinhoque33:](https://github.com/lavinhoque33/revanced-patches)**
+
+**Beta note:** Reseam previews can use a different package name and signing key from Morphe builds. Back up settings before switching; an in-place update is not guaranteed.
 
 - **[Stable](https://github.com/lavinhoque33/revanced-patches/releases/latest)** — [Arm64-v8a](../../releases/download/all/youtube-music-arm64-v8a-lavinhoque33.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22aafa853b3950%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-music-lavinhoque33%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-music%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-music-lavinhoque33%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 - **[Beta](https://github.com/lavinhoque33/revanced-patches/releases)** — [Arm64-v8a](../../releases/download/all/youtube-music-arm64-v8a-beta-lavinhoque33.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22f8b6a0288a02%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22youtube-music-beta-lavinhoque33%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ayoutube%5C%5C%5C%5C-music%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-lavinhoque33%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22youtube-music-beta-lavinhoque33%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
@@ -347,9 +373,18 @@ And if you can't install Messenger back again because they check the sign, the a
 </details>
 
 <details>
-  <summary><a name="instagram"></a><strong>Instagram</strong> · 3 providers</summary>
+  <summary><a name="instagram"></a><strong>Instagram</strong> · 4 providers</summary>
 
 Original app: [Instagram:](https://play.google.com/store/apps/details?id=com.instagram.android)
+
+<details>
+  <summary><strong>piko-ig-lite</strong></summary>
+
+**[piko-ig-lite:](https://github.com/crimera/piko-ig-lite)**
+
+- **[Stable](https://github.com/crimera/piko-ig-lite/releases/latest)** — [Arm64-v8a](../../releases/download/all/instagram-arm64-v8a-piko-ig-lite.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22dc29a3d90c56%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22instagram-piko-ig-lite%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Ainstagram%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-piko%5C%5C%5C%5C-ig%5C%5C%5C%5C-lite%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22instagram-piko-ig-lite%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+</details>
 
 <details>
   <summary><strong>Piko</strong></summary>
@@ -399,9 +434,20 @@ Original app: [Instagram:](https://play.google.com/store/apps/details?id=com.ins
 </details>
 
 <details>
-  <summary><a name="threads"></a><strong>Threads</strong> · 3 providers</summary>
+  <summary><a name="threads"></a><strong>Threads</strong> · 4 providers</summary>
 
 Original app: [Threads:](https://play.google.com/store/apps/details?id=com.instagram.barcelona)
+
+<details>
+  <summary><strong>HushThreads</strong></summary>
+
+**[HushThreads:](https://github.com/SysAdminDoc/HushThreads)**
+
+- **[Stable](https://github.com/SysAdminDoc/HushThreads/releases/latest)** — [Arm64-v8a & Android 9+](../../releases/download/all/threads-arm64-v8a-hushthreads.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%229b78311ec3c2%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22threads-hushthreads%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Athreads%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-hushthreads%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22threads-hushthreads%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+Most patch settings start disabled; enable the desired switches in the patched app. Keep the same signing key when updating.
+
+</details>
 
 <details>
   <summary><strong>gnadgnaoh</strong></summary>
@@ -594,7 +640,22 @@ Original app: [CamScanner:](https://play.google.com/store/apps/details?id=com.in
 
 - **[Beta](https://github.com/heval99/Heval-Morphe-Patches/releases)** — [Arm64-v8a](../../releases/download/all/camscanner-beta-heval99.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22a61cf8fccf3f%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22camscanner-beta-heval99%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Acamscanner%5C%5C%5C%5C-beta%5C%5C%5C%5C-heval99%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22camscanner-beta-heval99%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 
-> CamScanner is currently available in the Heval pre-release bundle, not its latest stable release. The current target is Heval `v3.3.0-dev.11` with CamScanner `7.29.6.2611250000`; the beta build follows the latest published pre-release patch bundle.
+> CamScanner is currently available in the Heval pre-release bundle, not its latest stable release. The beta build follows the latest published pre-release patch bundle and downloads the detected stock version directly from APKPure.
+
+[↑ Back to app index](#app-index)
+
+</details>
+
+<details>
+  <summary><a name="chess-com"></a><strong>Chess.com</strong></summary>
+
+Original app: [Chess.com](https://play.google.com/store/apps/details?id=com.chess)
+
+**[Prathxm Patches:](https://github.com/PrathxmOp/Prathxm-Patches)**
+
+- **[Stable](https://github.com/PrathxmOp/Prathxm-Patches/releases/latest)** — [Universal (Stockfish: ARM64 only)](../../releases/download/all/chess-prathxm.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22e0ff94ed981b%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22chess-prathxm%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Achess%5C%5C%5C%5C-prathxm%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22chess-prathxm%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+Offline Stockfish analysis is ARM64-only and is intended for practice or completed games; do not use engine assistance in live human matches.
 
 [↑ Back to app index](#app-index)
 
@@ -846,9 +907,35 @@ Original app: [Lightroom:](https://play.google.com/store/apps/details?id=com.ado
 </details>
 
 <details>
-  <summary><a name="messenger"></a><strong>Messenger</strong> · 3 providers</summary>
+  <summary><a name="medium"></a><strong>Medium</strong></summary>
+
+Original app: [Medium](https://play.google.com/store/apps/details?id=com.medium.reader)
+
+**[bufferk:](https://github.com/bufferk/morphe-patches)**
+
+- **[Stable](https://github.com/bufferk/morphe-patches/releases/latest)** — [Arm64-v8a](../../releases/download/all/medium-arm64-v8a-bufferk.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ee31c18d1922%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22medium-bufferk%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Amedium%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-bufferk%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22medium-bufferk%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+Uses the standard APKMirror compatible-version download logic.
+
+[↑ Back to app index](#app-index)
+
+</details>
+
+<details>
+  <summary><a name="messenger"></a><strong>Messenger</strong> · 4 providers</summary>
 
 Original app: [Messenger:](https://play.google.com/store/apps/details?id=com.facebook.orca)
+
+<details>
+  <summary><strong>HushMessenger</strong></summary>
+
+**[HushMessenger:](https://github.com/SysAdminDoc/HushMessenger)**
+
+- **[Stable](https://github.com/SysAdminDoc/HushMessenger/releases/latest)** — [Arm64-v8a & Android 9+](../../releases/download/all/messenger-arm64-v8a-hushmessenger.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22d012c49329ff%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22messenger-hushmessenger%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Amessenger%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-hushmessenger%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22messenger-hushmessenger%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+Most patch settings start disabled; enable the desired switches in the patched app. Keep the same signing key when updating.
+
+</details>
 
 <details>
   <summary><strong>Reseam</strong></summary>
@@ -888,6 +975,21 @@ Original app: [Messenger:](https://play.google.com/store/apps/details?id=com.fac
 - **Beta** — [Arm64-v8a](../../releases/download/all/messenger-arm64-v8a-beta-revanced.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22cd90a6ed0004%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22messenger-beta-revanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Amessenger%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-revanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22messenger-beta-revanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 
 </details>
+
+[↑ Back to app index](#app-index)
+
+</details>
+
+<details>
+  <summary><a name="moovit"></a><strong>Moovit</strong></summary>
+
+Original app: [Moovit](https://play.google.com/store/apps/details?id=com.tranzmate)
+
+**[kveld9:](https://codeberg.org/kveld9/kveld-extra-morphe-patches)**
+
+Stable releases are checked automatically; manual builds are also available (`kveld9 Moovit`). The download becomes available after a successful build is published.
+
+- **[Stable](https://codeberg.org/kveld9/kveld-extra-morphe-patches/releases)** — [Universal](../../releases/download/all/moovit-kveld9.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ef6adcebda15%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22moovit-kveld9%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Amoovit%5C%5C%5C%5C-kveld9%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22moovit-kveld9%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 
 [↑ Back to app index](#app-index)
 
@@ -1498,6 +1600,20 @@ Original app: [TikTok Asia:](https://play.google.com/store/apps/details?id=com.s
 </details>
 
 <details>
+  <summary><a name="tradingview"></a><strong>TradingView</strong></summary>
+
+Original app: [TradingView](https://play.google.com/store/apps/details?id=com.tradingview.tradingviewapp)
+
+**[hxreborn:](https://github.com/hxreborn/morphe-patches)**
+
+- **[Stable](https://github.com/hxreborn/morphe-patches/releases/latest)** — [Universal](../../releases/download/all/tradingview-hxreborn.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22f7d229afe5fa%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tradingview-hxreborn%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atradingview%5C%5C%5C%5C-hxreborn%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tradingview-hxreborn%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+- **[Beta](https://github.com/hxreborn/morphe-patches/releases)** — [Universal](../../releases/download/all/tradingview-beta-hxreborn.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22049980a632dd%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tradingview-beta-hxreborn%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atradingview%5C%5C%5C%5C-beta%5C%5C%5C%5C-hxreborn%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tradingview-beta-hxreborn%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+[↑ Back to app index](#app-index)
+
+</details>
+
+<details>
   <summary><a name="trakt"></a><strong>Trakt</strong></summary>
 
 Original app: [Trakt:](https://play.google.com/store/apps/details?id=tv.trakt.trakt)
@@ -1552,9 +1668,20 @@ Original app: [Truecaller:](https://play.google.com/store/apps/details?id=com.tr
 </details>
 
 <details>
-  <summary><a name="tumblr"></a><strong>Tumblr</strong> · 2 providers</summary>
+  <summary><a name="tumblr"></a><strong>Tumblr</strong> · 3 providers</summary>
 
 Original app: [Tumblr:](https://play.google.com/store/apps/details?id=com.tumblr)
+
+<details>
+  <summary><strong>HushTumblr</strong></summary>
+
+**[HushTumblr:](https://github.com/SysAdminDoc/HushTumblr)**
+
+- **[Stable](https://github.com/SysAdminDoc/HushTumblr/releases/latest)** — [Universal & Android 8+](../../releases/download/all/tumblr-hushtumblr.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2256211799d654%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tumblr-hushtumblr%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atumblr%5C%5C%5C%5C-hushtumblr%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tumblr-hushtumblr%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+Most patch settings start disabled; enable the desired switches in the patched app. Keep the same signing key when updating.
+
+</details>
 
 <details>
   <summary><strong>arandomhooman</strong></summary>
@@ -1959,6 +2086,13 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 </details>
 
 <details>
+  <summary>kveld9</summary>
+
+[Patches](https://codeberg.org/kveld9/kveld-extra-morphe-patches)
+
+</details>
+
+<details>
   <summary>docbt</summary>
 
 [Patches](https://github.com/docbt/patched-up) - [GPL-3.0](https://github.com/docbt/patched-up/blob/main/LICENSE)
@@ -1976,6 +2110,41 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
   <summary>arandomhooman</summary>
 
 [Patches](https://github.com/arandomhooman/hoomans-morphe-patches) - [GPL-3.0](https://github.com/arandomhooman/hoomans-morphe-patches/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>HushMessenger</summary>
+
+[Patches](https://github.com/SysAdminDoc/HushMessenger) - [License](https://github.com/SysAdminDoc/HushMessenger/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>HushTumblr</summary>
+
+[Patches](https://github.com/SysAdminDoc/HushTumblr) - [License](https://github.com/SysAdminDoc/HushTumblr/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>HushThreads</summary>
+
+[Patches](https://github.com/SysAdminDoc/HushThreads) - [License](https://github.com/SysAdminDoc/HushThreads/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>piko-ig-lite</summary>
+
+[Patches](https://github.com/crimera/piko-ig-lite) - [License](https://github.com/crimera/piko-ig-lite/blob/main/LICENSE)
+
+</details>
+
+<details>
+  <summary>Prathxm Patches</summary>
+
+[Patches](https://github.com/PrathxmOp/Prathxm-Patches) - [License](https://github.com/PrathxmOp/Prathxm-Patches/blob/main/LICENSE)
 
 </details>
 

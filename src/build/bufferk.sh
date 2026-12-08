@@ -9,18 +9,23 @@ bufferk_dl(){
 	bufferk_dl
 	# Patch Brave Browser
 	#Arm64-v8a
-	patch_app "brave-browser-bufferk" "bufferk" "com.brave.browser" "brave-browser-arm64-v8a" "bundle" "arm64-v8a"
+	get_patches_key "brave-browser-bufferk"
+	get_apk "com.brave.browser" "brave-browser-arm64-v8a" "bundle" "arm64-v8a" || exit 1
+	patch "brave-browser-arm64-v8a" "bufferk"
 }
 2() {
 	bufferk_dl
 	# Patch Truecaller:
 	# Arm64-v8a
-	patch_app "truecaller-bufferk" "bufferk" "com.truecaller" "truecaller-arm64-v8a" "bundle"
-	# Patch Medium
-	#get_patches_key "medium-bufferk"
-	#near_version="1"
-	#get_apk "com.medium.reader" "medium" "apk"
-	#patch "medium" "bufferk"
+	get_patches_key "truecaller-bufferk"
+	get_apk "com.truecaller" "truecaller-arm64-v8a" "bundle" || exit 1
+	patch "truecaller-arm64-v8a" "bufferk"
+}
+3() {
+	bufferk_dl
+	get_patches_key "medium-bufferk"
+	get_apk "com.medium.reader" "medium-arm64-v8a" "bundle" "arm64-v8a" || exit 1
+	MORPHE_STRICT=1 patch "medium-arm64-v8a" "bufferk"
 }
 case "$1" in
     1)
@@ -28,5 +33,8 @@ case "$1" in
         ;;
     2)
         2
+        ;;
+    3)
+        3
         ;;
 esac

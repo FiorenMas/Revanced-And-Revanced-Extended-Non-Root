@@ -23,16 +23,17 @@ flowchart TD
    `exclusive` as needed, using one patch per line. Review the provider's existing
    options in `src/options/`.
 3. Add a case or target to the existing provider's build script. For a normal
-   APKMirror download, use `patch_app <selection-key> <options-key> <package>
-   <apk-name> <type> [architecture] [dpi] [minimum-android]`. For example, an
-   existing provider uses:
+   APKMirror download, call the existing helpers directly. For example:
 
    ```bash
-   patch_app "pinterest-browzomje" "browzomje" "com.pinterest" "pinterest" "apk"
+   get_patches_key "pinterest-browzomje"
+   get_apk "com.pinterest" "pinterest" "apk" || exit 1
+   patch "pinterest" "browzomje"
    ```
 
-   Keep special version detection, split extraction and alternative download
-   sources explicit in the build script. For channel-aware Morphe providers,
+   `get_apk` detects compatible versions and accepts optional architecture, DPI
+   and minimum Android arguments after the APK type. Keep necessary special
+   version selection, split extraction and alternative download sources explicit. For channel-aware Morphe providers,
    `morphe_requirements <owner/repo>` downloads the CLI and selected patch release.
 4. Update `targets` (argument to display label) in the applicable catalog entries.
    Use the empty string as an argument for a script that takes no argument.
@@ -47,7 +48,13 @@ Add or edit its catalog entries and build script(s). A `check` entry contains th
 repository, release mode (`patch-stable`, `patch-beta`, or legacy `latest`) and
 APK filenames to compare. Omit `check` for manual-only build providers. Omit
 unsupported providers entirely; adding patch selection files alone does not
-activate automation. The manual workflow's static `org` choice list must match
+activate automation.
+For a stable Codeberg Morphe source, pass its full `https://codeberg.org/OWNER/REPO`
+URL to `morphe_requirements` and use the same URL as `check.repo` with
+`patch-stable`. Both paths use the public latest-release API and require a
+published non-prerelease with a matching `.mpp` asset. The scheduled checker
+also recognizes Forgejo attachment creation timestamps and skips unavailable
+sources with a warning. The manual workflow's static `org` choice list must match
 all catalog `choice` values, and does not need to change when adding an app to
 an existing choice.
 

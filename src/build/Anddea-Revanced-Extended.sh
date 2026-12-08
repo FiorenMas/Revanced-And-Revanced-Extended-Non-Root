@@ -11,7 +11,9 @@ dl_gh "reseam" "Reseam" "latest"
 
 case "$1" in
     1)
-        patch_app "youtube-rve-anddea" "anddea" "com.google.android.youtube" "youtube-$variant" "apk"
+        get_patches_key "youtube-rve-anddea"
+        get_apk "com.google.android.youtube" "youtube-$variant" "apk" || exit 1
+        patch "youtube-$variant" "anddea"
         for i in "${!archs[@]}"; do
             # Preserve the existing Beta selection reload before architecture builds.
             if [[ "$variant" == beta ]]; then get_patches_key "youtube-rve-anddea"; fi
@@ -20,7 +22,9 @@ case "$1" in
         ;;
     2)
         for arch in "${archs[@]}"; do
-            patch_app "youtube-music-rve-anddea" "anddea" "com.google.android.apps.youtube.music" "youtube-music-$variant-$arch" "apk" "$arch"
+            get_patches_key "youtube-music-rve-anddea"
+            get_apk "com.google.android.apps.youtube.music" "youtube-music-$variant-$arch" "apk" "$arch" || exit 1
+            patch "youtube-music-$variant-$arch" "anddea"
         done
         ;;
     *) red_log "[-] Unknown Anddea target: $1"; exit 1 ;;

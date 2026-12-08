@@ -27,7 +27,11 @@ tvQuickActions Pro using 6zev patches is included in the daily `2. Check new pat
 
 For YouTube and YouTube Music using lavinhoque33's ReVanced Extended patches, select `RVX-lavinhoque33` in the `1. Manual Patch` workflow.
 
-For AliExpress, Network Analyzer and Showly using hxreborn's Morphe patches, select `hxreborn` in the `1. Manual Patch` workflow.
+For AliExpress, Network Analyzer, Showly and TradingView using hxreborn's Morphe patches, select `hxreborn` in the `1. Manual Patch` workflow.
+
+For Moovit using kveld9 patches, select `kveld9 Moovit`. It uses stable Codeberg releases and is also checked automatically by the scheduled workflow.
+
+For the additional Stable providers, select `HushMessenger`, `HushTumblr`, `HushThreads`, `Piko IG Lite`, `Prathxm Chess.com` or `bufferk Medium`. All six are scheduled and use the existing APKMirror compatible-version downloader. Existing HushFacebook build choices are unchanged.
 
 For 17TRACK and Nova Launcher using rimixyz and hyzor patches, select `rimixyz` or `hyzor`, respectively. Both have separate `Beta` choices.
 
@@ -37,7 +41,7 @@ For Android Auto using Gearhead Patches, select `gearhead` or `gearhead Beta`. T
 
 For Waze using Forsigh patches, select `forsigh`. This is an additional stable build alongside the existing rushiranpise Waze builds. The Forsigh beta currently targets Waze 5.29.0.0, which is not yet available from the configured APKMirror source, so it is not an automated build choice.
 
-For CamScanner using Heval Morphe Patches, select `heval99 CamScanner Beta`. CamScanner is currently present in the Heval pre-release bundle only.
+For CamScanner using Heval Morphe Patches, select `heval99 CamScanner Beta`. CamScanner is currently present in the Heval pre-release bundle only. This recipe downloads the compatible stock version directly from APKPure.
 
 For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, select `heval99` in the `1. Manual Patch` workflow.
 
@@ -69,7 +73,7 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 * For Waze using Forsigh: https://github.com/Forsigh/waze-patches
 * For CamScanner using Heval Morphe Patches: https://github.com/heval99/Heval-Morphe-Patches
 * For Nova Launcher using hyzor: https://github.com/hyzor/hyzor-morphe-patches
-* For AliExpress, Network Analyzer and Showly using hxreborn: https://github.com/hxreborn/morphe-patches
+* For AliExpress, Network Analyzer, Showly and TradingView using hxreborn: https://github.com/hxreborn/morphe-patches
 * For Revanced: https://github.com/revanced/revanced-patches
 * For Revanced Extended: https://github.com/inotia00/revanced-patches/tree/revanced-extended
 * For Revanced Extended forked by lavinhoque33: https://github.com/lavinhoque33/revanced-patches
@@ -78,6 +82,8 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 For Google Photos using Loki Patches, use [gg-photos-loki](../src/patches/gg-photos-loki). The stable build uses Loki's default Google Photos patches and requires MicroG RE signed in to the same Google account. See the [Loki Google Photos guide](https://github.com/lokesh-sparrow/loki-patches/blob/main/docs/apps/google-photos.md).
 
 For tvQuickActions Pro, use [tvquickactions-pro-6zev](../src/patches/tvquickactions-pro-6zev).
+
+For TradingView and Moovit, use [tradingview-hxreborn](../src/patches/tradingview-hxreborn) and [moovit-kveld9](../src/patches/moovit-kveld9), respectively.
 
 For AliExpress, use [aliexpress-hxreborn](../src/patches/aliexpress-hxreborn).
 
@@ -119,7 +125,7 @@ For 17TRACK, use [rimixyz.json](../src/options/rimixyz.json). Nova Launcher and 
 
 For Android Auto and Waze, use [gearhead.json](../src/options/gearhead.json) and [forsigh.json](../src/options/forsigh.json), respectively.
 
-For AliExpress, Network Analyzer and Showly, use [hxreborn.json](../src/options/hxreborn.json).
+For AliExpress, Network Analyzer, Showly and TradingView, use [hxreborn.json](../src/options/hxreborn.json). For Moovit, use [kveld9.json](../src/options/kveld9.json).
 
 For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, use [heval99.json](../src/options/heval99.json).
 
@@ -155,6 +161,8 @@ For issues with rimixyz or hyzor patches, use the [rimixyz issue tracker](https:
 For issues with Gearhead Patches, use the [gearhead issue tracker](https://github.com/ccloud-admin/gearhead-patches/issues).
 
 For issues with Forsigh Waze patches, use the [Forsigh issue tracker](https://github.com/Forsigh/waze-patches/issues).
+
+For issues with Moovit patches, use the [kveld9 patch repository](https://codeberg.org/kveld9/kveld-extra-morphe-patches).
 
 For issues with hxreborn patches, use the [hxreborn patch issue tracker](https://github.com/hxreborn/morphe-patches/issues).
 

@@ -9,21 +9,29 @@ derevanced_dl(){
 	derevanced_dl
 	# Patch Google photos:
 	# Arm64-v8a
-	patch_app "gg-photos-derevanced" "derevanced" "com.google.android.apps.photos" "gg-photos-arm64-v8a" "apk"
+	get_patches_key "gg-photos-derevanced"
+	get_apk "com.google.android.apps.photos" "gg-photos-arm64-v8a" "apk" || exit 1
+	patch "gg-photos-arm64-v8a" "derevanced"
 }
 2() {
 	derevanced_dl
 	# Patch Messenger:
 	# Arm64-v8a
-	patch_app "messenger-derevanced" "derevanced" "com.facebook.orca" "messenger-arm64-v8a" "apk" "arm64-v8a" "nodpi" "Android 9.0+"
+	get_patches_key "messenger-derevanced"
+	get_apk "com.facebook.orca" "messenger-arm64-v8a" "apk" "arm64-v8a" "nodpi" "Android 9.0+" || exit 1
+	patch "messenger-arm64-v8a" "derevanced"
 	# Patch Facebook:
 	# Arm64-v8a
-	patch_app "facebook-derevanced" "derevanced" "com.facebook.katana" "facebook-arm64-v8a" "bundle" "arm64-v8a" "nodpi" "Android 11+"
+	get_patches_key "facebook-derevanced"
+	get_apk "com.facebook.katana" "facebook-arm64-v8a" "bundle" "arm64-v8a" "nodpi" "Android 11+" || exit 1
+	patch "facebook-arm64-v8a" "derevanced"
 }
 3() {
 	derevanced_dl
 	# Patch Pixiv:
-	patch_app "pixiv-derevanced" "derevanced" "jp.pxv.android" "pixiv" "apk"
+	get_patches_key "pixiv-derevanced"
+	get_apk "jp.pxv.android" "pixiv" "apk" || exit 1
+	patch "pixiv" "derevanced"
 	# Patch Twitch:
 	get_patches_key "twitch-derevanced"
 	get_apk "tv.twitch.android.app" "twitch" "bundle_extract"
@@ -58,7 +66,9 @@ derevanced_dl(){
 5() {
 	derevanced_dl
 	# Patch RAR:
-	patch_app "rar-derevanced" "derevanced" "com.rarlab.rar" "rar" "bundle"
+	get_patches_key "rar-derevanced"
+	get_apk "com.rarlab.rar" "rar" "bundle" || exit 1
+	patch "rar" "derevanced"
 	# Patch Google News Arm64-v8a
 	#get_patches_key "GoogleNews-derevanced"
 	#get_apk "com.google.android.apps.magazines" "googlenews" "bundle_extract"
@@ -80,26 +90,38 @@ derevanced_dl(){
 7() {
 	derevanced_dl
 	# Patch Proton mail
-	patch_app "protonmail-derevanced" "derevanced" "ch.protonmail.android" "protonmail" "apk"
+	get_patches_key "protonmail-derevanced"
+	get_apk "ch.protonmail.android" "protonmail" "apk" || exit 1
+	patch "protonmail" "derevanced"
 	# Patch Threads
-	patch_app "Threads-derevanced" "derevanced" "com.instagram.barcelona" "threads-arm64-v8a" "bundle" "arm64-v8a" "120-640dpi" "Android 9.0+"
+	get_patches_key "Threads-derevanced"
+	get_apk "com.instagram.barcelona" "threads-arm64-v8a" "bundle" "arm64-v8a" "120-640dpi" "Android 9.0+" || exit 1
+	patch "threads-arm64-v8a" "derevanced"
 }
 8() {
 	derevanced_dl
 	# Patch Viber
-	patch_app "Viber-derevanced" "derevanced" "com.viber.voip" "viber" "apk"
+	get_patches_key "Viber-derevanced"
+	get_apk "com.viber.voip" "viber" "apk" || exit 1
+	patch "viber" "derevanced"
 }
 9() {
 	derevanced_dl
 	# Google Recorder
-	patch_app "google-recorder-derevanced" "derevanced" "com.google.android.apps.recordero" "google-recorder" "bundle"
+	get_patches_key "google-recorder-derevanced"
+	get_apk "com.google.android.apps.recordero" "google-recorder" "bundle" || exit 1
+	patch "google-recorder" "derevanced"
 }
 10() {
 	derevanced_dl
 	# Patch Tiktok:
-	patch_app "tiktok-derevanced" "derevanced" "com.zhiliaoapp.musically" "tiktok" "apk" "arm64-v8a + armeabi-v7a" "nodpi"
+	get_patches_key "tiktok-derevanced"
+	get_apk "com.zhiliaoapp.musically" "tiktok" "apk" "arm64-v8a + armeabi-v7a" "nodpi" || exit 1
+	patch "tiktok" "derevanced"
 	# Patch Tiktok Asia:
-	patch_app "tiktok-derevanced" "derevanced" "com.ss.android.ugc.trill" "tiktok-asia" "apk" "arm64-v8a + armeabi-v7a" "nodpi"
+	get_patches_key "tiktok-derevanced"
+	get_apk "com.ss.android.ugc.trill" "tiktok-asia" "apk" "arm64-v8a + armeabi-v7a" "nodpi" || exit 1
+	patch "tiktok-asia" "derevanced"
 }
 case "$1" in
     1)

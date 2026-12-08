@@ -61,6 +61,10 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=facebook",
 			"example_url": "https://www.apkmirror.com/apk/facebook-2/facebook/facebook-490-0-0-63-82-release/"
 		},
+		"com.chess": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=chess-play-learn",
+			"example_url": "https://www.apkmirror.com/apk/chess-com/chess-play-learn/chess-play-and-learn-online-4-10-29-googleplay-release/"
+		},
 		"com.facebook.orca": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=messenger",
 			"example_url": "https://www.apkmirror.com/apk/facebook-2/messenger/facebook-messenger-560-0-0-55-69-release/"
@@ -158,7 +162,8 @@
 		},
 		"com.tumblr": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=tumblr",
-			"example_url": "https://www.apkmirror.com/apk/tumblr-inc/tumblr/tumblr-social-media-art-blog-44-4-0-108-release/"
+			"example_url": "https://www.apkmirror.com/apk/tumblr-inc/tumblr/tumblr-social-media-art-47-4-1-100-release/",
+			"example_url2": "https://www.apkmirror.com/apk/tumblr-inc/tumblr/tumblr-social-media-art-blog-44-4-0-108-release/"
 		},
 		"com.tuya.smartlife": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=smart-life-smart-living",
@@ -209,6 +214,14 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=pixiv",
 			"example_url": "https://www.apkmirror.com/apk/pixiv-inc/pixiv/pixiv-6-180-1-release/"
 		},
+		"com.tradingview.tradingviewapp": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=tradingview-stock-charts-forex-bitcoin-price",
+			"example_url": "https://www.apkmirror.com/apk/tradingview-inc/tradingview-stock-charts-forex-bitcoin-price/tradingview-track-all-markets-1-20-77-0-1002295-release/"
+		},
+		"com.tranzmate": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=moovit-bus-train-live-info",
+			"example_url": "https://www.apkmirror.com/apk/moovit/moovit-bus-train-live-info/moovit-your-transit-tracker-5-204-1-1814-release/"
+		},
 		"net.techet.netanalyzerlite.an": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=network-analyzer",
 			"example_url": "https://www.apkmirror.com/apk/jiri-techet/network-analyzer/network-analyzer-5-1-release/"
@@ -243,6 +256,9 @@
 		}
 	},
 	"apkpure": {
+		"com.intsig.camscanner": {
+			"download_url": "https://apkpure.net/camscanner-scanner-pdf-maker/com.intsig.camscanner/download/"
+		},
 		"com.strava": {
 			"download_url": "https://apkpure.com/strava-run-hike-android-exercise-laugh/com.strava/downloading/"
 		},

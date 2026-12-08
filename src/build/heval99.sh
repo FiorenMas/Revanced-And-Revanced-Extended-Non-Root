@@ -30,8 +30,8 @@ case "${1:-truecaller}" in
     camscanner)
         # CamScanner is currently available in the Heval pre-release channel.
         get_patches_key "camscanner-heval99"
-        detect_version "com.intsig.camscanner"
-        get_apk "com.intsig.camscanner" "camscanner" "bundle"
+        # Use APKPure directly for the build suffix missing from APKMirror.
+        get_apkpure "com.intsig.camscanner" "camscanner" "bundle" || exit 1
         patch "camscanner" "heval99"
         ;;
     *)

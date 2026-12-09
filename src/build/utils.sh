@@ -320,7 +320,7 @@ list_versions_morphe() {
 	  /^Index:/ { if (printing) exit; found = 0 }
 	  /Package name: / { if (printing && $3 != pkg) exit; if ($3 == pkg) found = 1 }
 	  /Compatible versions:/ { if (found) printing = 1; next }
-	  printing && $1 ~ /^[0-9]+\./ { print $1 }
+	  printing && $1 ~ /^[0-9]+\./ { sub(/:$/, "", $1); print $1 }
 	' <<< "$patch_list"
 }
 
@@ -461,11 +461,75 @@ _is_archive() {
 	[[ "$magic" == "504b0304" || "$magic" == "504b0506" ]]
 }
 
+# Optional seventh argument: apkmirror (default), apkpure or apkpure-first.
+# APKPure modes verify a standalone APK against the selected version and architecture.
 get_apk() {
 	local pkg_name=$1 apk_name=$2
 	local pkg_type=${3:-apk} arch=${4:-} dpi=${5:-} minver=${6:-}
-	local allow_near_version=${near_version:-0}
+	local source_mode=${7:-apkmirror} allow_near_version=${near_version:-0}
 	unset near_version
+
+	detect_version "$pkg_name"
+	version=$(printf '%s\n' "$version" "$prefer_version" | sort -V | tail -n1)
+	unset prefer_version
+	export version
+
+	# Preserve the normal APKMirror selection and extraction behavior.
+	if [[ "$source_mode" == "apkmirror" ]]; then
+		_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" "$allow_near_version"
+		return $?
+	fi
+
+	local sources=(apkpure)
+	case "$source_mode" in
+		apkpure) ;;
+		apkpure-first) sources+=(apkmirror) ;;
+		*) red_log "[-] Unknown APK source mode: $source_mode"; return 1 ;;
+	esac
+	# APKPure does not offer the APKMirror DPI/minimum Android filters.
+	if [[ -z "$version" || -n "$dpi" || -n "$minver" || "$pkg_type" == "bundle_extract" ]]; then
+		red_log "[-] APKPure source mode requires a version and a standalone output without DPI/minimum Android filters"
+		return 1
+	fi
+
+	local aapt badging source apk="./download/$apk_name.apk" selected_version="$version"
+	if [[ -z "${ANDROID_HOME:-}" || ! -d "$ANDROID_HOME/build-tools" ]]; then
+		red_log "[-] Android SDK build-tools required to verify $apk_name"
+		return 1
+	fi
+	aapt=$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n1)
+	if [[ ! -x "$aapt" ]]; then
+		red_log "[-] aapt required to verify $apk_name"
+		return 1
+	fi
+
+	for source in "${sources[@]}"; do
+		rm -f "$apk" || return 1
+		if [[ "$source" == "apkpure" ]]; then
+			get_apkpure "$pkg_name" "$apk_name" "$pkg_type" "$selected_version" || continue
+		else
+			yellow_log "[!] APKPure failed, trying APKMirror for the same version"
+			_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" 0 || continue
+		fi
+
+		# Verify the merged/downloaded APK against the same selected version and architecture.
+		if [[ -s "$apk" ]] && badging=$("$aapt" dump badging "$apk") &&
+			grep '^package:' <<< "$badging" | grep -Fq "package: name='$pkg_name' " &&
+			grep '^package:' <<< "$badging" | grep -Fq " versionName='$selected_version'" &&
+			{ [[ -z "$arch" ]] || grep '^native-code:' <<< "$badging" | grep -Fq "'$arch'"; }; then
+			green_log "[+] Verified $pkg_name $selected_version ${arch:-}"
+			return 0
+		fi
+		red_log "[-] Expected $pkg_name version $selected_version ${arch:-} in $apk_name.apk from $source"
+	done
+	rm -f "$apk"
+	return 1
+}
+
+_get_apkmirror() {
+	local pkg_name=$1 apk_name=$2
+	local pkg_type=${3:-apk} arch=${4:-} dpi=${5:-} minver=${6:-}
+	local allow_near_version=${7:-0}
 	local base_url="https://www.apkmirror.com"
 	local html=""
 
@@ -488,11 +552,6 @@ get_apk() {
 	else
 		base_apk="$apk_name.apk"
 	fi
-
-	detect_version "$pkg_name"
-	version=$(printf '%s\n' "$version" "$prefer_version" | sort -V | tail -n1)
-	unset prefer_version
-	export version
 
 	green_log "[+] Detected version: ${version:-latest} [$pkg_name]"
 	green_log "[+] Downloading $apk_name (type=$pkg_type arch=${arch:-any} dpi=$dpi)"
@@ -749,6 +808,7 @@ get_apk() {
 	fi
 }
 
+# The optional fourth argument is the version already selected by get_apk.
 get_apkpure() {
 	local pkg_name=$1 apk_name=$2 pkg_type=${3:-apk}
 	local html=""
@@ -762,9 +822,13 @@ get_apkpure() {
 		return 1
 	fi
 
-	detect_version "$pkg_name"
-	version=$(printf '%s\n' "$version" "$prefer_version" | sort -V | tail -n1)
-	unset prefer_version
+	if [[ $# -ge 4 ]]; then
+		version=$4
+	else
+		detect_version "$pkg_name"
+		version=$(printf '%s\n' "$version" "$prefer_version" | sort -V | tail -n1)
+		unset prefer_version
+	fi
 	export version
 
 	if [[ "$pkg_type" == "bundle" ]] || [[ "$pkg_type" == "bundle_extract" ]]; then

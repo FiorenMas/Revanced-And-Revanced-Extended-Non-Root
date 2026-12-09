@@ -256,6 +256,9 @@
 		}
 	},
 	"apkpure": {
+		"com.medium.reader": {
+			"download_url": "https://apkpure.net/medium/com.medium.reader/download/"
+		},
 		"com.intsig.camscanner": {
 			"download_url": "https://apkpure.net/camscanner-scanner-pdf-maker/com.intsig.camscanner/download/"
 		},

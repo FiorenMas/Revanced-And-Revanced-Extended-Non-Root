@@ -461,6 +461,23 @@ _is_archive() {
 	[[ "$magic" == "504b0304" || "$magic" == "504b0506" ]]
 }
 
+# Verify the actual stock APK, not just the version in the download URL.
+verify_stock_apk() {
+	local apk=$1 pkg_name=$2 selected_version=$3
+	shift 3
+	local aapt badging arch
+	[[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || return 1
+	aapt=$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n1)
+	[[ -x "$aapt" && -s "$apk" ]] || return 1
+	badging=$("$aapt" dump badging "$apk") || return 1
+	grep '^package:' <<< "$badging" | grep -Fq "package: name='$pkg_name' " || return 1
+	grep '^package:' <<< "$badging" | grep -Fq " versionName='$selected_version'" || return 1
+	for arch in "$@"; do
+		[[ -z "$arch" ]] || { grep '^native-code:' <<< "$badging" | grep -Fq "'$arch'" || return 1; }
+	done
+	green_log "[+] Verified $pkg_name $selected_version $*"
+}
+
 # Optional seventh argument: apkmirror (default), apkpure or apkpure-first.
 # APKPure modes verify a standalone APK against the selected version and architecture.
 get_apk() {
@@ -492,16 +509,7 @@ get_apk() {
 		return 1
 	fi
 
-	local aapt badging source apk="./download/$apk_name.apk" selected_version="$version"
-	if [[ -z "${ANDROID_HOME:-}" || ! -d "$ANDROID_HOME/build-tools" ]]; then
-		red_log "[-] Android SDK build-tools required to verify $apk_name"
-		return 1
-	fi
-	aapt=$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n1)
-	if [[ ! -x "$aapt" ]]; then
-		red_log "[-] aapt required to verify $apk_name"
-		return 1
-	fi
+	local source apk="./download/$apk_name.apk" selected_version="$version"
 
 	for source in "${sources[@]}"; do
 		rm -f "$apk" || return 1
@@ -513,11 +521,7 @@ get_apk() {
 		fi
 
 		# Verify the merged/downloaded APK against the same selected version and architecture.
-		if [[ -s "$apk" ]] && badging=$("$aapt" dump badging "$apk") &&
-			grep '^package:' <<< "$badging" | grep -Fq "package: name='$pkg_name' " &&
-			grep '^package:' <<< "$badging" | grep -Fq " versionName='$selected_version'" &&
-			{ [[ -z "$arch" ]] || grep '^native-code:' <<< "$badging" | grep -Fq "'$arch'"; }; then
-			green_log "[+] Verified $pkg_name $selected_version ${arch:-}"
+		if verify_stock_apk "$apk" "$pkg_name" "$selected_version" "$arch"; then
 			return 0
 		fi
 		red_log "[-] Expected $pkg_name version $selected_version ${arch:-} in $apk_name.apk from $source"
@@ -617,7 +621,8 @@ _get_apkmirror() {
 		for page_num in $(seq 1 10); do
 			local page_url="$list_url"
 			if [[ $page_num -gt 1 ]]; then
-				page_url="${list_url%%\?*}/page/$page_num/?${list_url#*\?}"
+				local list_path="${list_url%%\?*}"
+				page_url="${list_path%/}/page/$page_num/?${list_url#*\?}"
 			fi
 			_cf_get "$page_url" || return 1
 			if [[ -n "$target_ver_dot" ]]; then

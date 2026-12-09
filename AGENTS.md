@@ -26,9 +26,10 @@ upstream API, patch name, package name, version or download URL.
 
 ## Changes to providers or apps
 
-- Prefer a small change to an existing recipe. Use `patch_app` for standard
-  downloads and keep special version detection, split extraction and alternative
-  sources explicit. Use `morphe_requirements` only for compatible providers.
+- Prefer a small change to an existing recipe. Call `get_patches_key`, `get_apk`
+  and `patch` directly; `get_apk` detects compatible versions. Keep necessary
+  special version selection, split extraction and alternative sources explicit.
+  Use `morphe_requirements` only for compatible providers.
 - Verify the upstream patch release assets and supported package/version before
   enabling automation. Do not enable unsupported legacy formats, disabled checks
   or manual-only sources just because configuration files exist.

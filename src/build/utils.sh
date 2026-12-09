@@ -1230,17 +1230,6 @@ patch_multi() {
 	patch_with_mode "$1" "$2" multi
 }
 
-# Standard APKMirror build: selection key, options key, package, APK name,
-# followed by the optional type, architecture, DPI and minimum Android version.
-# Custom version selection, split extraction and alternative sources stay explicit.
-patch_app() {
-	local selection=$1 options=$2 package=$3 app=$4
-	shift 4
-	get_patches_key "$selection"
-	get_apk "$package" "$app" "$@" || exit 1
-	patch "$app" "$options"
-}
-
 lspatch() {
 	green_log "[+] Patching $1:"
 	if [ -f "./download/$1.apk" ]; then

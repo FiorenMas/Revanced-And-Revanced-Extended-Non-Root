@@ -6,4 +6,6 @@ source ./src/build/utils.sh
 morphe_requirements "docbt/patched-up"
 #################################################
 # Patch Google News Arm64-v8a
-patch_app "google-news-docbt" "docbt" "com.google.android.apps.magazines" "googlenews" "apk"
+get_patches_key "google-news-docbt"
+get_apk "com.google.android.apps.magazines" "googlenews" "apk" || exit 1
+patch "googlenews" "docbt"

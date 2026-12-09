@@ -142,6 +142,54 @@
       "assets": ["facebook-arm64-v8a-beta-hushfacebook.apk"]}
   },
   {
+    "choice": "HushMessenger", "label": "HushMessenger Stable",
+    "script": "hushmessenger.sh",
+    "batch": "stable",
+    "targets": {"": "Messenger"},
+    "check": {"repo": "SysAdminDoc/HushMessenger", "mode": "patch-stable",
+      "assets": ["messenger-arm64-v8a-hushmessenger.apk"]}
+  },
+  {
+    "choice": "HushTumblr", "label": "HushTumblr Stable",
+    "script": "hushtumblr.sh",
+    "batch": "stable",
+    "targets": {"": "Tumblr"},
+    "check": {"repo": "SysAdminDoc/HushTumblr", "mode": "patch-stable",
+      "assets": ["tumblr-hushtumblr.apk"]}
+  },
+  {
+    "choice": "HushThreads", "label": "HushThreads Stable",
+    "script": "hushthreads.sh",
+    "batch": "stable",
+    "targets": {"": "Threads"},
+    "check": {"repo": "SysAdminDoc/HushThreads", "mode": "patch-stable",
+      "assets": ["threads-arm64-v8a-hushthreads.apk"]}
+  },
+  {
+    "choice": "Piko IG Lite", "label": "Piko IG Lite Stable",
+    "script": "piko-ig-lite.sh",
+    "batch": "stable",
+    "targets": {"": "Instagram"},
+    "check": {"repo": "crimera/piko-ig-lite", "mode": "patch-stable",
+      "assets": ["instagram-arm64-v8a-piko-ig-lite.apk"]}
+  },
+  {
+    "choice": "Prathxm Chess.com", "label": "Prathxm Chess.com Stable",
+    "script": "prathxm.sh",
+    "batch": "stable",
+    "targets": {"": "Chess.com"},
+    "check": {"repo": "PrathxmOp/Prathxm-Patches", "mode": "patch-stable",
+      "assets": ["chess-prathxm.apk"]}
+  },
+  {
+    "choice": "bufferk Medium", "label": "bufferk Medium Stable",
+    "script": "bufferk.sh",
+    "batch": "stable",
+    "targets": {"3": "Medium"},
+    "check": {"repo": "bufferk/morphe-patches", "mode": "patch-stable",
+      "assets": ["medium-arm64-v8a-bufferk.apk"]}
+  },
+  {
     "choice": "hoo-dles", "label": "hoo-dles Stable",
     "script": "hoo-dles.sh",
     "targets": {"1": "Prime Video + AdGuard", "2": "Duolingo + Proton VPN", "3": "Smart Launcher + SoundCloud", "4": "Solid Explorer + WPS Office", "5": "CamScanner"}
@@ -214,16 +262,23 @@
   {
     "choice": "hxreborn", "label": "hxreborn Stable",
     "script": "hxreborn.sh",
-    "targets": {"aliexpress": "AliExpress", "network-analyzer": "Network Analyzer", "showly": "Showly"},
+    "targets": {"aliexpress": "AliExpress", "network-analyzer": "Network Analyzer", "showly": "Showly", "tradingview": "TradingView"},
     "check": {"repo": "hxreborn/morphe-patches", "mode": "patch-stable",
-      "assets": ["aliexpress-hxreborn.apk", "network-analyzer-hxreborn.apk", "showly-hxreborn.apk"]}
+      "assets": ["aliexpress-hxreborn.apk", "network-analyzer-hxreborn.apk", "showly-hxreborn.apk", "tradingview-hxreborn.apk"]}
   },
   {
     "choice": "hxreborn Beta", "label": "hxreborn Beta",
     "script": "hxreborn-beta.sh",
-    "targets": {"aliexpress": "AliExpress", "network-analyzer": "Network Analyzer", "showly": "Showly"},
+    "targets": {"aliexpress": "AliExpress", "network-analyzer": "Network Analyzer", "showly": "Showly", "tradingview": "TradingView"},
     "check": {"repo": "hxreborn/morphe-patches", "mode": "patch-beta",
-      "assets": ["aliexpress-beta-hxreborn.apk", "network-analyzer-beta-hxreborn.apk", "showly-beta-hxreborn.apk"]}
+      "assets": ["aliexpress-beta-hxreborn.apk", "network-analyzer-beta-hxreborn.apk", "showly-beta-hxreborn.apk", "tradingview-beta-hxreborn.apk"]}
+  },
+  {
+    "choice": "kveld9 Moovit", "label": "kveld9 Stable",
+    "script": "kveld9.sh",
+    "targets": {"": "Moovit"},
+    "check": {"repo": "https://codeberg.org/kveld9/kveld-extra-morphe-patches", "mode": "patch-stable",
+      "assets": ["moovit-kveld9.apk"]}
   },
   {
     "choice": "browzomje", "label": "browzomje Stable",

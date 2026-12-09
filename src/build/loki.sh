@@ -9,4 +9,6 @@ if [[ -z "$version" ]]; then
     red_log "[-] No compatible Google Photos version found in Loki Patches"
     exit 1
 fi
-MORPHE_STRICT=1 patch_app "gg-photos-loki" "loki" "com.google.android.apps.photos" "gg-photos-arm64-v8a" "bundle" "arm64-v8a" "" "Android 10+"
+get_patches_key "gg-photos-loki"
+get_apk "com.google.android.apps.photos" "gg-photos-arm64-v8a" "bundle" "arm64-v8a" "" "Android 10+" || exit 1
+MORPHE_STRICT=1 patch "gg-photos-arm64-v8a" "loki"

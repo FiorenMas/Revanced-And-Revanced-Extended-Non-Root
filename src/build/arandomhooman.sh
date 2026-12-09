@@ -8,14 +8,20 @@ arandomhooman_dl(){
 1() {
 	arandomhooman_dl
 	# Patch Twitch
-	patch_app "twitch-arandomhooman" "arandomhooman" "tv.twitch.android.app" "twitch" "bundle"
+	get_patches_key "twitch-arandomhooman"
+	get_apk "tv.twitch.android.app" "twitch" "bundle" || exit 1
+	patch "twitch" "arandomhooman"
 	# Patch Tumblr
-	patch_app "tumblr-arandomhooman" "arandomhooman" "com.tumblr" "tumblr" "bundle"
+	get_patches_key "tumblr-arandomhooman"
+	get_apk "com.tumblr" "tumblr" "bundle" || exit 1
+	patch "tumblr" "arandomhooman"
 }
 2() {
 	arandomhooman_dl
 	# Battery Guru
-	patch_app "battery-guru-arandomhooman" "arandomhooman" "com.paget96.batteryguru" "battery-guru" "apk"
+	get_patches_key "battery-guru-arandomhooman"
+	get_apk "com.paget96.batteryguru" "battery-guru" "apk" || exit 1
+	patch "battery-guru" "arandomhooman"
 }
 case "$1" in
     1)

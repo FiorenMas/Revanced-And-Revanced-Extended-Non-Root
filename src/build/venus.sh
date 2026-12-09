@@ -6,4 +6,6 @@ source ./src/build/utils.sh
 morphe_requirements "VenusIsJaded/Venus-Patches"
 #################################################
 # Patch Discord
-patch_app "discord-venus" "venus" "com.discord" "discord" "bundle"
+get_patches_key "discord-venus"
+get_apk "com.discord" "discord" "bundle" || exit 1
+patch "discord" "venus"

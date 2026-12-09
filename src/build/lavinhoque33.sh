@@ -4,12 +4,18 @@ source ./src/build/utils.sh
 # Download requirements
 lavinhoque33_dl(){
 	dl_patch_release "lavinhoque33/revanced-patches"
-	dl_gh "morphe-desktop" "MorpheApp" "latest"
+	case "$(patch_format)" in
+		morphe) dl_gh "morphe-desktop" "MorpheApp" "latest" ;;
+		reseam) dl_gh "reseam" "Reseam" "latest" ;;
+		*) red_log "[-] Unsupported lavinhoque33 patch bundle"; exit 1 ;;
+	esac
 }
 1() {
 	lavinhoque33_dl
 	# Patch YouTube:
-	patch_app "youtube-lavinhoque33" "lavinhoque33" "com.google.android.youtube" "youtube" "apk"
+	get_patches_key "youtube-lavinhoque33"
+	get_apk "com.google.android.youtube" "youtube" "apk" || exit 1
+	patch "youtube" "lavinhoque33"
 	# Remove unused architectures
 	for i in {0..3}; do
 		get_patches_key "youtube-lavinhoque33"
@@ -19,7 +25,9 @@ lavinhoque33_dl(){
 2() {
 	lavinhoque33_dl
 	# Patch YouTube Music (Arm64-v8a):
-	patch_app "youtube-music-lavinhoque33" "lavinhoque33" "com.google.android.apps.youtube.music" "youtube-music-arm64-v8a" "apk" "arm64-v8a"
+	get_patches_key "youtube-music-lavinhoque33"
+	get_apk "com.google.android.apps.youtube.music" "youtube-music-arm64-v8a" "apk" "arm64-v8a" || exit 1
+	patch "youtube-music-arm64-v8a" "lavinhoque33"
 }
 case "$1" in
     1)

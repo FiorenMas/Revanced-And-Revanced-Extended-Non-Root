@@ -8,9 +8,13 @@ rushiranpise_dl(){
 1() {
 	rushiranpise_dl
 	# Patch Waze:
-	patch_app "waze-rushiranpise" "rushiranpise" "com.waze" "waze" "bundle"
+	get_patches_key "waze-rushiranpise"
+	get_apk "com.waze" "waze" "bundle" || exit 1
+	patch "waze" "rushiranpise"
 	# Patch Adguard
-	patch_app "adguard-rushiranpise" "rushiranpise" "com.adguard.android" "adguard" "apk"
+	get_patches_key "adguard-rushiranpise"
+	get_apk "com.adguard.android" "adguard" "apk" || exit 1
+	patch "adguard" "rushiranpise"
 }
 2() {
 	rushiranpise_dl
@@ -20,7 +24,9 @@ rushiranpise_dl(){
 	get_apk "com.psiphon3.subscription" "psiphon" "apk"
 	patch "psiphon" "rushiranpise"
 	# Patch Proton VPN
-	patch_app "Proton-VPN-rushiranpise" "rushiranpise" "ch.protonvpn.android" "protonvpn" "bundle" "universal" "120-640dpi" "Android 8.0+"
+	get_patches_key "Proton-VPN-rushiranpise"
+	get_apk "ch.protonvpn.android" "protonvpn" "bundle" "universal" "120-640dpi" "Android 8.0+" || exit 1
+	patch "protonvpn" "rushiranpise"
 }
 3() {
 	rushiranpise_dl
@@ -29,12 +35,16 @@ rushiranpise_dl(){
 	#get_apk_chplay "org.hola.play" "hola-vpn"
 	#patch "hola-vpn" "rushiranpise"
 	# Patch Windscribe
-	patch_app "windscribe-rushiranpise" "rushiranpise" "com.windscribe.vpn" "windscribe" "apk"
+	get_patches_key "windscribe-rushiranpise"
+	get_apk "com.windscribe.vpn" "windscribe" "apk" || exit 1
+	patch "windscribe" "rushiranpise"
 }
 4() {
 	rushiranpise_dl
 	# Patch Amazon Shopping
-	patch_app "amazon-shopping-rushiranpise" "rushiranpise" "com.amazon.mShop.android.shopping" "amazon-shopping" "bundle"
+	get_patches_key "amazon-shopping-rushiranpise"
+	get_apk "com.amazon.mShop.android.shopping" "amazon-shopping" "bundle" || exit 1
+	patch "amazon-shopping" "rushiranpise"
 	# Patch TeraBox
 	#get_patches_key "TeraBox-rushiranpise"
 	#get_apk "com.dubox.drive" "terabox" "bundle"

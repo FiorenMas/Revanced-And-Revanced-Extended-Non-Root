@@ -31,7 +31,7 @@ For AliExpress, Network Analyzer, Showly and TradingView using hxreborn's Morphe
 
 For Moovit using kveld9 patches, select `kveld9 Moovit`. It uses stable Codeberg releases and is also checked automatically by the scheduled workflow.
 
-For the additional Stable providers, select `HushMessenger`, `HushTumblr`, `HushThreads`, `Piko IG Lite`, `Prathxm Chess.com` or `bufferk Medium`. All six are scheduled and use the existing APKMirror compatible-version downloader. Existing HushFacebook build choices are unchanged.
+For the additional Stable providers, select `HushMessenger`, `HushTumblr`, `HushThreads`, `Piko IG Lite`, `Prathxm Chess.com` or `bufferk Medium`. All six are scheduled. Medium uses APKPure with an APKMirror fallback for the detected compatible version; the other five use the existing APKMirror compatible-version downloader. Existing HushFacebook build choices are unchanged.
 
 For 17TRACK and Nova Launcher using rimixyz and hyzor patches, select `rimixyz` or `hyzor`, respectively. Both have separate `Beta` choices.
 

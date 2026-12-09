@@ -915,7 +915,7 @@ Original app: [Medium](https://play.google.com/store/apps/details?id=com.medium.
 
 - **[Stable](https://github.com/bufferk/morphe-patches/releases/latest)** — [Arm64-v8a](../../releases/download/all/medium-arm64-v8a-bufferk.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22ee31c18d1922%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22medium-bufferk%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Amedium%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-bufferk%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22medium-bufferk%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 
-Uses the standard APKMirror compatible-version download logic.
+Uses APKPure for the detected compatible version, with APKMirror as a fallback. The stock APK must match the selected version and Arm64-v8a architecture before patching.
 
 [↑ Back to app index](#app-index)
 

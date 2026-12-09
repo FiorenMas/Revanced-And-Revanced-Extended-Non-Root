@@ -24,7 +24,8 @@ bufferk_dl(){
 3() {
 	bufferk_dl
 	get_patches_key "medium-bufferk"
-	get_apk "com.medium.reader" "medium-arm64-v8a" "bundle" "arm64-v8a" || exit 1
+	# APKPure carries newer Medium releases that are missing from APKMirror.
+	get_apk "com.medium.reader" "medium-arm64-v8a" "bundle" "arm64-v8a" "" "" "apkpure-first" || exit 1
 	MORPHE_STRICT=1 patch "medium-arm64-v8a" "bufferk"
 }
 case "$1" in

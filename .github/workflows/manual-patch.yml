@@ -1,5 +1,6 @@
 name: 1. Manual Patch
-permissions: write-all
+permissions:
+  contents: read
 env:
   repository: ${{ github.repository }}
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -108,6 +109,8 @@ jobs:
         run: sh src/etc/patch-matrix.sh
 
   patch:
+    permissions:
+      contents: write
     name: Patch ${{ matrix.name }}
     needs: plan
     if: needs.plan.outputs.has_jobs == 'true'
@@ -124,16 +127,12 @@ jobs:
           install_python_deps: ${{ matrix.setup == 'rushiranpise' && 'true' || 'false' }}
           install_usque: ${{ matrix.setup == 'rushiranpise' && 'true' || 'false' }}
           python_requirements: src/build/helper/ggplay_dl/requirements.txt
-      - name: Check GitHub connectivity
-        id: check-gh
-        run: bash src/etc/connection.sh
       - name: Check experimental support versions
         id: experimental-check
-        if: steps.check-gh.outputs.internet_error == '0' && matrix.setup == 'experimental'
+        if: matrix.setup == 'experimental'
         uses: ./.github/actions/experimental-check
       - name: Build APKs for selected targets
         id: patch
-        if: steps.check-gh.outputs.internet_error == '0'
         env:
           PATCH_TARGETS: ${{ toJSON(matrix.targets) }}
           TDL_BACKUP: ${{ matrix.setup == 'piko' && secrets.TDL_BACKUP || '' }}

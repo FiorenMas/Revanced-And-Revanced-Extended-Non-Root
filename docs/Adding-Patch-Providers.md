@@ -53,8 +53,9 @@ For a stable Codeberg Morphe source, pass its full `https://codeberg.org/OWNER/R
 URL to `morphe_requirements` and use the same URL as `check.repo` with
 `patch-stable`. Both paths use the public latest-release API and require a
 published non-prerelease with a matching `.mpp` asset. The scheduled checker
-also recognizes Forgejo attachment creation timestamps and skips unavailable
-sources with a warning. The manual workflow's static `org` choice list must match
+also recognizes Forgejo attachment creation timestamps. Failed release API
+requests are reported as errors after retries (for GitHub); the checker still
+passes successfully selected choices to the planner. The manual workflow's static `org` choice list must match
 all catalog `choice` values, and does not need to change when adding an app to
 an existing choice.
 

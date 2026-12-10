@@ -36,31 +36,30 @@ runs:
         usque register --accept-tos
         usque socks -b 127.0.0.1 -p 9099 &
         sleep 5
-        curl -x socks5://127.0.0.1:9099 -s -o /dev/null -w "%{http_code}" https://www.google.com && echo "[+] usque SOCKS5 proxy is ready" || echo "[-] usque proxy failed"
-    - name: Start FlareSolverr
+        if code=$(curl -fsS --max-time 15 -x socks5://127.0.0.1:9099 -o /dev/null -w "%{http_code}" https://www.google.com); then
+          echo "[+] usque SOCKS5 proxy responded (HTTP $code)"
+        else
+          echo "::warning::usque SOCKS5 probe failed (HTTP ${code:-unknown})"
+        fi
+    - name: Start download services
       shell: bash
       run: |
-        docker run -d --name flaresolverr -p 8191:8191 ghcr.io/flaresolverr/flaresolverr:latest
-        echo "[*] Waiting for FlareSolverr to start..."
-        for i in $(seq 1 30); do
-          if curl -s http://localhost:8191/ > /dev/null 2>&1; then
-            echo "[+] FlareSolverr is ready."
-            break
-          fi
-          sleep 2
-        done
-    - name: Start CloudflareBypassForScraping
-      shell: bash
-      run: |
-        docker run -d --name cloudflarebypass -p 8000:8000 ghcr.io/sarperavci/cloudflarebypassforscraping:latest
-        echo "[*] Waiting for CloudflareBypassForScraping to start..."
-        for i in $(seq 1 30); do
-          if curl -s http://localhost:8000/ > /dev/null 2>&1; then
-            echo "[+] CloudflareBypassForScraping is ready."
-            break
-          fi
-          sleep 2
-        done
+        start_service() {
+          local name=$1 port=$2 image=$3 attempt code
+          docker run -d --name "$name" -p "$port:$port" "$image" || return 1
+          for attempt in $(seq 1 30); do
+            if code=$(curl -s --max-time 5 -o /dev/null -w '%{http_code}' "http://localhost:$port/") &&
+               [[ "$code" =~ ^[234][0-9][0-9]$ ]]; then
+              echo "[+] $name responded (HTTP $code, attempt $attempt)"
+              return 0
+            fi
+            sleep 2
+          done
+          echo "::warning::$name did not respond; download helpers may need their fallback"
+          docker inspect --format '{{.State.Status}}' "$name"
+        }
+        start_service flaresolverr 8191 ghcr.io/flaresolverr/flaresolverr:latest
+        start_service cloudflarebypass 8000 ghcr.io/sarperavci/cloudflarebypassforscraping:latest
     - name: Set up Python
       if: inputs.install_python_deps == 'true'
       uses: actions/setup-python@v6
@@ -69,7 +68,9 @@ runs:
     - name: Install Python dependencies
       if: inputs.install_python_deps == 'true'
       shell: bash
-      run: pip install -r ${{ inputs.python_requirements }}
+      env:
+        PYTHON_REQUIREMENTS: ${{ inputs.python_requirements }}
+      run: python -m pip install -r "$PYTHON_REQUIREMENTS"
     - name: Install Bouncy Castle provider for BKS keystore
       if: inputs.install_bouncy_castle == 'true'
       shell: bash

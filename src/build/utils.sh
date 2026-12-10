@@ -1,20 +1,21 @@
 #!/bin/bash
 
-mkdir ./release ./download
+mkdir -p ./release ./download || exit 1
 
 #Setup pup for download apk files
-wget -q -O ./pup.zip https://github.com/ericchiang/pup/releases/download/v0.4.0/pup_v0.4.0_linux_amd64.zip
-unzip "./pup.zip" -d "./" > /dev/null 2>&1
+wget -q -O ./pup.zip https://github.com/ericchiang/pup/releases/download/v0.4.0/pup_v0.4.0_linux_amd64.zip &&
+  unzip -o "./pup.zip" -d "./" > /dev/null && [[ -x ./pup ]] || { echo "Cannot install pup" >&2; exit 1; }
 pup="./pup"
 #Setup APKEditor for install combine split apks
-wget -q -O ./APKEditor.jar https://github.com/REAndroid/APKEditor/releases/download/V1.4.9/APKEditor-1.4.9.jar
+wget -q -O ./APKEditor.jar https://github.com/REAndroid/APKEditor/releases/download/V1.4.9/APKEditor-1.4.9.jar &&
+  unzip -tq ./APKEditor.jar >/dev/null || { echo "Cannot install APKEditor" >&2; exit 1; }
 APKEditor="./APKEditor.jar"
 #Seed user_agent; replaced at runtime by the UA of whichever CF bypass service answered
 user_agent=$(wget -qO- --timeout=15 --tries=1 https://www.whatismybrowser.com/guides/the-latest-user-agent/firefox | tr '\n' ' ' | sed 's#</tr>#\n#g' | grep 'Firefox (Standard)' | sed -n 's/.*<span class="code">\([^<]*Android[^<]*\)<\/span>.*/\1/p') \
 || user_agent=
 [ -z "$user_agent" ] && {
   user_agent='Mozilla/5.0 (Android 16; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0'
-  echo "[-] Can't found lastest user-agent"
+  echo "[!] Could not discover current user agent; using fallback"
 }
 
 #################################################
@@ -115,7 +116,8 @@ dl_gh() {
     fi
 
     if [[ "$tag" == "prerelease" ]]; then
-      prerelease_tag=$(gh api "repos/$owner/$repo/releases?per_page=100" --jq '[.[] | select(.draft == false and .prerelease == true)][0].tag_name') || {
+      release_json=$(github_api_json "repos/$owner/$repo/releases?per_page=100" pages) &&
+      prerelease_tag=$(jq -er 'first(.[] | select(.draft == false and .prerelease == true) | .tag_name) // empty' <<< "$release_json") || {
         red_log "[-] Cannot resolve the latest prerelease for $owner/$repo"
         exit 1
       }
@@ -156,7 +158,7 @@ dl_gh() {
   fi
 
   if [[ "$tag" == "prerelease" ]]; then
-    release_json=$(wget -qO- "https://api.github.com/repos/$owner/$repo/releases") || {
+    release_json=$(github_api_json "repos/$owner/$repo/releases?per_page=100" pages) || {
       red_log "[-] Cannot retrieve releases for $owner/$repo"
       exit 1
     }
@@ -166,7 +168,7 @@ dl_gh() {
     }
   else
     [[ "$tag" == "latest" ]] && endpoint="latest" || endpoint="tags/$tag"
-    release_json=$(wget -qO- "https://api.github.com/repos/$owner/$repo/releases/$endpoint") || {
+    release_json=$(github_api_json "repos/$owner/$repo/releases/$endpoint" object) || {
       red_log "[-] Cannot retrieve $owner/$repo release $tag"
       exit 1
     }
@@ -177,6 +179,12 @@ dl_gh() {
     exit 1
   fi
 
+  local asset_rows
+  asset_rows=$(jq -er --arg tag "$tag" '[.assets[] | select(.browser_download_url != null and .name != null) | select(.name | endswith(".asc") | not) | select($tag != "latest" or (.name | contains("dev") | not)) | [.browser_download_url, .name] | @tsv] | if length > 0 then .[] else error("No matching release assets") end' <<< "$release_json") || {
+    red_log "[-] No downloadable assets for $owner/$repo ($tag)"
+    exit 1
+  }
+  green_log "[+] $owner/$repo: $(jq -r .tag_name <<< "$release_json")"
   while IFS=$'\t' read -r url name; do
     [[ -n "$url" && -n "$name" && "$url" != *.asc ]] || continue
     [[ "$tag" != "latest" || "$name" != *dev* ]] || continue
@@ -202,7 +210,7 @@ dl_gh() {
       yellow_log "[!] Retry $attempt/3 downloading $name"
       sleep "$attempt"
     done
-  done < <(jq -r '.assets[]? | [.browser_download_url, .name] | @tsv' <<< "$release_json")
+  done <<< "$asset_rows"
 }
 dl_gl() {
   local repo=$1 owner=$2 tag=${3:-latest}
@@ -389,12 +397,12 @@ _fs_get() {
 	local attempt
 	for attempt in $(seq 1 $max_retries); do
 		local response
-		response=$(curl -s -X POST 'http://localhost:8191/v1' \
+		response=$(curl -fsS --max-time 25 -X POST 'http://localhost:8191/v1' \
 			-H 'Content-Type: application/json' \
-			-d "{\"cmd\":\"request.get\",\"url\":\"$url\",\"maxTimeout\":15000}")
+			-d "$(jq -cn --arg url "$url" '{cmd:"request.get",url:$url,maxTimeout:15000}')") || response=
 		local status
-		status=$(echo "$response" | jq -r '.status // empty')
-		if [[ "$status" == "ok" ]]; then
+		status=$(jq -r '.status // empty' <<< "$response") || status=
+		if [[ "$status" == "ok" ]] && jq -e '.solution.response | type == "string" and length > 0' <<< "$response" >/dev/null; then
 			html=$(echo "$response" | jq -r '.solution.response // empty')
 			export FS_COOKIES
 			FS_COOKIES=$(echo "$response" | jq -r '[.solution.cookies[] | .name + "=" + .value] | join("; ")')
@@ -403,10 +411,10 @@ _fs_get() {
 			[[ -n "$fs_ua" ]] && user_agent="$fs_ua"
 			return 0
 		fi
-		yellow_log "[!] FlareSolverr attempt $attempt/$max_retries failed: $url"
+		yellow_log "[!] FlareSolverr attempt $attempt/$max_retries failed: ${url%%\?*}"
 		sleep 5
 	done
-	red_log "[-] FlareSolverr failed after $max_retries attempts: $url"
+	red_log "[-] FlareSolverr failed after $max_retries attempts: ${url%%\?*}"
 	return 1
 }
 
@@ -437,7 +445,7 @@ _cfb_get() {
 				return 0
 			fi
 		else
-			yellow_log "[!] CFB attempt $attempt/$max_retries: HTTP $http_code: $url"
+			yellow_log "[!] CFB attempt $attempt/$max_retries: HTTP $http_code: ${url%%\?*}"
 		fi
 	done
 	return 1
@@ -763,28 +771,30 @@ _get_apkmirror() {
 	fi
 	final_href=$(echo "$final_href" | sed 's/&amp;/\&/g')
 
-	echo "$base_url$final_href"
+	echo "Downloading $apk_name ($matched_type) from APKMirror"
 
-	local dl_ok=0 attempt
+	local dl_ok=0 attempt download_rc
 	for attempt in 1 2 3; do
 		local cookie_args=()
 		[[ -n "$FS_COOKIES" ]] && cookie_args=(--header "Cookie: $FS_COOKIES")
 		rm -f "./download/$base_apk"
-		wget -nv -O "./download/$base_apk" \
+		download_rc=0
+		wget -q -O "./download/$base_apk" \
 			--header="User-Agent: $user_agent" \
 			--header="Accept: */*" \
 			--referer="$base_url$dl_btn_href" \
 			"${cookie_args[@]}" \
 			--timeout=120 \
-			"$base_url$final_href"
+			"$base_url$final_href" || download_rc=$?
 
-		if _is_archive "./download/$base_apk"; then
+		if ((download_rc == 0)) && _is_archive "./download/$base_apk"; then
 			dl_ok=1
 			break
 		fi
 
-		yellow_log "[!] Download attempt $attempt/3 returned invalid content (Cloudflare), refreshing session"
+		yellow_log "[!] Download attempt $attempt/3 failed or returned invalid content (wget status $download_rc), refreshing session"
 		rm -f "./download/$base_apk"
+		[[ "$attempt" != 3 ]] || break
 		_cf_get "$base_url$dl_btn_href" || return 1
 		final_href=$(echo "$html" | $pup 'a#download-link attr{href}' | head -1)
 		[[ -z "$final_href" ]] && \
@@ -868,28 +878,30 @@ get_apkpure() {
 		red_log "[-] Could not find download link on APKPure"
 		return 1
 	fi
-	echo "$download_url"
+	echo "Downloading $apk_name from APKPure"
 
-	local dl_ok=0 attempt
+	local dl_ok=0 attempt download_rc
 	for attempt in 1 2 3; do
 		local cookie_args=()
 		[[ -n "$FS_COOKIES" ]] && cookie_args=(--header "Cookie: $FS_COOKIES")
 		rm -f "./download/$base_apk"
-		wget -nv -O "./download/$base_apk" \
+		download_rc=0
+		wget -q -O "./download/$base_apk" \
 			--header="User-Agent: $user_agent" \
 			--header="Accept: */*" \
 			--referer="$dl_page_url" \
 			"${cookie_args[@]}" \
 			--timeout=120 \
-			"$download_url"
+			"$download_url" || download_rc=$?
 
-		if _is_archive "./download/$base_apk"; then
+		if ((download_rc == 0)) && _is_archive "./download/$base_apk"; then
 			dl_ok=1
 			break
 		fi
 
-		yellow_log "[!] Download attempt $attempt/3 returned invalid content (Cloudflare), refreshing session"
+		yellow_log "[!] Download attempt $attempt/3 failed or returned invalid content (wget status $download_rc), refreshing session"
 		rm -f "./download/$base_apk"
+		[[ "$attempt" != 3 ]] || break
 		_cf_get "$dl_page_url" || return 1
 		download_url=$(echo "$html" | $pup 'a#download_link attr{href}' | head -1)
 		[[ -z "$download_url" ]] && \
@@ -1134,6 +1146,35 @@ reseam_selection_args() {
 	printf '%s' "$args"
 }
 
+# Preserve the patcher's exit status while streaming output. Some CLI modes
+# intentionally continue after a failed patch, so also reject explicit failures.
+run_patch_command() {
+    local out=$1 command=$2 log rc
+    log=$(mktemp) || return 1
+    rm -f "$out" || { rm -f "$log"; return 1; }
+    if (set -o pipefail; eval "$command" 2>&1 | tee "$log"); then
+        rc=0
+    else
+        rc=$?
+    fi
+    if ((rc == 0)); then
+        if sed -E 's/\x1B\[[0-9;]*[[:alpha:]]//g' "$log" | grep -Ei '(^|[[:space:]])ERROR:[[:space:]]*Failed:|(^|[[:space:]])[1-9][0-9]*[[:space:]]+(failed patches|patches failed)|failed patches:[[:space:]]*[1-9][0-9]*|patch run finished.*[[:space:]]failed=[1-9][0-9]*([[:space:]]|$)'; then
+            red_log "[-] Patcher reported failed patches: $out"
+            rc=1
+        elif [[ ! -s "$out" ]]; then
+            red_log "[-] Patcher produced no non-empty APK: $out"
+            rc=1
+        fi
+    else
+        red_log "[-] Patcher command or log stream exited with status $rc: $out"
+    fi
+    rm -f "$log"
+    if ((rc != 0)); then
+        rm -f "$out"
+    fi
+    return "$rc"
+}
+
 reseam_patch() {
 	local app="$1" options_key="$2" mode="$3" abi="$4"
 	local bundles=() bundle bundle_args="" args trust_args="" trust abi_args="" out rc
@@ -1167,7 +1208,7 @@ reseam_patch() {
 	fi
 
 	args=$(reseam_selection_args "$options_key" "$(reseam_catalog "${bundles[@]}")") || return 1
-	eval "./reseam-linux-x64 patch$bundle_args$trust_args$abi_args$args --output \"$out\" --keystore \"./src/keystore/reseam.p12\" --keystore-password \"reseam\" --leave-out-failed \"./download/$app.apk\""
+	run_patch_command "$out" "./reseam-linux-x64 patch$bundle_args$trust_args$abi_args$args --output \"$out\" --keystore \"./src/keystore/reseam.p12\" --keystore-password \"reseam\" --leave-out-failed \"./download/$app.apk\""
 	rc=$?
 	return $rc
 }
@@ -1231,7 +1272,7 @@ morphe_auto_exclude() {
 morphe_patch() {
 	local app="$1" options_key="$2" mode="$3" abi="$4"
 	local mpp_args="" mpp_file out="./release/$app$patch_suffix-$options_key.apk"
-	local split_args="" continue_flag=" --continue-on-error" auto_args=""
+	local split_args="" continue_flag=" --continue-on-error" auto_args="" options_args=""
 	local bundles=()
 	[[ "${MORPHE_STRICT:-0}" == "1" ]] && continue_flag=""
 
@@ -1257,7 +1298,12 @@ morphe_patch() {
 		auto_args=$(morphe_auto_exclude "$keepPrefix" "${bundles[@]}") || return 1
 	fi
 
-	eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore --force$continue_flag --out="$out" ./download/$app.apk
+	if [[ -f "./src/options/$options_key.json" ]]; then
+		options_args=" --options-file ./src/options/$options_key.json"
+	else
+		green_log "[+] No custom options for $options_key; using patch defaults"
+	fi
+	run_patch_command "$out" "java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args$options_args$split_args --keystore=./src/keystore/morphe.keystore --force$continue_flag --out=\"$out\" ./download/$app.apk"
 	return $?
 }
 

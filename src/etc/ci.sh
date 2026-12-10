@@ -4,7 +4,7 @@ set -euo pipefail
 source src/etc/patch-release.sh
 
 api_pages() {
-    gh api --paginate "$1" | jq -cs 'add // []'
+    github_api_json "$1" pages
 }
 
 # Fetch the shared output release and all its APK timestamps only once.
@@ -17,6 +17,8 @@ fi
 
 declare -A releases_by_repo
 selected=()
+failed_repos=()
+declare -A unavailable
 providers=$(jq -c '.[] | select(.check != null)' src/etc/providers.json)
 while IFS= read -r provider; do
     [[ -n "$provider" ]] || continue
@@ -32,12 +34,21 @@ while IFS= read -r provider; do
                 releases_by_repo[$repo]=$(jq -c '[.]' <<< "$release")
             else
                 releases_by_repo[$repo]='[]'
-                echo "::warning::Cannot retrieve releases for $repo; skipping its scheduled checks"
+                unavailable[$repo]=1
+                failed_repos+=("$repo")
+                echo "::error::Cannot retrieve releases for $repo; skipping its scheduled checks"
             fi
         elif ! releases_by_repo[$repo]=$(api_pages "repos/$repo/releases?per_page=100"); then
             releases_by_repo[$repo]='[]'
-            echo "::warning::Cannot retrieve releases for $repo; skipping its scheduled checks"
+            unavailable[$repo]=1
+            failed_repos+=("$repo")
+            echo "::error::Cannot retrieve releases for $repo; skipping its scheduled checks"
         fi
+    fi
+    if [[ ${unavailable[$repo]+failed} ]]; then
+        echo "::warning::Release metadata unavailable for $choice"
+        echo '::endgroup::'
+        continue
     fi
     releases=${releases_by_repo[$repo]}
     case "$mode" in
@@ -87,4 +98,9 @@ while IFS= read -r provider; do
     echo '::endgroup::'
 done <<< "$providers"
 
+printf 'Selected %s scheduled provider choices; %s release sources unavailable\n' "${#selected[@]}" "${#failed_repos[@]}"
 printf 'orgs=%s\n' "$(jq -cn '$ARGS.positional' --args "${selected[@]}")" >> "$GITHUB_OUTPUT"
+if ((${#failed_repos[@]})); then
+    printf 'Unavailable release source: %s\n' "${failed_repos[@]}"
+    exit 1
+fi

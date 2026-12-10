@@ -1,5 +1,6 @@
 name: 2. Check new patch
-permissions: write-all
+permissions:
+  contents: read
 on:
   schedule:
     - cron: "0 9 * * *"
@@ -22,9 +23,11 @@ jobs:
       orgs: ${{ steps.select.outputs.orgs }}
 
   Patch:
+    permissions:
+      contents: write
     name: Patch selected providers
     needs: check
-    if: ${{ needs.check.outputs.orgs != '[]' && needs.check.outputs.orgs != '' }}
+    if: ${{ !cancelled() && needs.check.outputs.orgs != '[]' && needs.check.outputs.orgs != '' }}
     uses: ./.github/workflows/manual-patch.yml
     secrets: inherit
     with:

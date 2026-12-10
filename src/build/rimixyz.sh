@@ -13,21 +13,37 @@ fi
 
 # Print the signing certificate digest of an APK, or of the base APK inside an
 # APKM bundle (a merged APK is re-signed and no longer carries the original).
-apk_signer() {
-    local file=$1 dir target apksigner signer
-    [[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || return 1
-    apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n1)
-    [[ -x "$apksigner" && -s "$file" ]] || return 1
+apk_signer() (
+    local file=$1 dir target apksigner cert signer entry entries
+    [[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || { echo "Android build-tools unavailable" >&2; return 1; }
+    apksigner=$(find -L "$ANDROID_HOME/build-tools" -type f -executable -name apksigner | sort -V | tail -n1)
+    [[ -x "$apksigner" && -s "$file" ]] || { echo "Missing signer tool or APK: $file" >&2; return 1; }
     dir=$(mktemp -d) || return 1
+    trap 'rm -rf "$dir"' EXIT
     target=$file
-    if unzip -Z1 "$file" | grep -Fxq base.apk; then
+    if [[ "$file" == *.apkm ]]; then
+        entries=$(unzip -Z1 "$file") || return 1
+        entry=$(awk '/(^|\/)base\.apk$/ {print}' <<< "$entries")
+        if [[ -z "$entry" || "$entry" == *$'\n'* ]]; then
+            echo "Cannot identify a unique base APK in $file" >&2
+            return 1
+        fi
         target=$dir/base.apk
-        unzip -p "$file" base.apk > "$target" || { rm -rf "$dir"; return 1; }
+        unzip -p "$file" "$entry" > "$target" || return 1
+        [[ -s "$target" ]] || return 1
     fi
-    signer=$("$apksigner" verify --print-certs "$target" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
-    rm -rf "$dir"
-    [[ -n "$signer" ]] && printf '%s\n' "$signer"
-}
+    if ! cert=$("$apksigner" verify --print-certs "$target" 2>&1); then
+        printf 'Signature verification failed for %s:\n%s\n' "$file" "$cert" >&2
+        return 1
+    fi
+    # Accept a single verified certificate, normalizing harmless output formatting.
+    signer=$(sed -nE 's/^[[:space:]]*Signer #[0-9]+ certificate SHA-256 digest:[[:space:]]*([[:xdigit:]]{64})[[:space:]]*$/\1/ip' <<< "$cert" | tr '[:upper:]' '[:lower:]')
+    if [[ ! "$signer" =~ ^[[:xdigit:]]{64}$ ]]; then
+        printf 'No unique SHA-256 signer digest in verified %s; apksigner output:\n%s\n' "$file" "$cert" >&2
+        return 1
+    fi
+    printf '%s\n' "$signer"
+)
 
 # Aptoide lists versions which may not have reached APKMirror yet. Accept only
 # the requested package/version signed with the same certificate as the
@@ -35,11 +51,9 @@ apk_signer() {
 # files and traps isolated from the shared recipe.
 get_17track_aptoide() (
     local selected_version=$1 reference_signer=$2 api=https://ws75.aptoide.com/api/7/app/get
-    local metadata ids id urls url dir cert signer base_signer apksigner index=0
+    local metadata ids id urls url dir signer base_signer index=0
     local -a request=(curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 --max-time 120 --proto '=https' --proto-redir '=https')
     [[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || { yellow_log "[!] Aptoide: Android build-tools not found"; return 1; }
-    apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n1)
-    [[ -x "$apksigner" ]] || { yellow_log "[!] Aptoide: apksigner not found"; return 1; }
     metadata=$("${request[@]}" "$api/package_name=yqtrack.app/nodes=meta,versions/aab=1") || { yellow_log "[!] Aptoide: version list request failed"; return 1; }
     ids=$(jq -er --arg v "$selected_version" '
         select(.info.status == "OK") |
@@ -64,8 +78,7 @@ get_17track_aptoide() (
         while IFS= read -r url; do
             # The first URL is the base APK; subsequent URLs are its splits.
             "${request[@]}" -o "$dir/$index.apk" "$url" || { yellow_log "[!] Aptoide: download failed for build $id"; break; }
-            cert=$("$apksigner" verify --print-certs "$dir/$index.apk") || break
-            signer=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<< "$cert")
+            signer=$(apk_signer "$dir/$index.apk") || break
             [[ "$signer" == "$reference_signer" ]] || { yellow_log "[!] Aptoide: build $id is signed with ${signer:-no certificate}, expected $reference_signer"; break; }
             if [[ $index -eq 0 ]]; then
                 base_signer=$signer

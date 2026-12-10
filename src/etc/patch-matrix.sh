@@ -2,7 +2,7 @@
 # Expand selected providers into isolated build targets and bounded runner batches.
 set -eu
 
-jq -er '
+plan=$(jq -er '
     def emit($name; $value): "\($name)=\($value | tojson)";
     def batches($channel):
         map(select(.batch == $channel))
@@ -35,4 +35,6 @@ jq -er '
         ($providers | map(select(.choice as $choice | $selected | index($choice))) | jobs) as $jobs
         | emit("matrix"; {include: $jobs}), emit("has_jobs"; ($jobs | length > 0))
       end
-' src/etc/providers.json >> "$GITHUB_OUTPUT"
+' src/etc/providers.json)
+printf '%s\n' "$plan" >> "$GITHUB_OUTPUT"
+printf '%s\n' "$plan" | sed -n 's/^matrix=//p' | jq -r '"Planned \(.include | length) patch jobs for \([.include[].targets[]] | length) isolated targets"'

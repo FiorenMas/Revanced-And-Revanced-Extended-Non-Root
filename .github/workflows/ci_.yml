@@ -1,10 +1,16 @@
 name: 3. Another Patch
-permissions: write-all
+permissions:
+  contents: read
 on:
   workflow_dispatch:
 
 jobs:
   Patch-Xposed:
+    permissions:
+      contents: write
+    env:
+      repository: ${{ github.repository }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     name: Patch Xposed
     runs-on: ubuntu-latest
     strategy:
@@ -18,14 +24,9 @@ jobs:
         uses: ./.github/actions/preparing
         with:
           install_bouncy_castle: 'true'
-      - name: Check github connection
-        id: check-gh-xposed
-        run: bash src/etc/connection.sh
       - name: Patch apk
         id: patch-xposed
-        if: steps.check-gh-xposed.outputs.internet_error == '0'
         run: bash src/build/Xposed.sh ${{ matrix.run }}
       - name: Releasing APK files
         id: release-xposed
-        if: steps.check-gh-xposed.outputs.internet_error == '0'
         uses: ./.github/actions/release

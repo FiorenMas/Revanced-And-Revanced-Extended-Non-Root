@@ -2,6 +2,22 @@ name: Releasing APK files
 runs:
   using: "composite"
   steps:
+    - name: Check release assets
+      shell: bash
+      run: |
+        shopt -s nullglob
+        apks=(./release/*.apk)
+        if ((${#apks[@]} == 0)); then
+          echo "::error::No APKs to publish"
+          exit 1
+        fi
+        for apk in "${apks[@]}"; do
+          if [[ ! -s "$apk" ]]; then
+            echo "::error::Empty APK: ${apk##*/}"
+            exit 1
+          fi
+          printf 'Publishing %s (%s bytes)\n' "${apk##*/}" "$(stat -c %s "$apk")"
+        done
     - name: Generate release info
       shell: bash
       run: |
@@ -25,3 +41,4 @@ runs:
         tag: all
         bodyFile: ${{ github.workspace }}-CHANGELOG.txt
         allowUpdates: true
+        artifactErrorsFailBuild: true

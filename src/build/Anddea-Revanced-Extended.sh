@@ -15,8 +15,7 @@ case "$1" in
         get_apk "com.google.android.youtube" "youtube-$variant" "apk" || exit 1
         patch "youtube-$variant" "anddea"
         for i in "${!archs[@]}"; do
-            # Preserve the existing Beta selection reload before architecture builds.
-            if [[ "$variant" == beta ]]; then get_patches_key "youtube-rve-anddea"; fi
+            get_patches_key "youtube-rve-anddea"
             split_arch "youtube-$variant" "anddea"
         done
         ;;

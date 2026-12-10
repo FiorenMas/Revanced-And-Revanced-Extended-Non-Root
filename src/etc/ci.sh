@@ -2,6 +2,7 @@
 # Check all scheduled providers, reusing authenticated, paginated API responses.
 set -euo pipefail
 source src/etc/patch-release.sh
+repository=${GITHUB_REPOSITORY:-${repository:?Repository is required}}
 
 api_pages() {
     gh api --paginate "$1" | jq -cs 'add // []'
@@ -17,6 +18,8 @@ fi
 
 declare -A releases_by_repo
 selected=()
+skipped=0
+current=0
 providers=$(jq -c '.[] | select(.check != null)' src/etc/providers.json)
 while IFS= read -r provider; do
     [[ -n "$provider" ]] || continue
@@ -72,6 +75,7 @@ while IFS= read -r provider; do
     esac
     if [[ -z "$date1" ]]; then
         echo "::warning::No matching published patch asset for $choice; skipping"
+        skipped=$((skipped + 1))
     else
         pending=$(jq -r --arg date "$date1" --argjson provider "$provider" '
             . as $assets | $provider.check.assets[] as $apk
@@ -82,9 +86,19 @@ while IFS= read -r provider; do
             selected+=("$choice")
         else
             echo 'All configured APKs are up to date'
+            current=$((current + 1))
         fi
     fi
     echo '::endgroup::'
 done <<< "$providers"
 
+printf 'Scheduled choices: %s selected, %s up to date, %s skipped\n' "${#selected[@]}" "$current" "$skipped"
+if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+    printf '### Scheduled release check\n\n- Providers checked: %s\n- Selected: %s\n- Up to date: %s\n- Skipped: %s\n' \
+        "$(jq '[.[] | select(.check != null)] | length' src/etc/providers.json)" "${#selected[@]}" "$current" "$skipped" >> "$GITHUB_STEP_SUMMARY"
+    if ((${#selected[@]})); then
+        printf '\nSelected providers:\n' >> "$GITHUB_STEP_SUMMARY"
+        printf -- '- %s\n' "${selected[@]}" >> "$GITHUB_STEP_SUMMARY"
+    fi
+fi
 printf 'orgs=%s\n' "$(jq -cn '$ARGS.positional' --args "${selected[@]}")" >> "$GITHUB_OUTPUT"

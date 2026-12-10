@@ -15,7 +15,7 @@ runs:
         [Revanced Extended anddea](https://github.com/anddea/revanced-patches/releases)
         [Revanced Extended for Android 6 & 7](https://github.com/kitadai31/revanced-patches-android6-7/releases)
         [Revanced Extended For Android 5:](https://github.com/d4n3436/revanced-patches-android5/releases)
-        "> ${{ github.workspace }}-CHANGELOG.txt
+        "> "$RUNNER_TEMP/release-changelog.txt"
     - name: Release
       uses: ncipollo/release-action@v1.21.0
       with:
@@ -23,5 +23,6 @@ runs:
           ./release/*.apk
         name: Revanced & Revanced Extended
         tag: all
-        bodyFile: ${{ github.workspace }}-CHANGELOG.txt
+        bodyFile: ${{ runner.temp }}/release-changelog.txt
         allowUpdates: true
+        artifactErrorsFailBuild: true

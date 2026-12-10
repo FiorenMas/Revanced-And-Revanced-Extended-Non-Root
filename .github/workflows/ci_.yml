@@ -1,5 +1,8 @@
 name: 3. Another Patch
-permissions: write-all
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 on:
   workflow_dispatch:
 
@@ -18,14 +21,13 @@ jobs:
         uses: ./.github/actions/preparing
         with:
           install_bouncy_castle: 'true'
-      - name: Check github connection
-        id: check-gh-xposed
-        run: bash src/etc/connection.sh
-      - name: Patch apk
-        id: patch-xposed
-        if: steps.check-gh-xposed.outputs.internet_error == '0'
-        run: bash src/build/Xposed.sh ${{ matrix.run }}
-      - name: Releasing APK files
-        id: release-xposed
-        if: steps.check-gh-xposed.outputs.internet_error == '0'
+      - name: Build APKs for selected target
+        id: patch
+        env:
+          TARGET: ${{ matrix.run }}
+        run: |
+          export PATCH_TARGETS=$(jq -cn --arg arg "$TARGET" '[{script:"Xposed.sh",arg:$arg}]')
+          bash src/build/patch-batch.sh
+      - name: Publish successfully built APKs
+        if: ${{ !cancelled() && steps.patch.outputs.has_apks == 'true' }}
         uses: ./.github/actions/release

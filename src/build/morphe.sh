@@ -13,7 +13,8 @@ morphe_dl(){
 	get_apk "com.google.android.youtube" "youtube" "apk" || exit 1
 	patch "youtube" "morphe"
 	# Remove unused architectures
-	for i in {0..3}; do
+	for i in "${!archs[@]}"; do
+		get_patches_key "youtube-morphe"
 		split_arch "youtube" "morphe"
 	done
 	# Patch Youtube Arm64-v8a

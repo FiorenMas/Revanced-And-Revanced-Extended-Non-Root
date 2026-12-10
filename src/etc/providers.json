@@ -4,7 +4,9 @@
     "script": "morphe.sh",
     "targets": {"1": "YouTube", "2": "Reddit", "3": "YouTube Music"},
     "check": {"repo": "MorpheApp/morphe-patches", "mode": "latest",
-      "assets": ["youtube-morphe.apk"]}
+      "assets": ["youtube-morphe.apk", "reddit-arm64-v8a-morphe.apk", "reddit-morphe.apk",
+                 "youtube-arm64-v8a-morphe.apk", "youtube-armeabi-v7a-morphe.apk", "youtube-music-arm64-v8a-morphe.apk",
+                 "youtube-x86-morphe.apk", "youtube-x86_64-morphe.apk"]}
   },
   {
     "choice": "Morphe Beta", "label": "Morphe Beta",
@@ -22,7 +24,13 @@
     "script": "reseam.sh",
     "targets": {"1": "YouTube + YouTube Music", "2": "Reddit + Twitter", "3": "TikTok + Instagram", "4": "Twitch + Discord", "5": "Pinterest + Threads", "6": "Telegram", "7": "Messenger", "8": "Facebook"},
     "check": {"repo": "Reseam/patches", "mode": "patch-stable",
-      "assets": ["youtube-reseam.apk", "messenger-arm64-v8a-reseam.apk", "facebook-arm64-v8a-reseam.apk"]}
+      "assets": ["youtube-reseam.apk", "messenger-arm64-v8a-reseam.apk", "facebook-arm64-v8a-reseam.apk",
+                 "discord-reseam.apk", "instagram-arm64-v8a-reseam.apk", "pinterest-reseam.apk",
+                 "reddit-arm64-v8a-reseam.apk", "reddit-reseam.apk", "telegram-reseam.apk",
+                 "threads-arm64-v8a-reseam.apk", "tiktok-reseam.apk", "twitch-arm64-v8a-reseam.apk",
+                 "twitch-reseam.apk", "twitter-reseam.apk", "youtube-arm64-v8a-reseam.apk",
+                 "youtube-armeabi-v7a-reseam.apk", "youtube-music-arm64-v8a-reseam.apk", "youtube-x86-reseam.apk",
+                 "youtube-x86_64-reseam.apk"]}
   },
   {
     "choice": "Reseam Beta", "label": "Reseam Beta",
@@ -43,7 +51,12 @@
     "script": "DeRevanced.sh",
     "targets": {"1": "Google Photos", "2": "Messenger + Facebook", "3": "Pixiv + Twitch", "4": "Tumblr + SoundCloud", "5": "RAR", "6": "Photomath", "7": "Proton Mail + Threads", "8": "Viber", "9": "Google Recorder", "10": "TikTok + TikTok Asia"},
     "check": {"repo": "RookieEnough/De-ReVanced", "mode": "patch-stable",
-      "assets": ["gg-photos-arm64-v8a-derevanced.apk"]}
+      "assets": ["gg-photos-arm64-v8a-derevanced.apk", "facebook-arm64-v8a-derevanced.apk", "google-recorder-derevanced.apk",
+                 "messenger-arm64-v8a-derevanced.apk", "photomath-derevanced.apk", "pixiv-derevanced.apk",
+                 "protonmail-derevanced.apk", "rar-derevanced.apk", "soundcloud-arm64-v8a-derevanced.apk",
+                 "soundcloud-derevanced.apk", "threads-arm64-v8a-derevanced.apk", "tiktok-asia-derevanced.apk",
+                 "tiktok-derevanced.apk", "tumblr-arm64-v8a-derevanced.apk", "tumblr-derevanced.apk",
+                 "twitch-arm64-v8a-derevanced.apk", "twitch-derevanced.apk", "viber-derevanced.apk"]}
   },
   {
     "choice": "DeRevanced Beta", "label": "DeRevanced Beta",
@@ -80,7 +93,8 @@
     "script": "lavinhoque33.sh",
     "targets": {"1": "YouTube", "2": "YouTube Music"},
     "check": {"repo": "lavinhoque33/revanced-patches", "mode": "patch-stable",
-      "assets": ["youtube-lavinhoque33.apk", "youtube-music-arm64-v8a-lavinhoque33.apk"]}
+      "assets": ["youtube-lavinhoque33.apk", "youtube-music-arm64-v8a-lavinhoque33.apk", "youtube-arm64-v8a-lavinhoque33.apk",
+                 "youtube-armeabi-v7a-lavinhoque33.apk", "youtube-x86-lavinhoque33.apk", "youtube-x86_64-lavinhoque33.apk"]}
   },
   {
     "choice": "RVX-lavinhoque33 Beta", "label": "RVX (lavinhoque33) Beta",
@@ -96,7 +110,9 @@
     "script": "Anddea-Revanced-Extended.sh",
     "targets": {"1": "YouTube", "2": "YouTube Music"},
     "check": {"repo": "anddea/revanced-patches", "mode": "latest",
-      "assets": ["youtube-stable-anddea.apk"]}
+      "assets": ["youtube-stable-anddea.apk", "youtube-music-stable-arm64-v8a-anddea.apk", "youtube-music-stable-armeabi-v7a-anddea.apk",
+                 "youtube-music-stable-x86-anddea.apk", "youtube-music-stable-x86_64-anddea.apk", "youtube-stable-arm64-v8a-anddea.apk",
+                 "youtube-stable-armeabi-v7a-anddea.apk", "youtube-stable-x86-anddea.apk", "youtube-stable-x86_64-anddea.apk"]}
   },
   {
     "choice": "RVE-anddea-beta", "label": "RVE (Anddea) Beta",
@@ -115,7 +131,7 @@
     "setup": "piko",
     "targets": {"1": "Twitter", "2": "Instagram"},
     "check": {"repo": "crimera/piko", "mode": "latest",
-      "assets": ["twitter-stable-piko.apk"]}
+      "assets": ["twitter-stable-piko.apk", "instagram-arm64-v8a-piko.apk"]}
   },
   {
     "choice": "Twitter Piko Beta", "label": "Piko Beta",
@@ -204,7 +220,7 @@
     "script": "bufferk.sh",
     "targets": {"1": "Brave Browser", "2": "Truecaller"},
     "check": {"repo": "bufferk/morphe-patches", "mode": "patch-stable",
-      "assets": ["brave-browser-arm64-v8a-bufferk.apk"]}
+      "assets": ["brave-browser-arm64-v8a-bufferk.apk", "truecaller-arm64-v8a-bufferk.apk"]}
   },
   {
     "choice": "bufferk Beta", "label": "bufferk Beta",
@@ -233,7 +249,7 @@
     "script": "arandomhooman.sh",
     "targets": {"1": "Twitch + Tumblr", "2": "Battery Guru"},
     "check": {"repo": "arandomhooman/hoomans-morphe-patches", "mode": "patch-stable",
-      "assets": ["twitch-arandomhooman.apk"]}
+      "assets": ["twitch-arandomhooman.apk", "battery-guru-arandomhooman.apk", "tumblr-arandomhooman.apk"]}
   },
   {
     "choice": "arandomhooman Beta", "label": "arandomhooman Beta",
@@ -363,15 +379,15 @@
   {
     "choice": "rushiranpise", "label": "rushiranpise Stable",
     "script": "rushiranpise.sh",
-    "setup": "rushiranpise",
     "targets": {"1": "Waze + AdGuard", "2": "Psiphon + Proton VPN", "3": "Windscribe", "4": "Amazon Shopping", "5": "Adobe Acrobat"},
     "check": {"repo": "rushiranpise/morphe-patches", "mode": "patch-stable",
-      "assets": ["adguard-rushiranpise.apk", "adobe-acrobat-rushiranpise.apk"]}
+      "assets": ["adguard-rushiranpise.apk", "adobe-acrobat-rushiranpise.apk", "amazon-shopping-rushiranpise.apk",
+                 "protonvpn-rushiranpise.apk", "psiphon-rushiranpise.apk", "waze-rushiranpise.apk",
+                 "windscribe-rushiranpise.apk"]}
   },
   {
     "choice": "rushiranpise Beta", "label": "rushiranpise Beta",
     "script": "rushiranpise-beta.sh",
-    "setup": "rushiranpise",
     "targets": {"1": "Waze + AdGuard", "2": "Psiphon + Proton VPN", "3": "Windscribe", "4": "Amazon Shopping", "5": "Adobe Acrobat"},
     "check": {"repo": "rushiranpise/morphe-patches", "mode": "patch-beta",
       "assets": ["adguard-beta-rushiranpise.apk", "waze-beta-rushiranpise.apk", "psiphon-beta-rushiranpise.apk",

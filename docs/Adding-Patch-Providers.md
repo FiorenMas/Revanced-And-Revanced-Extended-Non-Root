@@ -66,6 +66,24 @@ on disk even within a batch. The planner checks the **entire catalog** against
 254 patch jobs, reserving two jobs for the scheduled checker and planner.
 GitHub's documented matrix limit is [256 jobs](https://docs.github.com/en/actions/reference/limits).
 
+Scheduled checks should list every published APK variant for each enabled
+channel, not just a representative asset. Use the exact filenames emitted by
+the recipe, including historical Stable and Beta suffix placement.
+
+The shared batch runner logs each target's status, duration and APK count. A
+failed target's outputs are discarded; successful isolated targets in the same
+job can still publish. Morphe and Reseam patch errors are treated as failures,
+even when a CLI reports success after leaving out a failed patch. Do not disable
+an upstream patch merely to obtain a successful build; report its failure to
+the patch provider. The shared release action also fails if an upload cannot be
+completed. Download-service readiness and retries are logged separately from
+patch failures. Probe each download service at its own health endpoint (the
+CloudflareBypass root route requires request headers; use `/browsers`).
+If a provider advertises multiple compatible versions, a recipe may retry those
+versions in descending order after a download or strict patch failure. Verify the
+stock package and version, discard failed output, and keep the same patch selection
+for every attempt. Do not guess unsupported versions or publish partial patches.
+
 The **Validate patch configuration** workflow checks shell syntax, catalog fields,
 manual choices, build script paths and the maximum matrix size without
 patching APKs or calling release APIs. Full builds still depend on the external

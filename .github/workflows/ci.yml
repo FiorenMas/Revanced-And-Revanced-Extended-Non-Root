@@ -1,5 +1,6 @@
 name: 2. Check new patch
-permissions: write-all
+permissions:
+  contents: write
 on:
   schedule:
     - cron: "0 9 * * *"
@@ -9,8 +10,9 @@ jobs:
   check:
     name: Check scheduled patch releases
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
-      repository: ${{ github.repository }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Checkout

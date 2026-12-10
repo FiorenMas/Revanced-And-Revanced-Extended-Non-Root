@@ -11,23 +11,51 @@ if ! versions=$(list_versions_morphe "yqtrack.app") || [[ -z "$versions" ]]; the
     exit 1
 fi
 
+# Android build-tools can emit extra whitespace or CRLF. Never accept multiple signers.
+signer_digest() {
+    local digest
+    digest=$(sed -nE 's/^[[:space:]]*Signer #[0-9]+ certificate SHA-256 digest:[[:space:]]*([[:xdigit:]]{64})[[:space:]]*$/\1/p' <<< "$1")
+    [[ "$digest" =~ ^[[:xdigit:]]{64}$ ]] || return 1
+    printf '%s\n' "${digest,,}"
+}
+
 # Print the signing certificate digest of an APK, or of the base APK inside an
 # APKM bundle (a merged APK is re-signed and no longer carries the original).
-apk_signer() {
-    local file=$1 dir target apksigner signer
+apk_signer() (
+    local file=$1 expected_version=$2 dir target apksigner aapt signer entries entry badging cert
     [[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || return 1
     apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n1)
-    [[ -x "$apksigner" && -s "$file" ]] || return 1
+    aapt=$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n1)
+    [[ -x "$apksigner" && -x "$aapt" && -s "$file" ]] || return 1
     dir=$(mktemp -d) || return 1
+    trap 'rm -rf "$dir"' EXIT
     target=$file
-    if unzip -Z1 "$file" | grep -Fxq base.apk; then
-        target=$dir/base.apk
-        unzip -p "$file" base.apk > "$target" || { rm -rf "$dir"; return 1; }
+    # APKM base entries do not necessarily have the literal name base.apk.
+    # Locate the original base by manifest package/version and absence of split=.
+    if [[ "$file" == *.apkm ]]; then
+        entries=$(unzip -Z1 "$file") || return 1
+        target=""
+        while IFS= read -r entry; do
+            [[ "$entry" == *.apk ]] || continue
+            unzip -p "$file" "$entry" > "$dir/candidate.apk" || return 1
+            badging=$("$aapt" dump badging "$dir/candidate.apk") || continue
+            badging=$(grep '^package:' <<< "$badging")
+            [[ "$badging" == *"name='yqtrack.app' "* && "$badging" == *"versionName='$expected_version'"* && "$badging" != *" split="* ]] || continue
+            [[ -z "$target" ]] || { yellow_log '[!] Multiple base APK candidates in APKMirror archive' >&2; return 1; }
+            target=$dir/base.apk
+            mv "$dir/candidate.apk" "$target" || return 1
+        done <<< "$entries"
+        [[ -n "$target" ]] || { yellow_log '[!] No matching base APK in APKMirror archive' >&2; return 1; }
     fi
-    signer=$("$apksigner" verify --print-certs "$target" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
-    rm -rf "$dir"
-    [[ -n "$signer" ]] && printf '%s\n' "$signer"
-}
+    verify_stock_apk "$target" yqtrack.app "$expected_version" >&2 || return 1
+    if ! cert=$("$apksigner" verify --print-certs "$target" 2>&1); then
+        yellow_log '[!] APKMirror base APK signature verification failed' >&2
+        printf '%s\n' "$cert" >&2
+        return 1
+    fi
+    signer=$(signer_digest "$cert") || { yellow_log '[!] APKMirror base APK has no unique verified signer digest' >&2; return 1; }
+    printf '%s\n' "$signer"
+)
 
 # Aptoide lists versions which may not have reached APKMirror yet. Accept only
 # the requested package/version signed with the same certificate as the
@@ -65,7 +93,7 @@ get_17track_aptoide() (
             # The first URL is the base APK; subsequent URLs are its splits.
             "${request[@]}" -o "$dir/$index.apk" "$url" || { yellow_log "[!] Aptoide: download failed for build $id"; break; }
             cert=$("$apksigner" verify --print-certs "$dir/$index.apk") || break
-            signer=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<< "$cert")
+            signer=$(signer_digest "$cert") || break
             [[ "$signer" == "$reference_signer" ]] || { yellow_log "[!] Aptoide: build $id is signed with ${signer:-no certificate}, expected $reference_signer"; break; }
             if [[ $index -eq 0 ]]; then
                 base_signer=$signer
@@ -116,7 +144,7 @@ while IFS= read -r candidate; do
             verify_stock_apk ./download/17track.apk yqtrack.app "$version"; then
             reference=./download/17track.apkm
             [[ -f "$reference" ]] || reference=./download/17track.apk
-            fallback_signer=$(apk_signer "$reference") || yellow_log "[!] Cannot read the signing certificate of 17TRACK $version"
+            fallback_signer=$(apk_signer "$reference" "$version") || yellow_log "[!] Cannot read the signing certificate of 17TRACK $version"
             fallback_version=$version
             mv ./download/17track.apk ./download/17track-fallback.apk || exit 1
         fi

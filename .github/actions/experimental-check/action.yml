@@ -23,8 +23,7 @@ runs:
         page=1
 
         while true; do
-          releases=$(curl -s -H "Authorization: token $GITHUB_TOKEN" \
-            "https://api.github.com/repos/MorpheApp/morphe-patches/releases?per_page=100&page=$page")
+          releases=$(gh api "repos/MorpheApp/morphe-patches/releases?per_page=100&page=$page")
 
           count=$(echo "$releases" | jq 'length')
           if [ "$count" -eq 0 ] || [ "$count" = "null" ]; then

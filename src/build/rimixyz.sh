@@ -16,28 +16,41 @@ fi
 # A subshell keeps temporary files and traps isolated from the shared recipe.
 get_17track_aptoide() (
     local selected_version=$1 api=https://ws75.aptoide.com/api/7/app/get
-    local metadata ids id urls url dir cert signer base_signer apksigner index=0
+    local query=${2:-} metadata ids id urls url dir cert signer base_signer apksigner index=0
     local -a request=(curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 --max-time 120 --proto '=https' --proto-redir '=https')
-    [[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || return 1
+    [[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || {
+        yellow_log "[!] Aptoide: Android build-tools directory not found"
+        return 1
+    }
     apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n1)
-    [[ -x "$apksigner" ]] || return 1
-    metadata=$("${request[@]}" "$api/package_name=yqtrack.app/nodes=meta,versions/aab=1") || return 1
+    [[ -x "$apksigner" ]] || {
+        yellow_log "[!] Aptoide: apksigner not available"
+        return 1
+    }
+    metadata=$("${request[@]}" "$api/package_name=yqtrack.app/nodes=meta,versions/aab=1$query") || return 1
     ids=$(jq -er --arg v "$selected_version" '
         select(.info.status == "OK") |
         [.nodes.meta.data, .nodes.versions.list[]?] |
         map(select(.file.vername == $v) | .id | select(type == "number")) | unique | .[]
-    ' <<< "$metadata") || return 1
+    ' <<< "$metadata") || {
+        yellow_log "[!] Aptoide: no matching app ID for $selected_version"
+        return 1
+    }
 
     dir=$(mktemp -d) || return 1
     trap 'rm -rf "$dir"' EXIT
     while IFS= read -r id; do
-        metadata=$("${request[@]}" "$api/app_id=$id/nodes=meta/aab=1") || continue
+        metadata=$("${request[@]}" "$api/app_id=$id/nodes=meta/aab=1$query") || continue
         urls=$(jq -er --arg v "$selected_version" '
             select(.info.status == "OK") | .nodes.meta.data |
             select(.package == "yqtrack.app" and .file.vername == $v and .obb == null) |
-            [.file.path, (.aab.splits[]?.path)] |
+            [([.file.path, .file.path_alt] | map(select(type == "string" and startswith("https://"))) | first // null),
+             (.aab.splits[]?.path)] |
             select(all(.[]; type == "string" and startswith("https://"))) | .[]
-        ' <<< "$metadata") || continue
+        ' <<< "$metadata") || {
+            yellow_log "[!] Aptoide: invalid metadata or missing HTTPS APK URLs for app ID $id"
+            continue
+        }
         [[ -n "$urls" ]] || continue
         rm -f "$dir"/*.apk || return 1
         index=0
@@ -45,13 +58,22 @@ get_17track_aptoide() (
         while IFS= read -r url; do
             # The first URL is the base APK; subsequent URLs are its splits.
             "${request[@]}" -o "$dir/$index.apk" "$url" || break
-            cert=$("$apksigner" verify --print-certs "$dir/$index.apk") || break
+            cert=$("$apksigner" verify --print-certs "$dir/$index.apk") || {
+                yellow_log "[!] Aptoide: APK $index failed signature verification (app ID $id)"
+                break
+            }
             signer=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<< "$cert")
             # APKMirror 3.1.6987: original developer signing certificate.
-            [[ "$signer" == 8bd2be6f63c3a690560eeb969528cce3f66c018259aa175b355d1af5eb63ac51 ]] || break
+            [[ "$signer" == 8bd2be6f63c3a690560eeb969528cce3f66c018259aa175b355d1af5eb63ac51 ]] || {
+                yellow_log "[!] Aptoide: unexpected signing certificate for APK $index (app ID $id)"
+                break
+            }
             if [[ $index -eq 0 ]]; then
                 base_signer=$signer
-                verify_stock_apk "$dir/0.apk" yqtrack.app "$selected_version" || break
+                verify_stock_apk "$dir/0.apk" yqtrack.app "$selected_version" || {
+                    yellow_log "[!] Aptoide: base APK package or version mismatch (app ID $id)"
+                    break
+                }
             fi
             [[ "$signer" == "$base_signer" ]] || break
             index=$((index + 1))
@@ -62,16 +84,25 @@ get_17track_aptoide() (
             cp "$dir/0.apk" ./download/17track.apk || continue
         else
             # APKEditor supports merging a directory of APKs.
-            java -jar "$APKEditor" m -i "$dir" -o ./download/17track.apk || continue
+            java -jar "$APKEditor" m -i "$dir" -o ./download/17track.apk || {
+                yellow_log "[!] Aptoide: split merge failed (app ID $id)"
+                continue
+            }
         fi
         # Keep the Universal release's existing architecture coverage.
         if verify_stock_apk ./download/17track.apk yqtrack.app "$selected_version" arm64-v8a armeabi-v7a x86_64; then
             return 0
         fi
+        yellow_log "[!] Aptoide: merged APK failed package, version or Universal ABI verification (app ID $id)"
     done <<< "$ids"
     rm -f ./download/17track.apk
     return 1
 )
+
+# Aptoide can filter the split list by device capabilities. Request the full
+# Universal architecture/density set instead of relying on the API defaults.
+# See https://partners-center-be.aptoide.com/partners_api_doc/en (sections 1.4, 2.4.2).
+aptoide_query=$(printf %s 'maxSdk=33&maxScreen=xlarge&maxGles=3.2&myCPU=arm64-v8a,armeabi-v7a,x86,x86_64&myDensity=120,160,213,240,320,480,640' | base64 -w0 | tr '/+' '_-' | tr -d '=')
 
 # Try all advertised versions first, newest first.
 # 3.1.6896.1 is not listed on APKMirror; 3.1.6896 is a separate,
@@ -88,6 +119,11 @@ while IFS= read -r candidate; do
     yellow_log "[!] Trying Aptoide for 17TRACK $version"
     rm -f ./download/17track.{apk,apkm} || exit 1
     version=$candidate
+    if get_17track_aptoide "$candidate" "/q=$aptoide_query"; then
+        downloaded=true
+        break
+    fi
+    yellow_log "[!] Retrying Aptoide without device filtering for 17TRACK $candidate"
     if get_17track_aptoide "$candidate"; then
         downloaded=true
         break

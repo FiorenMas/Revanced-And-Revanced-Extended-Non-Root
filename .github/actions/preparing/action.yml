@@ -55,7 +55,7 @@ runs:
         docker run -d --name cloudflarebypass -p 8000:8000 ghcr.io/sarperavci/cloudflarebypassforscraping:latest
         echo "[*] Waiting for CloudflareBypassForScraping to start..."
         for i in $(seq 1 30); do
-          if curl -s http://localhost:8000/ > /dev/null 2>&1; then
+          if curl -fsS http://localhost:8000/browsers > /dev/null 2>&1; then
             echo "[+] CloudflareBypassForScraping is ready."
             break
           fi

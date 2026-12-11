@@ -32,8 +32,10 @@ flowchart TD
    ```
 
    `get_apk` detects compatible versions and accepts optional architecture, DPI
-   and minimum Android arguments after the APK type. Keep necessary special
-   version selection, split extraction and alternative download sources explicit. For channel-aware Morphe providers,
+   and minimum Android arguments after the APK type. An optional source mode and
+   APKMirror variant filter can follow those arguments when a release has multiple
+   named variants. Keep necessary special version selection, split extraction and
+   alternative download sources explicit. For channel-aware Morphe providers,
    `morphe_requirements <owner/repo>` downloads the CLI and selected patch release.
 4. Update `targets` (argument to display label) in the applicable catalog entries.
    Use the empty string as an argument for a script that takes no argument.
@@ -49,11 +51,11 @@ repository, release mode (`patch-stable`, `patch-beta`, or legacy `latest`) and
 APK filenames to compare. Omit `check` for manual-only build providers. Omit
 unsupported providers entirely; adding patch selection files alone does not
 activate automation.
-For a stable Codeberg Morphe source, pass its full `https://codeberg.org/OWNER/REPO`
-URL to `morphe_requirements` and use the same URL as `check.repo` with
-`patch-stable`. Both paths use the public latest-release API and require a
-published non-prerelease with a matching `.mpp` asset. The scheduled checker
-also recognizes Forgejo attachment creation timestamps and skips unavailable
+For a stable Codeberg or supported Forgejo Morphe source, pass its full HTTPS
+repository URL to `morphe_requirements` and use the same URL as `check.repo` with
+`patch-stable`. Codeberg and `git.kvkdns.org` use the public latest-release API
+and require a published non-prerelease with a matching `.mpp` asset. The scheduled
+checker recognizes Forgejo attachment creation timestamps and skips unavailable
 sources with a warning. The manual workflow's static `org` choice list must match
 all catalog `choice` values, and does not need to change when adding an app to
 an existing choice.

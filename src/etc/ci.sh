@@ -26,8 +26,8 @@ while IFS= read -r provider; do
     echo "::group::Check $choice ($repo, $mode)"
 
     if [[ ! ${releases_by_repo[$repo]+cached} ]]; then
-        if [[ "$repo" == https://codeberg.org/* ]]; then
-            # Codeberg stable uses the same resolver as the build, without a GitHub token.
+        if [[ "$repo" == https://codeberg.org/* || "$repo" == https://git.kvkdns.org/* ]]; then
+            # Codeberg and Forgejo stable releases use the same public resolver as the build.
             if release=$(patch_release "$repo" stable); then
                 releases_by_repo[$repo]=$(jq -c '[.]' <<< "$release")
             else
@@ -49,7 +49,7 @@ while IFS= read -r provider; do
                 published_at=$(jq -r '.published_at' <<< "$release")
                 if [[ $(jq 'length' <<< "$assets") -gt 0 ]]; then
                     # Forgejo attachments expose created_at rather than updated_at.
-                    if [[ "$repo" == https://codeberg.org/* ]]; then
+                    if [[ "$repo" == https://codeberg.org/* || "$repo" == https://git.kvkdns.org/* ]]; then
                         if [[ -n "$date1" ]]; then
                             date1=$(date -u -d "$date1" '+%Y-%m-%dT%H:%M:%SZ') || date1=''
                         fi

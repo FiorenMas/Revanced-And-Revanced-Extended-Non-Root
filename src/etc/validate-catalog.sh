@@ -11,7 +11,7 @@ jq -e 'type == "array" and length > 0 and all(.[];
     (.check == null or (
         ((.check.repo | test("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")) or
          (.check.mode == "patch-stable" and
-          (.check.repo | test("^https://codeberg[.]org/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")))) and
+          (.check.repo | test("^https://(codeberg[.]org|git[.]kvkdns[.]org)/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")))) and
         (.check.mode as $mode | ["latest", "patch-stable", "patch-beta"] | index($mode) != null) and
         (.check.assets | type == "array" and length > 0 and all(.[]; test("^[A-Za-z0-9_.-]+\\.apk$")))
     )))' "$catalog"

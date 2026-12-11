@@ -89,6 +89,14 @@
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=youtube-music",
 			"example_url": "https://www.apkmirror.com/apk/google-inc/youtube-music/youtube-music-9-17-51-release/"
 		},
+		"com.google.android.gm": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=gmail",
+			"example_url": "https://www.apkmirror.com/apk/google-inc/gmail/gmail-2026-11-02-1012472355-release-release/"
+		},
+		"com.google.android.inputmethod.latin": {
+			"list_url": "https://www.apkmirror.com/uploads/?appcategory=gboard",
+			"example_url": "https://www.apkmirror.com/apk/google-inc/gboard/gboard-the-google-keyboard-18-8-3-1022711984-release/"
+		},
 		"com.google.android.youtube": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=youtube",
 			"example_url": "https://www.apkmirror.com/apk/google-inc/youtube/youtube-21-18-168-release/"

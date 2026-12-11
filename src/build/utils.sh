@@ -479,11 +479,12 @@ verify_stock_apk() {
 }
 
 # Optional seventh argument: apkmirror (default), apkpure or apkpure-first.
+# Optional eighth argument: case-insensitive APKMirror variant filter.
 # APKPure modes verify a standalone APK against the selected version and architecture.
 get_apk() {
 	local pkg_name=$1 apk_name=$2
 	local pkg_type=${3:-apk} arch=${4:-} dpi=${5:-} minver=${6:-}
-	local source_mode=${7:-apkmirror} allow_near_version=${near_version:-0}
+	local source_mode=${7:-apkmirror} allow_near_version=${near_version:-0} variant_filter=${8:-}
 	unset near_version
 
 	detect_version "$pkg_name"
@@ -493,7 +494,7 @@ get_apk() {
 
 	# Preserve the normal APKMirror selection and extraction behavior.
 	if [[ "$source_mode" == "apkmirror" ]]; then
-		_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" "$allow_near_version"
+		_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" "$allow_near_version" "$variant_filter"
 		return $?
 	fi
 
@@ -517,7 +518,7 @@ get_apk() {
 			get_apkpure "$pkg_name" "$apk_name" "$pkg_type" "$selected_version" || continue
 		else
 			yellow_log "[!] APKPure failed, trying APKMirror for the same version"
-			_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" 0 || continue
+			_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" 0 "$variant_filter" || continue
 		fi
 
 		# Verify the merged/downloaded APK against the same selected version and architecture.
@@ -533,7 +534,7 @@ get_apk() {
 _get_apkmirror() {
 	local pkg_name=$1 apk_name=$2
 	local pkg_type=${3:-apk} arch=${4:-} dpi=${5:-} minver=${6:-}
-	local allow_near_version=${7:-0}
+	local allow_near_version=${7:-0} variant_filter=${8:-}
 	local base_url="https://www.apkmirror.com"
 	local html=""
 
@@ -684,6 +685,7 @@ _get_apkmirror() {
 		filtered_rows=$(echo "$rows" | grep -iP "apkm-badge[^>]*>\s*$try_type\s*<")
 		[[ -n "$arch" ]] && filtered_rows=$(echo "$filtered_rows" | grep -i "$arch")
 		[[ -n "$minver" ]] && filtered_rows=$(echo "$filtered_rows" | grep -i "$minver")
+		[[ -n "$variant_filter" ]] && filtered_rows=$(echo "$filtered_rows" | grep -iF "$variant_filter")
 
 		if [[ -n "$dpi" ]]; then
 			local dpi_filtered

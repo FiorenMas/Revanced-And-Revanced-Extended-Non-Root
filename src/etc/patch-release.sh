@@ -4,10 +4,12 @@
 patch_release() (
     set -o pipefail
     case "$1" in
-        https://codeberg.org/*)
+        https://codeberg.org/*|https://git.kvkdns.org/*)
             [[ "$2" == stable ]] || return 1
-            local repo=${1#https://codeberg.org/}
-            curl -fsSL --retry 3 --max-time 60 "https://codeberg.org/api/v1/repos/$repo/releases/latest" |
+            local host=${1#https://}
+            host=${host%%/*}
+            local repo=${1#https://$host/}
+            curl -fsSL --retry 3 --max-time 60 "https://$host/api/v1/repos/$repo/releases/latest" |
                 jq -e 'select(.draft == false and .prerelease == false and .published_at != null)
                     | .assets |= map(select(.name | endswith(".mpp"))
                         | select((.browser_download_url // "") | startswith("https://")))'

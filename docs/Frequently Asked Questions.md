@@ -31,6 +31,10 @@ For AliExpress, Network Analyzer, Showly and TradingView using hxreborn's Morphe
 
 For Moovit using kveld9 patches, select `kveld9 Moovit`. It uses stable Codeberg releases and is also checked automatically by the scheduled workflow.
 
+For Gboard Lite using kveld9 patches, select `kveld9 Gboard Lite`. It builds the supported 18.8.3.1022711984-lite_beta version for arm64-v8a and armeabi-v7a from the stable Forgejo release.
+
+For Gmail using bearinmindcat patches, select `bearinmindcat Gmail`. The build uses the source's default patch selections; the optional Add microG-RE support patch remains disabled by default and can be enabled in the selection's `include-patches` file.
+
 For the additional Stable providers, select `HushMessenger`, `HushTumblr`, `HushThreads`, `Piko IG Lite`, `Prathxm Chess.com` or `bufferk Medium`. All six are scheduled. Medium uses APKPure with an APKMirror fallback for the detected compatible version; the other five use the existing APKMirror compatible-version downloader. Existing HushFacebook build choices are unchanged.
 
 For 17TRACK and Nova Launcher using rimixyz and hyzor patches, select `rimixyz` or `hyzor`, respectively. Both have separate `Beta` choices.
@@ -47,7 +51,7 @@ For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, select `
 
 For WhatsApp using MightyMich patches, select `MightyMich` in the `1. Manual Patch` workflow.
 
-For TickTick, Adobe Acrobat, Flightradar24 and Smart Life, select `BadFella`, `rushiranpise`, `jagjordi` or `amfakh`, respectively. Each also has a separate `Beta` option.
+For TickTick, Adobe Acrobat and Smart Life, select `BadFella`, `rushiranpise` or `amfakh`, respectively. Flightradar24 is available through `rushiforai Flightradar24` (stable) and the existing `jagjordi` Stable/Beta choices.
 
 For the providers with a separate `Beta` option, choose it to build with the newest published patch release (stable or pre-release). The original option builds only with stable patches. Beta APK filenames and download links are separate, but the installed package name may be the same.
 
@@ -67,6 +71,9 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 
 * For tvQuickActions Pro using 6zev: https://github.com/6zev/morphe-patches
 * For Google Photos using Loki Patches: https://github.com/lokesh-sparrow/loki-patches
+* For Flightradar24 using rushiforai: https://github.com/rushiforai/morphe-patches
+* For Gmail using bearinmindcat: https://github.com/bearinmindcat/morphe-patches
+* For Gboard Lite using kveld9: https://git.kvkdns.org/kveld9/kveld-morphe-patches
 * For 17TRACK using rimixyz: https://github.com/rimixyz/morphe-patches
 * For Trakt using hyzor: https://github.com/hyzor/hyzor-morphe-patches
 * For Android Auto using Gearhead Patches: https://github.com/ccloud-admin/gearhead-patches
@@ -107,7 +114,11 @@ For Shazam, use [shazam-heval99](../src/patches/shazam-heval99). See [patches](h
 
 For FX File Explorer, use [fx-file-explorer-heval99](../src/patches/fx-file-explorer-heval99). See [patches](https://github.com/heval99/Heval-Morphe-Patches) for available patches.
 
-For Flightradar24, use [flightradar24-jagjordi](../src/patches/flightradar24-jagjordi). See [patches](https://github.com/jagjordi/morphe-patches) for available patches. The universal `Bypass private DNS` patch is excluded by default.
+For Flightradar24, use [flightradar24-rushiforai](../src/patches/flightradar24-rushiforai) or [flightradar24-jagjordi](../src/patches/flightradar24-jagjordi). See [rushiforai patches](https://github.com/rushiforai/morphe-patches) and [jagjordi patches](https://github.com/jagjordi/morphe-patches) for available patches. The universal `Bypass private DNS` patch is excluded by default in the jagjordi selection.
+
+For Gmail, use [gmail-bearinmindcat](../src/patches/gmail-bearinmindcat) and see [bearinmindcat patches](https://github.com/bearinmindcat/morphe-patches).
+
+For Gboard Lite, use [gboard-lite-kveld9](../src/patches/gboard-lite-kveld9) and see [kveld9 patches](https://git.kvkdns.org/kveld9/kveld-morphe-patches).
 
 For Smart Life, use [smart-life-amfakh](../src/patches/smart-life-amfakh). See [patches](https://github.com/amfakh/fakh-patches) for available patches.
 
@@ -135,7 +146,7 @@ For TickTick, use [badfella.json](../src/options/badfella.json).
 
 For Adobe Acrobat, use [rushiranpise.json](../src/options/rushiranpise.json).
 
-For Flightradar24, use [jagjordi.json](../src/options/jagjordi.json).
+For Flightradar24, use [rushiforai.json](../src/options/rushiforai.json) or [jagjordi.json](../src/options/jagjordi.json). For Gmail, use [bearinmindcat.json](../src/options/bearinmindcat.json). Gboard Lite shares [kveld9.json](../src/options/kveld9.json) with Moovit.
 
 For Smart Life, use [amfakh.json](../src/options/amfakh.json).
 

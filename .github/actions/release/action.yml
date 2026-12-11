@@ -25,3 +25,4 @@ runs:
         tag: all
         bodyFile: ${{ github.workspace }}-CHANGELOG.txt
         allowUpdates: true
+        artifactErrorsFailBuild: true

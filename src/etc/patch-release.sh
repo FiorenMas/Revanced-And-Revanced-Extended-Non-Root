@@ -1,5 +1,22 @@
 #!/bin/bash
 
+# Retry authenticated metadata requests without returning partial paginated data.
+# Keep diagnostics on stderr so callers can safely consume JSON from stdout.
+github_release_api() {
+    local attempt response
+    for attempt in 1 2 3; do
+        if response=$(gh api "$@"); then
+            printf '%s\n' "$response"
+            return 0
+        fi
+        if [[ "$attempt" -lt 3 ]]; then
+            echo "GitHub API request failed (attempt $attempt/3); retrying" >&2
+            sleep $((attempt * 5))
+        fi
+    done
+    return 1
+}
+
 # Resolve one published patch release for both the build and scheduled check.
 patch_release() (
     set -o pipefail
@@ -13,7 +30,7 @@ patch_release() (
                         | select((.browser_download_url // "") | startswith("https://")))'
             ;;
         *)
-            gh api --paginate "repos/$1/releases?per_page=100" | jq -cs 'add // []' | select_patch_release "$2"
+            github_release_api --paginate "repos/$1/releases?per_page=100" | jq -cs 'add // []' | select_patch_release "$2"
             ;;
     esac
 )

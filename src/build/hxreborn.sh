@@ -16,9 +16,31 @@ case "${1:-aliexpress}" in
     network-analyzer)
         # Patch Network Analyzer (Universal)
         get_patches_key "network-analyzer-hxreborn"
-        detect_version "net.techet.netanalyzerlite.an"
-        get_apk "net.techet.netanalyzerlite.an" "network-analyzer" "bundle" "universal"
-        patch "network-analyzer" "hxreborn"
+        pkg=net.techet.netanalyzerlite.an
+        app=network-analyzer
+        detect_version "$pkg"
+        if [[ -z "$version" ]]; then
+            red_log "[-] No compatible version found for $pkg"
+            exit 1
+        fi
+        selected_version=$version
+        # Retry the complete lookup, not just the last download URL. The same
+        # stock version succeeded in Stable while Beta exhausted download retries.
+        for attempt in 1 2 3; do
+            version=$selected_version
+            rm -f "./download/$app.apk" "./download/$app.apkm" || exit 1
+            if get_apk "$pkg" "$app" "bundle" "universal" &&
+                verify_stock_apk "./download/$app.apk" "$pkg" "$selected_version"; then
+                patch "$app" "hxreborn"
+                exit $?
+            fi
+            if [[ "$attempt" -lt 3 ]]; then
+                yellow_log "[!] Network Analyzer $selected_version download attempt $attempt/3 failed; retrying full lookup"
+                sleep $((attempt * 5))
+            fi
+        done
+        red_log "[-] Could not download verified Network Analyzer $selected_version"
+        exit 1
         ;;
     showly)
         # Patch Showly (Universal)

@@ -3,8 +3,7 @@
 source ./src/build/utils.sh
 # Download requirements
 morphe_dl(){
-	dl_gh "morphe-patches" "MorpheApp" "latest"
-	dl_gh "morphe-desktop" "MorpheApp" "latest"
+	morphe_requirements "MorpheApp/morphe-patches"
 }
 1() {
 	morphe_dl
@@ -14,6 +13,7 @@ morphe_dl(){
 	patch "youtube" "morphe"
 	# Remove unused architectures
 	for i in {0..3}; do
+		get_patches_key "youtube-morphe"
 		split_arch "youtube" "morphe"
 	done
 	# Patch Youtube Arm64-v8a
@@ -38,11 +38,11 @@ morphe_dl(){
 	morphe_dl
 	# Patch Reddit:
 	get_patches_key "reddit-morphe"
-	get_apk "com.reddit.frontpage" "reddit" "bundle_extract"
-	split_editor "reddit" "reddit"
+	get_apk "com.reddit.frontpage" "reddit" "bundle_extract" || exit 1
+	split_editor "reddit" "reddit" || exit 1
 	patch "reddit" "morphe"
 	# Patch Arm64-v8a:
-	split_editor "reddit" "reddit-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86_64 split_config.mdpi split_config.ldpi split_config.hdpi split_config.xhdpi split_config.xxhdpi split_config.tvdpi"
+	split_editor "reddit" "reddit-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86_64 split_config.mdpi split_config.ldpi split_config.hdpi split_config.xhdpi split_config.xxhdpi split_config.tvdpi" || exit 1
 	get_patches_key "reddit-morphe"
 	patch "reddit-arm64-v8a" "morphe"
 }

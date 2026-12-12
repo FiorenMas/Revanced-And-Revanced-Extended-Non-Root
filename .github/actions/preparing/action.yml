@@ -35,32 +35,41 @@ runs:
         rm -rf usque usque.zip
         usque register --accept-tos
         usque socks -b 127.0.0.1 -p 9099 &
-        sleep 5
-        curl -x socks5://127.0.0.1:9099 -s -o /dev/null -w "%{http_code}" https://www.google.com && echo "[+] usque SOCKS5 proxy is ready" || echo "[-] usque proxy failed"
+        for i in $(seq 1 6); do
+          if probe_error=$(curl --fail --silent --show-error --connect-timeout 5 --max-time 10 \
+            -x socks5://127.0.0.1:9099 -o /dev/null https://www.google.com 2>&1); then
+            echo "[+] usque SOCKS5 proxy is ready (attempt $i)"
+            exit 0
+          fi
+          sleep 2
+        done
+        echo "::warning::usque SOCKS5 proxy did not become ready; Google Play downloader may fail: $probe_error"
     - name: Start FlareSolverr
       shell: bash
       run: |
         docker run -d --name flaresolverr -p 8191:8191 ghcr.io/flaresolverr/flaresolverr:latest
         echo "[*] Waiting for FlareSolverr to start..."
         for i in $(seq 1 30); do
-          if curl -s http://localhost:8191/ > /dev/null 2>&1; then
-            echo "[+] FlareSolverr is ready."
-            break
+          if probe_error=$(curl -fsS --connect-timeout 2 --max-time 5 -o /dev/null http://localhost:8191/ 2>&1); then
+            echo "[+] FlareSolverr is ready (attempt $i)."
+            exit 0
           fi
           sleep 2
         done
+        echo "::warning::FlareSolverr readiness probe timed out: $probe_error"
     - name: Start CloudflareBypassForScraping
       shell: bash
       run: |
         docker run -d --name cloudflarebypass -p 8000:8000 ghcr.io/sarperavci/cloudflarebypassforscraping:latest
         echo "[*] Waiting for CloudflareBypassForScraping to start..."
         for i in $(seq 1 30); do
-          if curl -fsS http://localhost:8000/ > /dev/null 2>&1; then
-            echo "[+] CloudflareBypassForScraping is ready."
-            break
+          if probe_error=$(curl -fsS --connect-timeout 2 --max-time 5 -o /dev/null http://localhost:8000/cache/stats 2>&1); then
+            echo "[+] CloudflareBypassForScraping is ready (attempt $i)."
+            exit 0
           fi
           sleep 2
         done
+        echo "::warning::CloudflareBypassForScraping readiness probe timed out: $probe_error"
     - name: Set up Python
       if: inputs.install_python_deps == 'true'
       uses: actions/setup-python@v6

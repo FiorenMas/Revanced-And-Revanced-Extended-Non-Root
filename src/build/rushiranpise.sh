@@ -55,13 +55,20 @@ rushiranpise_dl(){
 	# Patch Adobe Acrobat
 	get_patches_key "adobe-acrobat-rushiranpise"
 	detect_version "com.adobe.reader"
-	local acrobat_version="$version"
-	if ! get_apk "com.adobe.reader" "adobe-acrobat" "bundle" "arm64-v8a"; then
-		# APKMirror may group full version names under a shorter release title.
-		version="${acrobat_version%.*}"
-		get_apk "com.adobe.reader" "adobe-acrobat" "bundle" "arm64-v8a"
+	local acrobat_version="$version" lookup_version="$version"
+	[[ -n "$acrobat_version" ]] || { red_log "[-] No compatible Adobe Acrobat version found"; exit 1; }
+	# APKMirror can group a four-component version under its three-component
+	# release title. Change only the lookup, not the required APK version.
+	if [[ "$acrobat_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+		lookup_version="${acrobat_version%.*}"
 	fi
-	version="$acrobat_version"
+	if ! { APK_MIRROR_LOOKUP_VERSION="$lookup_version" get_apk "com.adobe.reader" "adobe-acrobat" "bundle" "arm64-v8a" &&
+		verify_stock_apk ./download/adobe-acrobat.apk com.adobe.reader "$acrobat_version" arm64-v8a; }; then
+		[[ "$lookup_version" != "$acrobat_version" ]] || exit 1
+		rm -f ./download/adobe-acrobat.{apk,apkm} || exit 1
+		get_apk "com.adobe.reader" "adobe-acrobat" "bundle" "arm64-v8a" &&
+			verify_stock_apk ./download/adobe-acrobat.apk com.adobe.reader "$acrobat_version" arm64-v8a || exit 1
+	fi
 	patch "adobe-acrobat" "rushiranpise"
 }
 case "$1" in

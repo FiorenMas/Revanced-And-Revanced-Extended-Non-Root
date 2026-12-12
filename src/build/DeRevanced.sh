@@ -35,11 +35,11 @@ derevanced_dl(){
 	# Patch Twitch:
 	get_patches_key "twitch-derevanced"
 	get_apk "tv.twitch.android.app" "twitch" "bundle_extract"
-	split_editor "twitch" "twitch"
+	split_editor "twitch" "twitch" || exit 1
 	patch "twitch" "derevanced"
 	# Patch Twitch Arm64-v8a:
 	get_patches_key "twitch-derevanced"
-	split_editor "twitch" "twitch-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64"
+	split_editor "twitch" "twitch-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64" || exit 1
 	patch "twitch-arm64-v8a" "derevanced"
 }
 4() {
@@ -47,20 +47,20 @@ derevanced_dl(){
 	# Patch Tumblr:
 	get_patches_key "tumblr-derevanced"
 	get_apk "com.tumblr" "tumblr" "bundle_extract"
-	split_editor "tumblr" "tumblr"
+	split_editor "tumblr" "tumblr" || exit 1
 	patch "tumblr" "derevanced"
 	# Patch Tumblr Arm64-v8a:
 	get_patches_key "tumblr-derevanced"
-	split_editor "tumblr" "tumblr-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64"
+	split_editor "tumblr" "tumblr-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64" || exit 1
 	patch "tumblr-arm64-v8a" "derevanced"
 	# Patch SoundCloud:
 	get_patches_key "soundcloud-derevanced"
 	get_apk "com.soundcloud.android" "soundcloud" "bundle_extract"
-	split_editor "soundcloud" "soundcloud"
+	split_editor "soundcloud" "soundcloud" || exit 1
 	patch "soundcloud" "derevanced"
 	# Patch SoundCloud Arm64-v8a:
 	get_patches_key "soundcloud-derevanced"
-	split_editor "soundcloud" "soundcloud-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64"
+	split_editor "soundcloud" "soundcloud-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64" || exit 1
 	patch "soundcloud-arm64-v8a" "derevanced"
 }
 5() {
@@ -80,7 +80,7 @@ derevanced_dl(){
 	# Patch Photomath
 	get_patches_key "Photomath-derevanced"
 	get_apk "com.microblink.photomath" "photomath" "bundle_extract"
-	split_editor "photomath" "photomath"
+	split_editor "photomath" "photomath" || exit 1
 	patch "photomath" "derevanced"
 	# Patch Strava:
 	#get_patches_key "strava-derevanced"

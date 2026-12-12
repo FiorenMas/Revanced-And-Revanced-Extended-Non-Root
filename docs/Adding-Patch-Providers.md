@@ -59,10 +59,16 @@ all catalog `choice` values, and does not need to change when adding an app to
 an existing choice.
 
 The scheduler fetches paginated source releases once per repository and the
-shared `all` release's assets once per run. The planner retains the original
+shared `all` release's assets once per run. GitHub release metadata requests use
+authenticated, bounded retries; incomplete paginated responses are discarded.
+Morphe Stable and Beta use the same channel-aware resolver as their scheduled
+checks, including every published architecture variant. The planner retains the original
 Stable/Beta batching: compatible single-app targets in groups of up to three;
 other targets run separately with their required setup. Targets are isolated
-on disk even within a batch. The planner checks the **entire catalog** against
+on disk even within a batch. Each publishing job uploads only its own APKs to
+the shared `all` release. If parallel jobs race to create that release, a losing
+job rechecks for the release before uploading. Existing release metadata is
+left intact; upload failures still fail the job. The planner checks the **entire catalog** against
 254 patch jobs, reserving two jobs for the scheduled checker and planner.
 GitHub's documented matrix limit is [256 jobs](https://docs.github.com/en/actions/reference/limits).
 
@@ -70,6 +76,68 @@ The **Validate patch configuration** workflow checks shell syntax, catalog field
 manual choices, build script paths and the maximum matrix size without
 patching APKs or calling release APIs. Full builds still depend on the external
 patch bundles, tools and stock APK sources.
+
+Anddea Stable and Beta use the same channel-aware release resolver as the
+scheduler, which checks every published architecture for both apps. The
+bundle format determines which CLI is installed. For Anddea, the Reseam bundle uses `youtube-rve-anddea-reseam` and
+`youtube-music-rve-anddea-reseam` selections and `src/options/anddea-reseam.json`.
+These follow the bundle defaults, including its branding patch. The original
+selection keys and `anddea.json` remain available for the MPP format. Reseam
+options, when present as `<provider>-reseam.json`, take precedence over the
+shared provider options without changing APK filenames.
+
+17TRACK's exact-version Aptoide fallback compares the verified signing identity
+of every downloaded APK with the original APKMirror base APK. For rotated keys,
+both V3.0 and V3.1 certificates and their SDK ranges must match; a source stamp
+alone is not a signing identity. If verification or matching fails, the existing
+same-series APKMirror fallback remains available for strict patching. All
+17TRACK download paths must retain the published Universal ABI coverage;
+verification reports the actual package/version or missing ABI. The Aptoide
+split set is checked for the required native libraries before merging, and the
+merged APK is independently verified again. Each verified
+candidate is patched strictly before advancing, so a failed patch or missing
+output does not prevent trying the remaining candidates or saved fallback.
+
+Adobe Acrobat may have a build suffix in its advertised version that APKMirror
+omits from the release title. Its lookup can use the shortened release title,
+with a full-title retry, but the downloaded APK must match the original version,
+package and ARM64 ABI. TickTick likewise verifies each advertised candidate
+before strict patching rather than treating a nonempty download as sufficient.
+An unsuccessful patch or missing output advances to the next advertised version.
+
+MightyMich tries the selected release's advertised WhatsApp versions newest
+first and falls back only after a download, verification or strict patch failure.
+The stock APK must contain ARM64 libraries, and each attempt must produce a
+nonempty output. No release-specific version exception is needed; all selections
+remain unchanged.
+Network Analyzer retries the full APKMirror lookup for the selected version and
+verifies the resulting package and version before patching. It does not silently
+switch to another app version or publish an APK after a failed download.
+
+Download sessions use the user-agent and cookies returned by the same download
+service; direct downloads without session metadata use wget's default user-agent.
+The download helpers require both successful transfer and archive magic before
+continuing. APKMirror architecture filters match whole tokens (so x86 does
+not match x86_64). Extraction and merging must succeed before a stock APK
+is used; an APK-only fallback cannot satisfy an architecture-specific split
+request. Morphe/Reseam must produce a fresh APK archive before reporting
+success. The APKMirror upload-page search matches numeric version boundaries
+instead of arbitrary substrings. A confirmed missing release URL is not requested
+again during the same lookup, and an already fetched uploads page is reused.
+FlareSolverr starts with a longer challenge budget and increases it on bounded
+retries; the HTTP timeout stays above the challenge budget. Transient service
+errors remain visible in logs, and CloudflareBypass remains the fallback.
+
+Provider warnings about unsupported features, missing localizations, or internal
+patch injections are not fixed by changing the repository's version selection or
+silently excluding patches. Report them to the patch provider with the relevant
+bundle and stock APK version; a successful build does not establish that every
+optional feature works on-device.
+
+Moovit's Google Maps restoration needs a maintainer-provided Maps API key for
+custom key injection. The default configuration does not provide one; the
+provider warns that map tiles may remain blank. Do not commit an API key or
+claim that successful patching verifies map rendering.
 
 ## Update the README download catalog
 

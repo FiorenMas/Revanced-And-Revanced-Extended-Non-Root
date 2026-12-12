@@ -9,13 +9,9 @@ pup="./pup"
 #Setup APKEditor for install combine split apks
 wget -q -O ./APKEditor.jar https://github.com/REAndroid/APKEditor/releases/download/V1.4.9/APKEditor-1.4.9.jar
 APKEditor="./APKEditor.jar"
-#Seed user_agent; replaced at runtime by the UA of whichever CF bypass service answered
-user_agent=$(wget -qO- --timeout=15 --tries=1 https://www.whatismybrowser.com/guides/the-latest-user-agent/firefox | tr '\n' ' ' | sed 's#</tr>#\n#g' | grep 'Firefox (Standard)' | sed -n 's/.*<span class="code">\([^<]*Android[^<]*\)<\/span>.*/\1/p') \
-|| user_agent=
-[ -z "$user_agent" ] && {
-  user_agent='Mozilla/5.0 (Android 16; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0'
-  echo "[-] Can't found lastest user-agent"
-}
+# Use the user-agent returned with the download session, not a separately
+# scraped browser version. Direct downloads can use wget's own default.
+user_agent=""
 
 #################################################
 
@@ -115,7 +111,7 @@ dl_gh() {
     fi
 
     if [[ "$tag" == "prerelease" ]]; then
-      prerelease_tag=$(gh api "repos/$owner/$repo/releases?per_page=100" --jq '[.[] | select(.draft == false and .prerelease == true)][0].tag_name') || {
+      prerelease_tag=$(github_release_api "repos/$owner/$repo/releases?per_page=100" --jq '[.[] | select(.draft == false and .prerelease == true)][0].tag_name') || {
         red_log "[-] Cannot resolve the latest prerelease for $owner/$repo"
         exit 1
       }
@@ -156,7 +152,7 @@ dl_gh() {
   fi
 
   if [[ "$tag" == "prerelease" ]]; then
-    release_json=$(wget -qO- "https://api.github.com/repos/$owner/$repo/releases") || {
+    release_json=$(github_release_api "repos/$owner/$repo/releases") || {
       red_log "[-] Cannot retrieve releases for $owner/$repo"
       exit 1
     }
@@ -166,7 +162,7 @@ dl_gh() {
     }
   else
     [[ "$tag" == "latest" ]] && endpoint="latest" || endpoint="tags/$tag"
-    release_json=$(wget -qO- "https://api.github.com/repos/$owner/$repo/releases/$endpoint") || {
+    release_json=$(github_release_api "repos/$owner/$repo/releases/$endpoint") || {
       red_log "[-] Cannot retrieve $owner/$repo release $tag"
       exit 1
     }
@@ -299,12 +295,13 @@ get_patches_key() {
 #################################################
 
 _req() {
-    local cookie_args=()
+    local target=$2 cookie_args=() ua_args=()
+    [[ "$target" == "-" ]] || target="./download/$target"
     [[ -n "$FS_COOKIES" ]] && cookie_args=(--header "Cookie: $FS_COOKIES")
-    if [ "$2" = "-" ]; then
-        wget -nv -O "$2" --header="User-Agent: $user_agent" --header="Content-Type: application/octet-stream" --header="Accept-Language: en-US,en;q=0.9" --header="Connection: keep-alive" --header="Upgrade-Insecure-Requests: 1" --header="Cache-Control: max-age=0" --header="Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8" "${cookie_args[@]}" --keep-session-cookies --timeout=30 "$1" || rm -f "$2"
-    else
-        wget -nv -O "./download/$2" --header="User-Agent: $user_agent" --header="Content-Type: application/octet-stream" --header="Accept-Language: en-US,en;q=0.9" --header="Connection: keep-alive" --header="Upgrade-Insecure-Requests: 1" --header="Cache-Control: max-age=0" --header="Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8" "${cookie_args[@]}" --keep-session-cookies --timeout=30 "$1" || rm -f "./download/$2"
+    [[ -n "$user_agent" ]] && ua_args=(--user-agent="$user_agent")
+    if ! wget -nv -O "$target" "${ua_args[@]}" --header="Content-Type: application/octet-stream" --header="Accept-Language: en-US,en;q=0.9" --header="Connection: keep-alive" --header="Upgrade-Insecure-Requests: 1" --header="Cache-Control: max-age=0" --header="Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8" "${cookie_args[@]}" --keep-session-cookies --timeout=30 "$1"; then
+        [[ "$target" == "-" ]] || rm -f "$target"
+        return 1
     fi
 }
 req() {
@@ -384,62 +381,51 @@ detect_version() {
 }
 
 _fs_get() {
-	local url=$1
-	local max_retries=3
-	local attempt
-	for attempt in $(seq 1 $max_retries); do
-		local response
-		response=$(curl -s -X POST 'http://localhost:8191/v1' \
-			-H 'Content-Type: application/json' \
-			-d "{\"cmd\":\"request.get\",\"url\":\"$url\",\"maxTimeout\":15000}")
-		local status
-		status=$(echo "$response" | jq -r '.status // empty')
-		if [[ "$status" == "ok" ]]; then
-			html=$(echo "$response" | jq -r '.solution.response // empty')
+	local url=$1 max_retries=3 attempt response payload
+	# Give the browser enough time to finish a challenge before the HTTP client
+	# times out. Increase the budget on retries instead of repeating a short one.
+	local challenge_seconds=30 timeout_seconds
+	for attempt in $(seq 1 "$max_retries"); do
+		timeout_seconds=$((challenge_seconds + 15))
+		payload=$(jq -cn --arg url "$url" --argjson timeout "$((challenge_seconds * 1000))" \
+			'{cmd:"request.get", url:$url, maxTimeout:$timeout}') || return 1
+		if response=$(curl -fsS --connect-timeout 5 --max-time "$timeout_seconds" -X POST 'http://localhost:8191/v1' \
+			-H 'Content-Type: application/json' -d "$payload") &&
+			html=$(jq -er 'select(.status == "ok") | .solution.response | select(type == "string" and length > 0)' <<< "$response"); then
+			FS_COOKIES=$(jq -r '[.solution.cookies[]? | .name + "=" + .value] | join("; ")' <<< "$response") || return 1
+			user_agent=$(jq -r '.solution.userAgent // empty' <<< "$response") || return 1
 			export FS_COOKIES
-			FS_COOKIES=$(echo "$response" | jq -r '[.solution.cookies[] | .name + "=" + .value] | join("; ")')
-			local fs_ua
-			fs_ua=$(echo "$response" | jq -r '.solution.userAgent // empty')
-			[[ -n "$fs_ua" ]] && user_agent="$fs_ua"
 			return 0
 		fi
-		yellow_log "[!] FlareSolverr attempt $attempt/$max_retries failed: $url"
-		sleep 5
+		yellow_log "[!] FlareSolverr attempt $attempt/$max_retries failed (challenge budget ${challenge_seconds}s): $url"
+		if [[ "$attempt" != "$max_retries" ]]; then
+			challenge_seconds=$((challenge_seconds + 15))
+			sleep 5
+		fi
 	done
-	red_log "[-] FlareSolverr failed after $max_retries attempts: $url"
 	return 1
 }
 
 _cfb_get() {
-	local url=$1
-	local max_retries=3
-	local attempt
-
-	for attempt in $(seq 1 $max_retries); do
-		local response_file
-		rm -f /tmp/cfb_response_headers.txt
-		response_file=$(mktemp)
-		local http_code
-		http_code=$(curl -s -o "$response_file" -w '%{http_code}' \
-			-D /tmp/cfb_response_headers.txt \
-			-G --data-urlencode "url=$url" \
-			--max-time 120 \
-			"http://localhost:8000/html")
-		if [[ "$http_code" == "200" ]]; then
+	local url=$1 max_retries=3 attempt response_file headers http_code
+	response_file=$(mktemp) || return 1
+	headers=$(mktemp) || { rm -f "$response_file"; return 1; }
+	for attempt in $(seq 1 "$max_retries"); do
+		if http_code=$(curl -sS -o "$response_file" -w '%{http_code}' \
+			-D "$headers" -G --data-urlencode "url=$url" \
+			--connect-timeout 5 --max-time 120 "http://localhost:8000/html") &&
+			[[ "$http_code" == "200" && -s "$response_file" ]]; then
 			html=$(cat "$response_file")
-			if [[ -n "$html" ]]; then
-				export FS_COOKIES
-				FS_COOKIES=$(grep -i '^x-cf-bypasser-cookies:' /tmp/cfb_response_headers.txt 2>/dev/null | cut -d':' -f2- | xargs)
-				local cfb_ua
-				cfb_ua=$(grep -i '^x-cf-bypasser-user-agent:' /tmp/cfb_response_headers.txt 2>/dev/null | cut -d':' -f2- | xargs)
-				[[ -n "$cfb_ua" ]] && user_agent="$cfb_ua"
-				rm -f "$response_file" /tmp/cfb_response_headers.txt
-				return 0
-			fi
-		else
-			yellow_log "[!] CFB attempt $attempt/$max_retries: HTTP $http_code: $url"
+			FS_COOKIES=$(grep -i '^x-cf-bypasser-cookies:' "$headers" | cut -d':' -f2- | tr -d '\r' | sed 's/^[[:space:]]*//')
+			user_agent=$(grep -i '^x-cf-bypasser-user-agent:' "$headers" | cut -d':' -f2- | tr -d '\r' | sed 's/^[[:space:]]*//')
+			export FS_COOKIES
+			rm -f "$response_file" "$headers"
+			return 0
 		fi
+		yellow_log "[!] CFB attempt $attempt/$max_retries: HTTP $http_code: $url"
+		[[ "$attempt" == "$max_retries" ]] || sleep 2
 	done
+	rm -f "$response_file" "$headers"
 	return 1
 }
 
@@ -461,19 +447,33 @@ _is_archive() {
 	[[ "$magic" == "504b0304" || "$magic" == "504b0506" ]]
 }
 
+# Check the ZIP directory as well as the archive header before accepting an APK.
+_is_apk() {
+	local entries
+	_is_archive "$1" && entries=$(unzip -Z1 "$1") && grep -Fxq AndroidManifest.xml <<< "$entries"
+}
+
 # Verify the actual stock APK, not just the version in the download URL.
 verify_stock_apk() {
 	local apk=$1 pkg_name=$2 selected_version=$3
 	shift 3
 	local aapt badging arch
-	[[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || return 1
-	aapt=$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n1)
-	[[ -x "$aapt" && -s "$apk" ]] || return 1
-	badging=$("$aapt" dump badging "$apk") || return 1
-	grep '^package:' <<< "$badging" | grep -Fq "package: name='$pkg_name' " || return 1
-	grep '^package:' <<< "$badging" | grep -Fq " versionName='$selected_version'" || return 1
+	local sdk=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}} package native_code
+	[[ -n "$sdk" && -d "$sdk/build-tools" ]] || { red_log "[-] Android build-tools not found"; return 1; }
+	aapt=$(find "$sdk/build-tools" -type f -executable -name aapt | sort -V | tail -n1)
+	[[ -x "$aapt" && -s "$apk" ]] || { red_log "[-] aapt or input APK missing: $apk"; return 1; }
+	badging=$("$aapt" dump badging "$apk") || { red_log "[-] Cannot inspect $apk"; return 1; }
+	package=$(grep '^package:' <<< "$badging" || true)
+	if [[ "$package" != *"package: name='$pkg_name' "* || "$package" != *" versionName='$selected_version'"* ]]; then
+		red_log "[-] Expected $pkg_name $selected_version in $apk; found: ${package:-no package metadata}"
+		return 1
+	fi
+	native_code=$(grep '^native-code:' <<< "$badging" || true)
 	for arch in "$@"; do
-		[[ -z "$arch" ]] || { grep '^native-code:' <<< "$badging" | grep -Fq "'$arch'" || return 1; }
+		if [[ -n "$arch" && "$native_code" != *"'$arch'"* ]]; then
+			red_log "[-] $apk is missing required ABI $arch; found: ${native_code:-no native-code metadata}"
+			return 1
+		fi
 	done
 	green_log "[+] Verified $pkg_name $selected_version $*"
 }
@@ -561,11 +561,12 @@ _get_apkmirror() {
 	green_log "[+] Downloading $apk_name (type=$pkg_type arch=${arch:-any} dpi=$dpi)"
 
 	# Some APKMirror release slugs omit the build-code suffix.
-	local lookup_version="$version"
+	local lookup_version="${APK_MIRROR_LOOKUP_VERSION:-$version}"
 	if [[ $(jq -r --arg pkg "$pkg_name" '.apkmirror[$pkg].strip_version_suffix // false' "$apps_json") == "true" ]]; then
-		lookup_version="${version%%-*}"
+		lookup_version="${lookup_version%%-*}"
 	fi
-	local version_href=""
+	local version_href="" list_html="" search_uploads=0
+	local -A missing_release_urls=()
 
 	if [[ ${#example_urls[@]} -gt 0 && -n "$version" ]]; then
 		local example_url slug_ver target_ver
@@ -577,9 +578,14 @@ _get_apkmirror() {
 				version_href="${version_href/$slug_ver/$target_ver}"
 			fi
 
+			[[ -n "$version_href" ]] || continue
+			[[ ! ${missing_release_urls[$version_href]+known} ]] || { version_href=""; continue; }
 			echo "$base_url$version_href"
-			if _cf_get "$base_url$version_href" && [[ "$html" != *"Page Not Found"* && "$html" != *"404 Whoops"* ]]; then
-				break
+			if _cf_get "$base_url$version_href"; then
+				if [[ "$html" != *"Page Not Found"* && "$html" != *"404 Whoops"* ]]; then
+					break
+				fi
+				missing_release_urls[$version_href]=1
 			fi
 			version_href=""
 		done
@@ -587,6 +593,7 @@ _get_apkmirror() {
 
 	if [[ -z "$version_href" ]]; then
 		_cf_get "$list_url" || return 1
+		list_html=$html
 
 		version_href=$(echo "$html" | $pup 'h5.appRowTitle a.fontBlack json{}' | \
 			jq -r '.[] | select(.text | test("(?i)beta|alpha") | not) | .href' | head -1)
@@ -608,26 +615,38 @@ _get_apkmirror() {
 			fi
 		fi
 
-		echo "$base_url$version_href"
-
-		_cf_get "$base_url$version_href" || return 1
+		if [[ ${missing_release_urls[$version_href]+known} ]]; then
+			search_uploads=1
+		else
+			echo "$base_url$version_href"
+			_cf_get "$base_url$version_href" || return 1
+		fi
 	fi
 
-	if [[ "$html" == *"Page Not Found"* ]] || [[ "$html" == *"404 Whoops"* ]]; then
+	if [[ "$search_uploads" == 1 || "$html" == *"Page Not Found"* || "$html" == *"404 Whoops"* ]]; then
 		yellow_log "[!] Version page not found, searching uploads pages..."
 		local target_ver_dot="$lookup_version"
-		local near_version_href="" near_version_value=""
+		local near_version_href="" near_version_value="" page_num page_rows
 		version_href=""
 		for page_num in $(seq 1 10); do
 			local page_url="$list_url"
 			if [[ $page_num -gt 1 ]]; then
 				local list_path="${list_url%%\?*}"
-				page_url="${list_path%/}/page/$page_num/?${list_url#*\?}"
+				page_url="${list_path%/}/page/$page_num/"
+				[[ "$list_url" != *\?* ]] || page_url+="?${list_url#*\?}"
 			fi
-			_cf_get "$page_url" || return 1
+			if [[ "$page_num" == 1 && -n "$list_html" ]]; then
+				html=$list_html
+			else
+				_cf_get "$page_url" || return 1
+			fi
+			page_rows=$(echo "$html" | $pup 'h5.appRowTitle a.fontBlack json{}') || return 1
 			if [[ -n "$target_ver_dot" ]]; then
-				version_href=$(echo "$html" | $pup 'h5.appRowTitle a.fontBlack json{}' | \
-					jq -r --arg v "$target_ver_dot" '.[] | select(.text | contains($v)) | .href' | head -1)
+				version_href=$(printf '%s\n' "$page_rows" | \
+					jq -r --arg v "$target_ver_dot" '.[] | select(.text | split($v) | . as $parts |
+						any(range(0; length - 1); . as $i |
+							($parts[$i] | test("[0-9.]$") | not) and
+							($parts[$i + 1] | test("^[0-9.]") | not))) | .href' | head -1)
 				if [[ -z "$version_href" && "$allow_near_version" == "1" ]]; then
 					local release_text release_href release_version
 					while IFS=$'\t' read -r release_text release_href; do
@@ -639,7 +658,7 @@ _get_apkmirror() {
 								near_version_href="$release_href"
 							fi
 						fi
-					done < <(echo "$html" | $pup 'h5.appRowTitle a.fontBlack json{}' | \
+					done < <(printf '%s\n' "$page_rows" | \
 						jq -r '.[] | select(.text | test("(?i)beta|alpha") | not) | [.text, .href] | @tsv')
 				fi
 			else
@@ -682,7 +701,7 @@ _get_apkmirror() {
 	for try_type in "${type_attempts[@]}"; do
 		local filtered_rows
 		filtered_rows=$(echo "$rows" | grep -iP "apkm-badge[^>]*>\s*$try_type\s*<")
-		[[ -n "$arch" ]] && filtered_rows=$(echo "$filtered_rows" | grep -i "$arch")
+		[[ -n "$arch" ]] && filtered_rows=$(echo "$filtered_rows" | grep -iwF -- "$arch")
 		[[ -n "$minver" ]] && filtered_rows=$(echo "$filtered_rows" | grep -i "$minver")
 
 		if [[ -n "$dpi" ]]; then
@@ -767,24 +786,24 @@ _get_apkmirror() {
 
 	local dl_ok=0 attempt
 	for attempt in 1 2 3; do
-		local cookie_args=()
+		local cookie_args=() ua_args=()
 		[[ -n "$FS_COOKIES" ]] && cookie_args=(--header "Cookie: $FS_COOKIES")
-		rm -f "./download/$base_apk"
-		wget -nv -O "./download/$base_apk" \
-			--header="User-Agent: $user_agent" \
+		[[ -n "$user_agent" ]] && ua_args=(--user-agent="$user_agent")
+		rm -f "./download/$base_apk" || return 1
+		if wget -nv -O "./download/$base_apk" \
+			"${ua_args[@]}" \
 			--header="Accept: */*" \
 			--referer="$base_url$dl_btn_href" \
 			"${cookie_args[@]}" \
 			--timeout=120 \
-			"$base_url$final_href"
-
-		if _is_archive "./download/$base_apk"; then
+			"$base_url$final_href" && _is_archive "./download/$base_apk"; then
 			dl_ok=1
 			break
 		fi
 
-		yellow_log "[!] Download attempt $attempt/3 returned invalid content (Cloudflare), refreshing session"
-		rm -f "./download/$base_apk"
+		yellow_log "[!] Download attempt $attempt/3 failed or returned invalid content, refreshing session"
+		rm -f "./download/$base_apk" || return 1
+		[[ "$attempt" != 3 ]] || break
 		_cf_get "$base_url$dl_btn_href" || return 1
 		final_href=$(echo "$html" | $pup 'a#download-link attr{href}' | head -1)
 		[[ -z "$final_href" ]] && \
@@ -804,12 +823,28 @@ _get_apkmirror() {
 	fi
 
 	if [[ "$matched_type" == "BUNDLE" ]]; then
-		if [[ "$pkg_type" == "bundle_extract" && "$type_badge" == "BUNDLE" ]]; then
-			unzip "./download/$base_apk" -d "./download/$(basename "$base_apk" .apkm)" > /dev/null 2>&1
+		if [[ "$pkg_type" == "bundle_extract" ]]; then
+			local extract_dir="./download/$apk_name"
+			rm -rf "$extract_dir" || return 1
+			if ! unzip "./download/$base_apk" -d "$extract_dir" > /dev/null 2>&1 || ! _is_apk "$extract_dir/base.apk"; then
+				red_log "[-] Bundle extraction failed for $apk_name"
+				rm -rf "$extract_dir"
+				return 1
+			fi
 		else
 			green_log "[+] Merge splits apk to standalone apk"
-			java -jar $APKEditor m -i "./download/$apk_name.apkm" -o "./download/$apk_name.apk" > /dev/null 2>&1
+			local merged="./download/$apk_name.apk"
+			rm -f "$merged" || return 1
+			if ! java -jar "$APKEditor" m -i "./download/$base_apk" -o "$merged" || ! _is_apk "$merged"; then
+				red_log "[-] Bundle merge failed for $apk_name"
+				rm -f "$merged"
+				return 1
+			fi
 		fi
+	elif [[ "$pkg_type" == "bundle_extract" ]]; then
+		# Downstream split_editor expects a directory even for a standalone APK.
+		local extract_dir="./download/$apk_name"
+		rm -rf "$extract_dir" && mkdir -p "$extract_dir" && cp "./download/$base_apk" "$extract_dir/base.apk" || return 1
 	fi
 }
 
@@ -872,24 +907,24 @@ get_apkpure() {
 
 	local dl_ok=0 attempt
 	for attempt in 1 2 3; do
-		local cookie_args=()
+		local cookie_args=() ua_args=()
 		[[ -n "$FS_COOKIES" ]] && cookie_args=(--header "Cookie: $FS_COOKIES")
-		rm -f "./download/$base_apk"
-		wget -nv -O "./download/$base_apk" \
-			--header="User-Agent: $user_agent" \
+		[[ -n "$user_agent" ]] && ua_args=(--user-agent="$user_agent")
+		rm -f "./download/$base_apk" || return 1
+		if wget -nv -O "./download/$base_apk" \
+			"${ua_args[@]}" \
 			--header="Accept: */*" \
 			--referer="$dl_page_url" \
 			"${cookie_args[@]}" \
 			--timeout=120 \
-			"$download_url"
-
-		if _is_archive "./download/$base_apk"; then
+			"$download_url" && _is_archive "./download/$base_apk"; then
 			dl_ok=1
 			break
 		fi
 
-		yellow_log "[!] Download attempt $attempt/3 returned invalid content (Cloudflare), refreshing session"
-		rm -f "./download/$base_apk"
+		yellow_log "[!] Download attempt $attempt/3 failed or returned invalid content, refreshing session"
+		rm -f "./download/$base_apk" || return 1
+		[[ "$attempt" != 3 ]] || break
 		_cf_get "$dl_page_url" || return 1
 		download_url=$(echo "$html" | $pup 'a#download_link attr{href}' | head -1)
 		[[ -z "$download_url" ]] && \
@@ -1064,6 +1099,10 @@ reseam_catalog() {
 
 reseam_selection_args() {
 	local options_file="./src/options/$1.json"
+	# A provider may ship distinct options for the Reseam format.
+	if [ -f "./src/options/$1-reseam.json" ]; then
+		options_file="./src/options/$1-reseam.json"
+	fi
 	local catalog="$2"
 	local kind patch rest args="" enables="" name
 	local exclusive=""
@@ -1167,9 +1206,14 @@ reseam_patch() {
 	fi
 
 	args=$(reseam_selection_args "$options_key" "$(reseam_catalog "${bundles[@]}")") || return 1
+	rm -f "$out" || return 1
 	eval "./reseam-linux-x64 patch$bundle_args$trust_args$abi_args$args --output \"$out\" --keystore \"./src/keystore/reseam.p12\" --keystore-password \"reseam\" --leave-out-failed \"./download/$app.apk\""
 	rc=$?
-	return $rc
+	if [[ "$rc" != 0 ]] || ! _is_apk "$out"; then
+		rm -f "$out"
+		red_log "[-] Reseam did not produce an APK archive: $out"
+		return 1
+	fi
 }
 
 morphe_auto_exclude() {
@@ -1257,8 +1301,12 @@ morphe_patch() {
 		auto_args=$(morphe_auto_exclude "$keepPrefix" "${bundles[@]}") || return 1
 	fi
 
-	eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore --force$continue_flag --out="$out" ./download/$app.apk
-	return $?
+	rm -f "$out" || return 1
+	if ! eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore --force$continue_flag --out="$out" ./download/$app.apk || ! _is_apk "$out"; then
+		rm -f "$out"
+		red_log "[-] Morphe did not produce an APK archive: $out"
+		return 1
+	fi
 }
 
 patch_with_mode() {
@@ -1349,33 +1397,49 @@ npatch() {
 #################################################
 
 split_editor() {
-    if [[ -z "$3" || -z "$4" ]]; then
-        green_log "[+] Merge splits apk to standalone apk"
-        java -jar $APKEditor m -i "./download/$1" -o "./download/$1.apk" > /dev/null 2>&1
-        return 0
+    local source_dir="./download/$1" target_dir="./download/$1" target_apk="./download/$1.apk"
+    local file filename basename_no_ext
+    local -a include_files apks
+    if [[ -n "$3" && -n "$4" ]]; then
+        target_dir="./download/$2"
+        target_apk="./download/$2.apk"
+        rm -f "$target_apk" || return 1
+        # A standalone fallback has no split set to filter. Do not publish it
+        # under a more specific architecture name without the requested splits.
+        apks=("$source_dir"/*.apk)
+        if [[ ${#apks[@]} -eq 1 ]]; then
+            red_log "[-] No split set available for $2"
+            return 1
+        fi
+        rm -rf "$target_dir" && mkdir -p "$target_dir" || return 1
+        IFS=' ' read -r -a include_files <<< "$4"
+        for file in "$source_dir"/*.apk; do
+            [[ -f "$file" ]] || continue
+            filename=$(basename "$file")
+            basename_no_ext="${filename%.apk}"
+            if [[ "$filename" == "base.apk" ]] ||
+                [[ "$3" == "include" && " ${include_files[*]} " == *" $basename_no_ext "* ]] ||
+                [[ "$3" == "exclude" && " ${include_files[*]} " != *" $basename_no_ext "* ]]; then
+                cp -f "$file" "$target_dir/" || return 1
+            fi
+        done
     fi
-    IFS=' ' read -r -a include_files <<< "$4"
-    mkdir -p "./download/$2"
-    for file in "./download/$1"/*.apk; do
-        filename=$(basename "$file")
-        basename_no_ext="${filename%.apk}"
-        if [[ "$filename" == "base.apk" ]]; then
-            cp -f "$file" "./download/$2/" > /dev/null 2>&1
-            continue
+    rm -f "$target_apk" || return 1
+    _is_apk "$target_dir/base.apk" || return 1
+    apks=("$target_dir"/*.apk)
+    if [[ ${#apks[@]} -eq 1 ]]; then
+        cp "$target_dir/base.apk" "$target_apk" || return 1
+    else
+        green_log "[+] Merge splits apk to standalone apk"
+        if ! java -jar "$APKEditor" m -i "$target_dir" -o "$target_apk"; then
+            rm -f "$target_apk"
+            return 1
         fi
-        if [[ "$3" == "include" ]]; then
-            if [[ " ${include_files[*]} " =~ " ${basename_no_ext} " ]]; then
-                cp -f "$file" "./download/$2/" > /dev/null 2>&1
-            fi
-        elif [[ "$3" == "exclude" ]]; then
-            if [[ ! " ${include_files[*]} " =~ " ${basename_no_ext} " ]]; then
-                cp -f "$file" "./download/$2/" > /dev/null 2>&1
-            fi
-        fi
-    done
-
-    green_log "[+] Merge splits apk to standalone apk"
-    java -jar $APKEditor m -i ./download/$2 -o ./download/$2.apk > /dev/null 2>&1
+    fi
+    if ! _is_apk "$target_apk"; then
+        rm -f "$target_apk"
+        return 1
+    fi
 }
 
 #################################################

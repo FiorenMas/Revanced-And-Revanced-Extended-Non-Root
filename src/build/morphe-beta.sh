@@ -43,10 +43,10 @@ morphe_dl(){
 	get_patches_key "reddit-morphe"
 	prefer_version="$reddit_experimental_support"
 	get_apk "com.reddit.frontpage" "reddit-beta" "bundle_extract"
-	split_editor "reddit-beta" "reddit"
+	split_editor "reddit-beta" "reddit" || exit 1
 	patch "reddit-beta" "morphe"
 	# Patch Arm64-v8a:
-	split_editor "reddit-beta" "reddit-arm64-v8a-beta" "exclude" "split_config.armeabi_v7a split_config.x86_64 split_config.mdpi split_config.ldpi split_config.hdpi split_config.xhdpi split_config.xxhdpi split_config.tvdpi"
+	split_editor "reddit-beta" "reddit-arm64-v8a-beta" "exclude" "split_config.armeabi_v7a split_config.x86_64 split_config.mdpi split_config.ldpi split_config.hdpi split_config.xhdpi split_config.xxhdpi split_config.tvdpi" || exit 1
 	get_patches_key "reddit-morphe"
 	patch "reddit-arm64-v8a-beta" "morphe"
 }

@@ -16,7 +16,7 @@ while IFS= read -r candidate; do
     if get_apk "$pkg" "$app" "bundle" &&
         verify_stock_apk "./download/$app.apk" "$pkg" "$candidate"; then
         # patch exits on failure; isolate attempts and preserve full patch selection.
-        if (get_patches_key "whatsapp-mightymich" && patch "$app" "mightymich"); then
+        if (export MORPHE_STRICT=1; get_patches_key "whatsapp-mightymich" && patch "$app" "mightymich"); then
             green_log "[+] WhatsApp patched successfully: $candidate"
             exit 0
         fi

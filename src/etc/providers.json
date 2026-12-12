@@ -361,6 +361,14 @@
       "assets": ["googlenews-beta-docbt.apk"]}
   },
   {
+    "choice": "bearinmindcat Gmail", "label": "bearinmindcat Stable",
+    "script": "bearinmindcat.sh",
+    "batch": "stable",
+    "targets": {"": "Gmail"},
+    "check": {"repo": "bearinmindcat/morphe-patches", "mode": "patch-stable",
+      "assets": ["gmail-bearinmindcat.apk"]}
+  },
+  {
     "choice": "rushiranpise", "label": "rushiranpise Stable",
     "script": "rushiranpise.sh",
     "setup": "rushiranpise",
@@ -398,6 +406,14 @@
     "targets": {"": "TickTick"},
     "check": {"repo": "XBadFellaX/BadFella-Patches", "mode": "patch-beta",
       "assets": ["ticktick-arm64-v8a-beta-badfella.apk"]}
+  },
+  {
+    "choice": "rushiforai Flightradar24", "label": "rushiforai Stable",
+    "script": "rushiforai.sh",
+    "batch": "stable",
+    "targets": {"": "Flightradar24"},
+    "check": {"repo": "rushiforai/morphe-patches", "mode": "patch-stable",
+      "assets": ["flightradar24-arm64-v8a-rushiforai.apk"]}
   },
   {
     "choice": "jagjordi", "label": "jagjordi Stable",

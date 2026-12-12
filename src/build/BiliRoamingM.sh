@@ -9,9 +9,9 @@ dl_gh "BiliRoamingM" "sakarie9" "latest"
 # Patch bilibili:
 get_patches_key "bilibili-BiliRoamingM"
 get_apk "com.bilibili.app.in" "bilibili" "bundle_extract"
-split_editor "bilibili" "bilibili"
+split_editor "bilibili" "bilibili" || exit 1
 patch "bilibili" "BiliRoamingM"
 # Patch bilibili Arm64-v8a:
 get_patches_key "bilibili-BiliRoamingM"
-split_editor "bilibili" "bilibili-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64"
+split_editor "bilibili" "bilibili-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64" || exit 1
 patch "bilibili-arm64-v8a" "BiliRoamingM"

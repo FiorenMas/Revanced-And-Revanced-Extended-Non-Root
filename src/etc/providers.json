@@ -3,8 +3,11 @@
     "choice": "Morphe", "label": "Morphe Stable",
     "script": "morphe.sh",
     "targets": {"1": "YouTube", "2": "Reddit", "3": "YouTube Music"},
-    "check": {"repo": "MorpheApp/morphe-patches", "mode": "latest",
-      "assets": ["youtube-morphe.apk"]}
+    "check": {"repo": "MorpheApp/morphe-patches", "mode": "patch-stable",
+      "assets": ["youtube-morphe.apk", "reddit-morphe.apk", "reddit-arm64-v8a-morphe.apk",
+                 "youtube-music-arm64-v8a-morphe.apk", "youtube-arm64-v8a-morphe.apk",
+                 "youtube-armeabi-v7a-morphe.apk", "youtube-x86_64-morphe.apk",
+                 "youtube-x86-morphe.apk"]}
   },
   {
     "choice": "Morphe Beta", "label": "Morphe Beta",
@@ -95,8 +98,12 @@
     "choice": "RVE-anddea-stable", "label": "RVE (Anddea) Stable",
     "script": "Anddea-Revanced-Extended.sh",
     "targets": {"1": "YouTube", "2": "YouTube Music"},
-    "check": {"repo": "anddea/revanced-patches", "mode": "latest",
-      "assets": ["youtube-stable-anddea.apk"]}
+    "check": {"repo": "anddea/revanced-patches", "mode": "patch-stable",
+      "assets": ["youtube-stable-anddea.apk", "youtube-music-stable-arm64-v8a-anddea.apk",
+                 "youtube-music-stable-armeabi-v7a-anddea.apk", "youtube-music-stable-x86_64-anddea.apk",
+                 "youtube-music-stable-x86-anddea.apk", "youtube-stable-arm64-v8a-anddea.apk",
+                 "youtube-stable-armeabi-v7a-anddea.apk", "youtube-stable-x86_64-anddea.apk",
+                 "youtube-stable-x86-anddea.apk"]}
   },
   {
     "choice": "RVE-anddea-beta", "label": "RVE (Anddea) Beta",

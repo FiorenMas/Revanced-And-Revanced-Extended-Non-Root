@@ -27,11 +27,11 @@ Reseam_dl(){
 	# Patch Reddit:
 	get_patches_key "reddit-reseam"
 	get_apk "com.reddit.frontpage" "reddit" "bundle_extract"
-	split_editor "reddit" "reddit"
+	split_editor "reddit" "reddit" || exit 1
 	patch "reddit" "reseam"
 	# Patch Reddit Arm64-v8a:
 	get_patches_key "reddit-reseam"
-	split_editor "reddit" "reddit-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86_64 split_config.mdpi split_config.ldpi split_config.hdpi split_config.xhdpi split_config.xxhdpi split_config.tvdpi"
+	split_editor "reddit" "reddit-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86_64 split_config.mdpi split_config.ldpi split_config.hdpi split_config.xhdpi split_config.xxhdpi split_config.tvdpi" || exit 1
 	patch "reddit-arm64-v8a" "reseam"
 	# Patch Twitter:
 	get_patches_key "twitter-reseam"
@@ -55,11 +55,11 @@ Reseam_dl(){
 	# Patch Twitch:
 	get_patches_key "twitch-reseam"
 	get_apk "tv.twitch.android.app" "twitch" "bundle_extract"
-	split_editor "twitch" "twitch"
+	split_editor "twitch" "twitch" || exit 1
 	patch "twitch" "reseam"
 	# Patch Twitch Arm64-v8a:
 	get_patches_key "twitch-reseam"
-	split_editor "twitch" "twitch-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64"
+	split_editor "twitch" "twitch-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64" || exit 1
 	patch "twitch-arm64-v8a" "reseam"
 	# Patch Discord:
 	get_patches_key "discord-reseam"

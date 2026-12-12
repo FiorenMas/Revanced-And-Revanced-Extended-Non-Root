@@ -2,10 +2,20 @@ name: Releasing APK files
 runs:
   using: "composite"
   steps:
-    - name: Generate release info
+    - name: Publish APKs to shared release
       shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
       run: |
-        echo "
+        shopt -s nullglob
+        apks=(./release/*.apk)
+        if ((${#apks[@]} == 0)); then
+          echo "::error::No APKs to publish"
+          exit 1
+        fi
+        notes=$(mktemp)
+        trap 'rm -f "$notes"' EXIT
+        cat > "$notes" <<'EOF'
         **This repository is not like any other repository. It does not create new releases; it only releases new files.**
         **Forget about scrolling whole release page find files. Just read [Readme.md](../main/README.md#microg-revanced) file and select apps you want download.**
         **Change log** :point_down:
@@ -15,14 +25,23 @@ runs:
         [Revanced Extended anddea](https://github.com/anddea/revanced-patches/releases)
         [Revanced Extended for Android 6 & 7](https://github.com/kitadai31/revanced-patches-android6-7/releases)
         [Revanced Extended For Android 5:](https://github.com/d4n3436/revanced-patches-android5/releases)
-        "> ${{ github.workspace }}-CHANGELOG.txt
-    - name: Release
-      uses: ncipollo/release-action@v1.21.0
-      with:
-        artifacts: |
-          ./release/*.apk
-        name: Revanced & Revanced Extended
-        tag: all
-        bodyFile: ${{ github.workspace }}-CHANGELOG.txt
-        allowUpdates: true
-        artifactErrorsFailBuild: true
+        EOF
+        # Jobs can reach a new fork's shared release at the same time. Create
+        # it only if missing, and recover a create race by looking it up again.
+        if ! gh release view all --repo "$GITHUB_REPOSITORY" --json tagName; then
+          if ! gh release create all --repo "$GITHUB_REPOSITORY" \
+            --title 'Revanced & Revanced Extended' --notes-file "$notes"; then
+            for attempt in 1 2 3 4 5; do
+              if gh release view all --repo "$GITHUB_REPOSITORY" --json tagName; then
+                break
+              fi
+              if [[ "$attempt" == 5 ]]; then
+                echo "::error::Shared release all is unavailable after creation attempt"
+                exit 1
+              fi
+              sleep 2
+            done
+          fi
+        fi
+        # Upload only this job's assets; never recreate the shared release.
+        gh release upload all "${apks[@]}" --repo "$GITHUB_REPOSITORY" --clobber

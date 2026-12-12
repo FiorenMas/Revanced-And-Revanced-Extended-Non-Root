@@ -4,7 +4,7 @@ set -euo pipefail
 source src/etc/patch-release.sh
 
 api_pages() {
-    gh api --paginate "$1" | jq -cs 'add // []'
+    github_release_api --paginate "$1" | jq -cs 'add // []'
 }
 
 # Fetch the shared output release and all its APK timestamps only once.
@@ -64,7 +64,7 @@ while IFS= read -r provider; do
             fi
             ;;
         latest)
-            # Keep the existing legacy Stable release check for Morphe, Anddea and Piko.
+            # Keep the existing legacy Stable release check for Piko.
             date1=$(jq -r 'first(.[] | select(.draft == false and .prerelease == false)
                 | .assets[] | select(.name | test("\\.(jar|rvp|mpp|reseam)$")) | .updated_at) // empty' <<< "$releases")
             ;;

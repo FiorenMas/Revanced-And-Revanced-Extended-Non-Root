@@ -538,21 +538,21 @@ get_apk() {
 
 # Substitute a release version without dropping integer or build-labelled versions.
 _apkmirror_version_href() {
-	local href=$1 selected=$2 slug_ver target_ver
+	local href=${1%/} selected=$2 slug_ver target_ver slug
+	slug=${href##*/}
 	if [[ "$selected" =~ ^[0-9]+$ ]]; then
-		slug_ver=$(grep -oP '[0-9]+(?=-release/)' <<< "$href" | tail -1)
+		slug_ver=$(grep -oP '[0-9]+(?=-release/)' <<< "$slug/" | tail -1)
 		target_ver=$selected
 	elif [[ "$selected" == *" build "* ]]; then
-		slug_ver=$(grep -oP '[0-9]+(-[0-9]+)+-build-[0-9]+' <<< "$href" | tail -1)
+		slug_ver=$(grep -oP '[0-9]+(-[0-9]+)+-build-[0-9]+' <<< "$slug/" | tail -1)
 		target_ver=$(tr '. ' '-' <<< "$selected")
 	else
-		slug_ver=$(grep -oP '\d+(-\d+)+' <<< "$href" | tail -1)
+		slug_ver=$(grep -oP '\d+(-\d+)+' <<< "$slug/" | tail -1)
 		target_ver=$(tr '.' '-' <<< "$selected" | grep -oP '\d+(-\d+)+')
 	fi
-	if [[ -n "$slug_ver" && -n "$target_ver" ]]; then
-		href="${href/$slug_ver/$target_ver}"
-	fi
-	printf '%s\n' "$href"
+	[[ -n "$slug_ver" && -n "$target_ver" ]] || return 1
+	# Replace only in the release slug, never in the publisher or app path.
+	printf '%s/%s%s%s/\n' "${href%/*}" "${slug%"$slug_ver"*}" "$target_ver" "${slug##*"$slug_ver"}"
 }
 
 _get_apkmirror() {
@@ -568,7 +568,10 @@ _get_apkmirror() {
 	list_url=$(jq -r --arg pkg "$pkg_name" '.apkmirror[$pkg].list_url // empty' "$apps_json")
 	while IFS= read -r example_url; do
 		[[ -n "$example_url" ]] && example_urls+=("$example_url")
-	done < <(jq -r --arg pkg "$pkg_name" '.apkmirror[$pkg] | .example_url, .example_url2 // empty' "$apps_json")
+	done < <(jq -r --arg pkg "$pkg_name" '
+		.apkmirror[$pkg] // {} | to_entries[]
+		| select(.key | test("^example_url[0-9]*$")) | .value
+	' "$apps_json")
 
 	if [[ -z "$list_url" ]]; then
 		red_log "[-] Package $pkg_name not found in apps.json"
@@ -602,7 +605,7 @@ _get_apkmirror() {
 	if [[ ${#example_urls[@]} -gt 0 && -n "$version" ]]; then
 		local example_url
 		for example_url in "${example_urls[@]}"; do
-			version_href=$(_apkmirror_version_href "${example_url#$base_url}" "$lookup_version")
+			version_href=$(_apkmirror_version_href "${example_url#$base_url}" "$lookup_version") || continue
 
 			echo "$base_url$version_href"
 			if _cf_get "$base_url$version_href" && [[ "$html" != *"Page Not Found"* && "$html" != *"404 Whoops"* ]]; then
@@ -626,15 +629,17 @@ _get_apkmirror() {
 		fi
 
 		if [[ -n "$version" ]]; then
-			version_href=$(_apkmirror_version_href "$version_href" "$lookup_version")
+			version_href=$(_apkmirror_version_href "$version_href" "$lookup_version") || version_href=""
 		fi
 
-		echo "$base_url$version_href"
-
-		_cf_get "$base_url$version_href" || return 1
+		if [[ -n "$version_href" ]]; then
+			echo "$base_url$version_href"
+			# A missing guessed URL can be returned as an HTTP error instead of a 404 page.
+			_cf_get "$base_url$version_href" || version_href=""
+		fi
 	fi
 
-	if [[ "$html" == *"Page Not Found"* ]] || [[ "$html" == *"404 Whoops"* ]]; then
+	if [[ -z "$version_href" || "$html" == *"Page Not Found"* || "$html" == *"404 Whoops"* ]]; then
 		yellow_log "[!] Version page not found, searching uploads pages..."
 		local target_ver_dot="$lookup_version"
 		local near_version_href="" near_version_value=""
@@ -648,7 +653,11 @@ _get_apkmirror() {
 			_cf_get "$page_url" || return 1
 			if [[ -n "$target_ver_dot" ]]; then
 				version_href=$(echo "$html" | $pup 'h5.appRowTitle a.fontBlack json{}' | \
-					jq -r --arg v "$target_ver_dot" 'first(.[] | select(.text | contains($v)) | .href) // empty')
+					jq -r --arg v "$target_ver_dot" '
+						first(.[] | select(.text | split($v) as $parts |
+							any(range(0; ($parts | length) - 1); . as $i |
+								($parts[$i] | test("[0-9.]$") | not) and
+								($parts[$i + 1] | test("^[0-9.]") | not))) | .href) // empty')
 				if [[ -z "$version_href" && "$allow_near_version" == "1" ]]; then
 					local release_text release_href release_version
 					while IFS=$'\t' read -r release_text release_href; do
@@ -676,7 +685,7 @@ _get_apkmirror() {
 			yellow_log "[!] Exact version $target_ver_dot unavailable; using nearest lower version $version"
 		fi
 		if [[ -z "$version_href" ]]; then
-			red_log "[-] Could not find version on APKMirror"
+			red_log "[-] Could not find APKMirror release for $pkg_name (selected version: ${version:-latest})"
 			return 1
 		fi
 		echo "$base_url$version_href"

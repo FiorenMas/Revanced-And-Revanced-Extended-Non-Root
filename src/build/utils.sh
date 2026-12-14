@@ -485,11 +485,13 @@ verify_stock_apk() {
 }
 
 # Optional seventh argument: apkmirror (default), apkpure or apkpure-first.
+# Optional eighth argument (APKMirror only): pipe-separated numeric version codes.
 # APKPure modes verify a standalone APK against the selected version and architecture.
 get_apk() {
 	local pkg_name=$1 apk_name=$2
 	local pkg_type=${3:-apk} arch=${4:-} dpi=${5:-} minver=${6:-}
 	local source_mode=${7:-apkmirror} allow_near_version=${near_version:-0}
+	local version_codes=${8:-}
 	unset near_version
 
 	detect_version "$pkg_name" || return 1
@@ -499,7 +501,7 @@ get_apk() {
 
 	# Preserve the normal APKMirror selection and extraction behavior.
 	if [[ "$source_mode" == "apkmirror" ]]; then
-		_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" "$allow_near_version"
+		_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" "$allow_near_version" "$version_codes"
 		return $?
 	fi
 
@@ -558,7 +560,7 @@ _apkmirror_version_href() {
 _get_apkmirror() {
 	local pkg_name=$1 apk_name=$2
 	local pkg_type=${3:-apk} arch=${4:-} dpi=${5:-} minver=${6:-}
-	local allow_near_version=${7:-0}
+	local allow_near_version=${7:-0} version_codes=${8:-}
 	local base_url="https://www.apkmirror.com"
 	local html=""
 
@@ -715,6 +717,10 @@ _get_apkmirror() {
 		[[ -n "$variant_version" ]] && filtered_rows=$(grep -F -- "-${variant_version//./-}-" <<< "$filtered_rows")
 		[[ -n "$arch" ]] && filtered_rows=$(echo "$filtered_rows" | grep -i "$arch")
 		[[ -n "$minver" ]] && filtered_rows=$(echo "$filtered_rows" | grep -i "$minver")
+		# Match a complete version code in the variant row, not a partial number.
+		if [[ -n "$version_codes" ]]; then
+			filtered_rows=$(grep -E "(^|[^0-9])($version_codes)([^0-9]|$)" <<< "$filtered_rows")
+		fi
 
 		if [[ -n "$dpi" ]]; then
 			local dpi_filtered
@@ -739,7 +745,7 @@ _get_apkmirror() {
 	if [[ -z "$variant_href" ]]; then
 		local direct_apk_href
 		direct_apk_href=$(echo "$html" | $pup 'a.downloadButton attr{href}' | grep 'forcebaseapk' | head -1)
-		if [[ -n "$direct_apk_href" && -z "$arch" && -z "$dpi" && -z "$minver" && -z "$variant_version" ]]; then
+		if [[ -n "$direct_apk_href" && -z "$arch" && -z "$dpi" && -z "$minver" && -z "$variant_version" && -z "$version_codes" ]]; then
 			matched_type="APK"
 			variant_page_loaded=true
 			[[ "$type_badge" != "APK" ]] && yellow_log "[!] Type fallback: $type_badge -> APK"
@@ -1355,7 +1361,7 @@ morphe_patch() {
 		auto_args=$(morphe_auto_exclude "$keepPrefix" "${bundles[@]}") || return 1
 	fi
 
-	morphe_patch_summary "$out" eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore --force$continue_flag --out="$out" ./download/$app.apk
+	morphe_patch_summary "$out" eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore$continue_flag --out="$out" ./download/$app.apk
 	return $?
 }
 

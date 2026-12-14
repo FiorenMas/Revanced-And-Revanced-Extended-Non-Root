@@ -7,6 +7,5 @@ morphe_requirements "amfakh/fakh-patches"
 #################################################
 # Patch Smart Life (ARM64-v8a + ARMv7a)
 get_patches_key "smart-life-amfakh"
-detect_version "com.tuya.smartlife"
-get_apk "com.tuya.smartlife" "smart-life" "bundle"
+get_apk "com.tuya.smartlife" "smart-life" "bundle" || exit 1
 patch "smart-life" "amfakh"

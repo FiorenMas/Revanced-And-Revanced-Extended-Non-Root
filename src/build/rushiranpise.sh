@@ -20,8 +20,10 @@ rushiranpise_dl(){
 	rushiranpise_dl
 	# Patch Psiphon
 	get_patches_key "psiphon-rushiranpise"
-	version="474"
-	get_apk "com.psiphon3.subscription" "psiphon" "apk"
+	detect_version "com.psiphon3.subscription" || exit 1
+	[[ -n "$version" ]] || { red_log "[-] No compatible Psiphon version in patch bundle"; exit 1; }
+	get_apk "com.psiphon3.subscription" "psiphon" "apk" || exit 1
+	verify_stock_apk ./download/psiphon.apk com.psiphon3.subscription "$version" || exit 1
 	patch "psiphon" "rushiranpise"
 	# Patch Proton VPN
 	get_patches_key "Proton-VPN-rushiranpise"

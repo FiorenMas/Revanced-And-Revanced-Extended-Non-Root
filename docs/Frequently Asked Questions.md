@@ -55,6 +55,8 @@ For the providers with a separate `Beta` option, choose it to build with the new
 
 Single-app providers may share a scheduled runner in small Stable or Beta batches. Only providers with a missing or outdated APK are selected, and their build files remain isolated. Manual choices still build just the selected provider and channel.
 
+For Morphe-based builds, open the workflow run's **Summary** page to see the disabled patches reported during filtering for each APK variant, including the package, version and skip reasons. The summaries appear as jobs complete; builds that fail before reaching the patch CLI cannot report a patch list. Other patch engines do not currently provide this summary.
+
 The scheduled workflow also checks each enabled Beta APK filename. If any variant is missing or older than the selected patch release, the corresponding Beta workflow runs again. Providers that are disabled or use unsupported legacy patch formats are not automatically enabled.
 
 And then go to Readme click download your patched apps!

@@ -1259,6 +1259,73 @@ morphe_auto_exclude() {
 	printf '%s' "$_MORPHE_AUTO_ARGS"
 }
 
+# Report only the disabled patches actually logged by the Morphe filtering phase.
+# Keep reporting optional outside Actions and preserve the patch command's status.
+morphe_patch_summary() {
+	local out="$1" log rc
+	shift
+	if [[ -z "${GITHUB_STEP_SUMMARY:-}" ]]; then
+		"$@"
+		return $?
+	fi
+	if ! log=$(mktemp); then
+		yellow_log "[!] Cannot capture disabled patches for $out"
+		"$@"
+		return $?
+	fi
+
+	# Keep the CLI output visible and capture stderr as well as stdout.
+	if "$@" 2>&1 | tee "$log"; then
+		rc=${PIPESTATUS[0]}
+	else
+		rc=${PIPESTATUS[0]}
+	fi
+
+	if ! awk -v apk="${out##*/}" '
+		function html(s) {
+			gsub(/&/, "\\&amp;", s)
+			gsub(/</, "\\&lt;", s)
+			gsub(/>/, "\\&gt;", s)
+			return s
+		}
+		function flush(complete,    i) {
+			if (app == "") return
+			printf "\n### Disabled patches: %s (%d)\n\n", html(apk), count
+			printf "Package/version: <code>%s</code>\n\n", html(app)
+			if (count) {
+				print "<ul>"
+				for (i = 1; i <= count; i++) print "<li>" html(patches[i]) "</li>"
+				print "</ul>\n"
+			} else if (complete) {
+				print "No disabled patches reported.\n"
+			}
+			if (!complete) print "Filtering did not reach the applying phase; this list may be incomplete.\n"
+			app = ""
+			count = 0
+		}
+		/^INFO: Filtering patches for / {
+			flush(0)
+			app = substr($0, length("INFO: Filtering patches for ") + 1)
+			sub(/\.\.\.[[:space:]]*$/, "", app)
+			seen = 1
+			next
+		}
+		app != "" && /^INFO: Skipping disabled: / {
+			patches[++count] = substr($0, length("INFO: Skipping disabled: ") + 1)
+			next
+		}
+		app != "" && /^INFO: Applying [0-9]+ patches?\.\.\./ { flush(1) }
+		END {
+			flush(0)
+			if (!seen) printf "\n### Disabled patches: %s\n\nNo Morphe filtering output was captured.\n\n", html(apk)
+		}
+	' "$log" >> "$GITHUB_STEP_SUMMARY"; then
+		yellow_log "[!] Cannot write disabled patch summary for $out"
+	fi
+	rm -f "$log" || yellow_log "[!] Cannot remove patch log: $log"
+	return "$rc"
+}
+
 morphe_patch() {
 	local app="$1" options_key="$2" mode="$3" abi="$4"
 	local mpp_args="" mpp_file out="./release/$app$patch_suffix-$options_key.apk"
@@ -1288,7 +1355,7 @@ morphe_patch() {
 		auto_args=$(morphe_auto_exclude "$keepPrefix" "${bundles[@]}") || return 1
 	fi
 
-	eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore --force$continue_flag --out="$out" ./download/$app.apk
+	morphe_patch_summary "$out" eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore --force$continue_flag --out="$out" ./download/$app.apk
 	return $?
 }
 

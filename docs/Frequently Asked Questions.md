@@ -97,7 +97,7 @@ For Trakt, Android Auto and Waze, use [trakt-hyzor](../src/patches/trakt-hyzor),
 
 For CamScanner using Heval Morphe Patches, use [camscanner-heval99](../src/patches/camscanner-heval99). This target currently follows the upstream pre-release channel.
 
-For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). The Truecaller selection includes all optional patches listed by Heval; features supported by Patch settings can then be controlled in-app. Some patches make build-time changes rather than adding runtime switches. See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
+For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, use [truecaller-heval99](../src/patches/truecaller-heval99). Truecaller follows Heval's upstream default patch selection; this repository does not force optional Truecaller patches. Features exposed by Heval as in-app Patch settings can be configured there, while build-time-only patches require a custom selection before rebuilding. See the [patch list](https://github.com/heval99/Heval-Morphe-Patches#-patches-list) for available patches.
 
 For WhatsApp, use [whatsapp-mightymich](../src/patches/whatsapp-mightymich). The default patch selection is provided by [MightyMich](https://github.com/mich111discord/MightyMichs-Patches).
 

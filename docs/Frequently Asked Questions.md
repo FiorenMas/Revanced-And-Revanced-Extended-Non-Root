@@ -23,7 +23,7 @@ Click "I understand my workflows, go ahead and enable them"
 Follow these steps to run the workflow for Manual Patch apps!
 ![](../docs/image/FAQ/patching-app-3.png)
 
-tvQuickActions Pro using 6zev patches is included in the daily `2. Check new patch` workflow and can also be built using `6zev tvQuickActions Pro` in `1. Manual Patch`. The recipe reads the tested version from the selected patch release and discovers the corresponding Pro APK link and build number in the [developer changelog](https://tvdevinfo.com/tvquickactions/changelog/). It verifies the package and version before patching and fails if no unique compatible Pro APK is published; it never falls back to Free.
+tvQuickActions Pro using 6zev patches is included in the scheduled `2. Check new patch` workflow and can also be built using `6zev tvQuickActions Pro` in `1. Manual Patch`. The recipe reads the tested version from the selected patch release and discovers the corresponding Pro APK link and build number in the [developer changelog](https://tvdevinfo.com/tvquickactions/changelog/). It verifies the package and version before patching and fails if no unique compatible Pro APK is published; it never falls back to Free.
 
 For YouTube and YouTube Music using lavinhoque33's ReVanced Extended patches, select `RVX-lavinhoque33` in the `1. Manual Patch` workflow.
 
@@ -56,6 +56,8 @@ For the providers with a separate `Beta` option, choose it to build with the new
 Single-app providers may share a scheduled runner in small Stable or Beta batches. Only providers with a missing or outdated APK are selected, and their build files remain isolated. Manual choices still build just the selected provider and channel.
 
 For Morphe-based builds, open the workflow run's **Summary** page to see the disabled patches reported during filtering for each APK variant, including the package, version and skip reasons. The summaries appear as jobs complete; builds that fail before reaching the patch CLI cannot report a patch list. Other patch engines do not currently provide this summary.
+
+The `2. Check new patch` workflow checks enabled patch sources every six hours (03:03, 09:03, 15:03 and 21:03 UTC). Only providers with missing or outdated APKs are selected. GitHub scheduling delays, ongoing builds and APK availability mean that a new download is not guaranteed within six hours of a patch release.
 
 The scheduled workflow also checks each enabled Beta APK filename. If any variant is missing or older than the selected patch release, the corresponding Beta workflow runs again. Providers that are disabled or use unsupported legacy patch formats are not automatically enabled.
 

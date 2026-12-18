@@ -261,6 +261,9 @@
 		}
 	},
 	"apkpure": {
+		"com.ticktick.task": {
+			"download_url": "https://apkpure.net/ticktick-to-do-list-calendar/com.ticktick.task/download/"
+		},
 		"com.tuya.smartlife": {
 			"download_url": "https://apkpure.net/smart-life-smart-living/com.tuya.smartlife/download/"
 		},

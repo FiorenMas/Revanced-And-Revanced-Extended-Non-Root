@@ -12,14 +12,18 @@ if ! versions=$(list_versions_morphe "com.ticktick.task") || [[ -z "$versions" ]
     exit 1
 fi
 
-# Try supported versions in descending order, without selecting an arbitrary older APK.
-while IFS= read -r version; do
-    rm -f ./download/ticktick-arm64-v8a.{apk,apkm} || exit 1
-    if get_apk "com.ticktick.task" "ticktick-arm64-v8a" "bundle" "arm64-v8a" && [[ -s ./download/ticktick-arm64-v8a.apk ]]; then
+# Try only versions advertised by the selected patch bundle, newest first.
+# The shared APKPure-first mode verifies the downloaded package, version and ABI
+# and tries APKMirror for the same version if APKPure cannot supply it.
+unset prefer_version
+while IFS= read -r candidate; do
+    version=$candidate
+    rm -f ./download/ticktick-arm64-v8a.{apk,apkm,xapk} || exit 1
+    if get_apk "com.ticktick.task" "ticktick-arm64-v8a" "bundle" "arm64-v8a" "" "" "apkpure-first"; then
         patch "ticktick-arm64-v8a" "badfella"
         exit $?
     fi
-    yellow_log "[!] TickTick $version unavailable; trying next compatible version"
+    yellow_log "[!] TickTick $candidate unavailable; trying next compatible version"
 done < <(printf '%s\n' "$versions" | sort -rVu)
 
 red_log "[-] Could not download any compatible TickTick ARM64 APK"

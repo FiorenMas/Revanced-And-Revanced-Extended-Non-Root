@@ -156,18 +156,26 @@ dl_gh() {
   fi
 
   if [[ "$tag" == "prerelease" ]]; then
-    release_json=$(wget -qO- "https://api.github.com/repos/$owner/$repo/releases") || {
-      red_log "[-] Cannot retrieve releases for $owner/$repo"
+    endpoint="releases"
+  elif [[ "$tag" == "latest" ]]; then
+    endpoint="releases/latest"
+  else
+    endpoint="releases/tags/$tag"
+  fi
+  for attempt in 1 2 3; do
+    if release_json=$(gh api "repos/$owner/$repo/$endpoint"); then
+      break
+    fi
+    if [[ "$attempt" -eq 3 ]]; then
+      red_log "[-] Cannot retrieve $owner/$repo release $tag"
       exit 1
-    }
+    fi
+    yellow_log "[!] Retry $attempt/3 retrieving $owner/$repo release $tag"
+    sleep "$attempt"
+  done
+  if [[ "$tag" == "prerelease" ]]; then
     release_json=$(jq -ce '[.[] | select(.draft == false and .prerelease == true)][0] // empty' <<< "$release_json") || {
       red_log "[-] No prerelease found for $owner/$repo"
-      exit 1
-    }
-  else
-    [[ "$tag" == "latest" ]] && endpoint="latest" || endpoint="tags/$tag"
-    release_json=$(wget -qO- "https://api.github.com/repos/$owner/$repo/releases/$endpoint") || {
-      red_log "[-] Cannot retrieve $owner/$repo release $tag"
       exit 1
     }
   fi
@@ -328,6 +336,59 @@ list_versions_morphe() {
 	' <<< "$patch_list"
 }
 
+# Read compatible APK versions from the selected .mpp, not from release notes.
+# The CLI lists how many default-enabled patches support each version for a package.
+# Prefer the version with the most compatible patches; use the newest on a tie.
+# For example, 2.0 (5 patches) ranks ahead of 3.0 (2 patches).
+# Ignore "Any": the downloader needs a specific stock APK version.
+# Output: one candidate per line, version name<TAB>optional version codes (e.g. 123|124).
+# The codes let get_apk distinguish APK variants that share the same version name.
+# Fail if the CLI fails or reports no concrete candidate for the requested package.
+morphe_version_candidates() (
+    set -o pipefail
+    local output
+    output=$(java -jar morphe-desktop-*.jar list-versions --patches *.mpp --filter-package-names "$1") || return 1
+    # Sort by patch count and then version, both descending; drop the count column.
+    awk -v pkg="$1" '
+        { sub(/^INFO:[[:space:]]*/, ""); sub(/^[[:space:]]+/, ""); sub(/[[:space:]]+$/, "") }
+        # Only read the compatibility section for the requested package.
+        /^Package name: / { package_matches = ($3 == pkg); in_versions = 0; next }
+        /^Most common compatible versions:$/ { in_versions = package_matches; next }
+        in_versions && match($0, / \([0-9]+ patch(es)?\)$/) {
+            # Split a row into its version label and trailing patch count.
+            patch_count = substr($0, RSTART + 2) + 0
+            version_name = substr($0, 1, RSTART - 1)
+            version_codes = ""
+            # Remove the optional versionCodes suffix and collect its numeric codes.
+            if (match(version_name, / \[versionCodes: [^]]+\]$/)) {
+                code_map = substr(version_name, RSTART, RLENGTH)
+                version_name = substr(version_name, 1, RSTART - 1)
+                while (match(code_map, /=[0-9]+/)) {
+                    version_codes = version_codes (version_codes == "" ? "" : "|") substr(code_map, RSTART + 1, RLENGTH - 1)
+                    code_map = substr(code_map, RSTART + RLENGTH)
+                }
+            }
+            if (patch_count > 0 && version_name != "" && version_name != "Any") {
+                print patch_count "\t" version_name "\t" version_codes
+                has_candidates = 1
+            }
+        }
+        END { if (!has_candidates) exit 1 }
+    ' <<< "$output" | sort -t $'\t' -k1,1nr -k2,2Vr | cut -f2-
+)
+
+# Select the first ranked candidate for Morphe Beta. Smart Life and TickTick
+# instead iterate over all candidates if the preferred stock APK is unavailable.
+select_morphe_version() {
+    local candidates
+    if ! candidates=$(morphe_version_candidates "$1"); then
+        red_log "[-] No concrete default-compatible versions found for $1"
+        return 1
+    fi
+    unset prefer_version near_version
+    IFS=$'\t' read -r version morphe_version_codes <<< "$candidates"
+}
+
 detect_version_morphe() {
 	if [ -z "$version" ] && [ "$lock_version" != "1" ]; then
 	  local morphe_jar="morphe-desktop-"
@@ -471,22 +532,38 @@ _is_archive() {
 verify_stock_apk() {
 	local apk=$1 pkg_name=$2 selected_version=$3
 	shift 3
-	local aapt badging arch
-	[[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || return 1
+	local aapt badging package native arch
+	local version_codes=${STOCK_VERSION_CODES:-}
+	if [[ -z "${ANDROID_HOME:-}" || ! -d "$ANDROID_HOME/build-tools" ]]; then
+		red_log "[-] Android build-tools unavailable for APK verification"
+		return 1
+	fi
 	aapt=$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n1)
-	[[ -x "$aapt" && -s "$apk" ]] || return 1
+	if [[ ! -x "$aapt" || ! -s "$apk" ]]; then
+		red_log "[-] Missing aapt or APK: $apk"
+		return 1
+	fi
 	badging=$("$aapt" dump badging "$apk") || return 1
-	grep '^package:' <<< "$badging" | grep -Fq "package: name='$pkg_name' " || return 1
-	grep '^package:' <<< "$badging" | grep -Fq " versionName='$selected_version'" || return 1
+	package=$(grep '^package:' <<< "$badging")
+	native=$(grep '^native-code:' <<< "$badging" || true)
+	if ! grep -Fq "package: name='$pkg_name' " <<< "$package" ||
+		! grep -Fq " versionName='$selected_version'" <<< "$package" ||
+		{ [[ -n "$version_codes" ]] && ! grep -Eq " versionCode='($version_codes)'" <<< "$package"; }; then
+		red_log "[-] Expected $pkg_name $selected_version (version codes: ${version_codes:-any}); got ${package:-no package metadata}"
+		return 1
+	fi
 	for arch in "$@"; do
-		[[ -z "$arch" ]] || { grep '^native-code:' <<< "$badging" | grep -Fq "'$arch'" || return 1; }
+		if [[ -n "$arch" ]] && ! grep -Fq "'$arch'" <<< "$native"; then
+			red_log "[-] Expected ABI $arch; got ${native:-no native-code metadata}"
+			return 1
+		fi
 	done
 	green_log "[+] Verified $pkg_name $selected_version $*"
 }
 
 # Optional seventh argument: apkmirror (default), apkpure or apkpure-first.
-# Optional eighth argument (APKMirror only): pipe-separated numeric version codes.
-# APKPure modes verify a standalone APK against the selected version and architecture.
+# Optional eighth argument: pipe-separated numeric version codes.
+# APKPure modes verify a standalone APK against the selected version, codes and architecture.
 get_apk() {
 	local pkg_name=$1 apk_name=$2
 	local pkg_type=${3:-apk} arch=${4:-} dpi=${5:-} minver=${6:-}
@@ -525,11 +602,11 @@ get_apk() {
 			get_apkpure "$pkg_name" "$apk_name" "$pkg_type" "$selected_version" || continue
 		else
 			yellow_log "[!] APKPure failed, trying APKMirror for the same version"
-			_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" 0 || continue
+			_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" 0 "$version_codes" || continue
 		fi
 
-		# Verify the merged/downloaded APK against the same selected version and architecture.
-		if verify_stock_apk "$apk" "$pkg_name" "$selected_version" "$arch"; then
+		# Verify the merged/downloaded APK against the selected version, codes and architecture.
+		if STOCK_VERSION_CODES="$version_codes" verify_stock_apk "$apk" "$pkg_name" "$selected_version" "$arch"; then
 			return 0
 		fi
 		red_log "[-] Expected $pkg_name version $selected_version ${arch:-} in $apk_name.apk from $source"
@@ -1266,28 +1343,30 @@ morphe_auto_exclude() {
 }
 
 # Report only the disabled patches actually logged by the Morphe filtering phase.
-# Keep reporting optional outside Actions and preserve the patch command's status.
+# Reject zero-patch outputs even outside Actions; keep step-summary reporting optional.
 morphe_patch_summary() {
 	local out="$1" log rc
+	local -a statuses
 	shift
-	if [[ -z "${GITHUB_STEP_SUMMARY:-}" ]]; then
-		"$@"
-		return $?
-	fi
 	if ! log=$(mktemp); then
-		yellow_log "[!] Cannot capture disabled patches for $out"
-		"$@"
-		return $?
+		red_log "[-] Cannot capture patch output for $out"
+		return 1
 	fi
 
 	# Keep the CLI output visible and capture stderr as well as stdout.
 	if "$@" 2>&1 | tee "$log"; then
-		rc=${PIPESTATUS[0]}
+		statuses=("${PIPESTATUS[@]}")
 	else
-		rc=${PIPESTATUS[0]}
+		statuses=("${PIPESTATUS[@]}")
+	fi
+	rc=${statuses[0]}
+	if [[ ${statuses[1]} -ne 0 ]] || grep -Eq '^INFO: Applying 0 patch(es)?\.\.\.[[:space:]]*$' "$log"; then
+		red_log "[-] Refusing $out: zero patches applied or patch log capture failed"
+		rm -f "$out"
+		rc=1
 	fi
 
-	if ! awk -v apk="${out##*/}" '
+	if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]] && ! awk -v apk="${out##*/}" '
 		function html(s) {
 			gsub(/&/, "\\&amp;", s)
 			gsub(/</, "\\&lt;", s)
@@ -1320,7 +1399,7 @@ morphe_patch_summary() {
 			patches[++count] = substr($0, length("INFO: Skipping disabled: ") + 1)
 			next
 		}
-		app != "" && /^INFO: Applying [0-9]+ patches?\.\.\./ { flush(1) }
+		app != "" && /^INFO: Applying [0-9]+ patch(es)?\.\.\./ { flush(1) }
 		END {
 			flush(0)
 			if (!seen) printf "\n### Disabled patches: %s\n\nNo Morphe filtering output was captured.\n\n", html(apk)

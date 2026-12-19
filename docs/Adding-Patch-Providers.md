@@ -83,6 +83,22 @@ manual choices, build script paths and the maximum matrix size without
 patching APKs or calling release APIs. Full builds still depend on the external
 patch bundles, tools and stock APK sources.
 
+## TickTick stock input (BadFella)
+
+For a selected patch bundle that advertises TickTick 8.3.2.0, the recipe can
+use the ARM64-only XAPK verified by the [patch provider](https://github.com/XBadFellaX/BadFella-Patches/issues/22#issuecomment-7873755172).
+Obtain it using the Download button on the [PureApps page](https://ticktickto-do-list.en.pureapps.com/android/download/).
+Set the optional repository Actions secret `TICKTICK_STOCK_XAPK_URL` to a
+runner-accessible HTTPS URL delivering that exact archive (not the HTML page).
+Browser-generated URLs can expire; refresh the secret as needed. The recipe
+checks the pinned SHA-256 before merging. If unavailable, it tries the pinned
+[Uptodown archive](https://ticktick.en.uptodown.com/android/download/1253779612)
+when its public download token is available, then the existing APKPure/APKMirror
+sources. The 8.3.2.0 output must also have build code 8320 and the ARM64
+`libmmkv.so`. Other versions continue to use the existing source selection.
+Neither the secret nor a third-party page changes the selected bundle's
+compatibility declarations.
+
 ## Update the README download catalog
 
 Keep each app in its own `<details>` panel, with an explicit anchor in its visible

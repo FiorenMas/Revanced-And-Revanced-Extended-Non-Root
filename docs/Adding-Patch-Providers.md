@@ -42,6 +42,16 @@ flowchart TD
 5. Update download links and relevant FAQ entries. Stable and Beta APK naming
    conventions are intentionally preserved, including older filename layouts.
 
+TickTick is an exception to the normal APKMirror path: its recipe tries APKPure,
+then PureApps and Uptodown public download pages for the selected version, and
+finally APKMirror. The browser dependency is installed only when the alternative
+sources are needed. The alternative archives must have the known TickTick
+publisher certificate on every split before merging; all sources must produce
+an ARM64 APK with the selected package/version, matching build code when known,
+and `lib/arm64-v8a/libmmkv.so`. No per-release URL or download secret is needed.
+If none of the sources supplies a compatible archive, the target fails rather
+than using a different or incomplete APK.
+
 ## Add or change a patch source
 
 Add or edit its catalog entries and build script(s). A `check` entry contains the

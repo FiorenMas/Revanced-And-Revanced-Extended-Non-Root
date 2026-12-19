@@ -471,15 +471,52 @@ _is_archive() {
 verify_stock_apk() {
 	local apk=$1 pkg_name=$2 selected_version=$3
 	shift 3
-	local aapt badging arch
-	[[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || return 1
-	aapt=$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n1)
-	[[ -x "$aapt" && -s "$apk" ]] || return 1
-	badging=$("$aapt" dump badging "$apk") || return 1
-	grep '^package:' <<< "$badging" | grep -Fq "package: name='$pkg_name' " || return 1
-	grep '^package:' <<< "$badging" | grep -Fq " versionName='$selected_version'" || return 1
+	local tool aapt badging package_line="" arch entries=""
+	local expected_name="$selected_version" expected_code=""
+	if [[ "$selected_version" =~ ^(.+)\ build\ ([0-9]+)$ ]]; then
+		expected_name=${BASH_REMATCH[1]}
+		expected_code=${BASH_REMATCH[2]}
+	fi
+	if [[ ! -s "$apk" ]]; then
+		red_log "[-] Stock APK missing or empty: $apk"
+		return 1
+	fi
+	if [[ -z "${ANDROID_HOME:-}" || ! -d "$ANDROID_HOME/build-tools" ]]; then
+		red_log "[-] Android SDK build-tools not found"
+		return 1
+	fi
+	# Try the newer manifest reader if aapt cannot read the merged APK.
+	for tool in aapt aapt2; do
+		aapt=$(find "$ANDROID_HOME/build-tools" -type f -name "$tool" | sort -V | tail -n1)
+		[[ -x "$aapt" ]] || continue
+		if badging=$("$aapt" dump badging "$apk") && package_line=$(grep -m1 '^package:' <<< "$badging"); then
+			break
+		fi
+		package_line=""
+		yellow_log "[!] $tool could not read package metadata from $apk"
+	done
+	if [[ -z "$package_line" ]]; then
+		red_log "[-] No readable package metadata in $apk"
+		return 1
+	fi
+	if ! grep -Fq "package: name='$pkg_name' " <<< "$package_line" ||
+	   ! grep -Fq " versionName='$expected_name'" <<< "$package_line" ||
+	   { [[ -n "$expected_code" ]] && ! grep -Fq " versionCode='$expected_code'" <<< "$package_line"; }; then
+		red_log "[-] Expected $pkg_name $selected_version; found: $package_line"
+		return 1
+	fi
+	# Inspect the merged archive itself: an ABI label is not proof that the
+	# required native-library split survived merging.
 	for arch in "$@"; do
-		[[ -z "$arch" ]] || { grep '^native-code:' <<< "$badging" | grep -Fq "'$arch'" || return 1; }
+		[[ -n "$arch" ]] || continue
+		if [[ -z "$entries" ]] && ! entries=$(unzip -Z1 "$apk"); then
+			red_log "[-] Cannot list native libraries in $apk"
+			return 1
+		fi
+		if ! awk -F/ -v abi="$arch" '$1 == "lib" && $2 == abi && NF == 3 && $3 ~ /.+[.]so$/ { found = 1 } END { exit !found }' <<< "$entries"; then
+			red_log "[-] Missing native libraries for $arch in $apk"
+			return 1
+		fi
 	done
 	green_log "[+] Verified $pkg_name $selected_version $*"
 }
@@ -881,7 +918,7 @@ get_apkpure() {
 
 	local dl_page_url
 	if [[ -n "$version" ]]; then
-		dl_page_url="${base_download_url%/}/$version"
+		dl_page_url="${base_download_url%/}/${version%% build *}"
 	else
 		dl_page_url="$base_download_url"
 	fi
@@ -912,20 +949,18 @@ get_apkpure() {
 		local cookie_args=()
 		[[ -n "$FS_COOKIES" ]] && cookie_args=(--header "Cookie: $FS_COOKIES")
 		rm -f "./download/$base_apk"
-		wget -nv -O "./download/$base_apk" \
+		if wget -nv -O "./download/$base_apk" \
 			--header="User-Agent: $user_agent" \
 			--header="Accept: */*" \
 			--referer="$dl_page_url" \
 			"${cookie_args[@]}" \
 			--timeout=120 \
-			"$download_url"
-
-		if _is_archive "./download/$base_apk"; then
+			"$download_url" && _is_archive "./download/$base_apk"; then
 			dl_ok=1
 			break
 		fi
 
-		yellow_log "[!] Download attempt $attempt/3 returned invalid content (Cloudflare), refreshing session"
+		yellow_log "[!] Download attempt $attempt/3 failed or returned invalid content, refreshing session"
 		rm -f "./download/$base_apk"
 		_cf_get "$dl_page_url" || return 1
 		download_url=$(echo "$html" | $pup 'a#download_link attr{href}' | head -1)
@@ -946,7 +981,7 @@ get_apkpure() {
 	if [[ "$pkg_type" == "bundle" ]]; then
 		if unzip -l "./download/$base_apk" 2>/dev/null | grep -q '\.apk$'; then
 			green_log "[+] Merge splits apk to standalone apk"
-			if ! java -jar $APKEditor m -i "./download/$apk_name.xapk" -o "./download/$apk_name.apk" > /dev/null 2>&1; then
+			if ! java -jar $APKEditor m -i "./download/$apk_name.xapk" -o "./download/$apk_name.apk"; then
 				red_log "[-] Failed to merge $apk_name.xapk to standalone apk"
 				return 1
 			fi

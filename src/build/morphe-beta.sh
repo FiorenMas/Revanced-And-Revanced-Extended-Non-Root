@@ -10,8 +10,8 @@ morphe_dl(){
 	morphe_dl
 	# Patch YouTube:
 	get_patches_key "youtube-morphe"
-	prefer_version="$youtube_experimental_support"
-	get_apk "com.google.android.youtube" "youtube-beta" "bundle"
+	select_morphe_version "com.google.android.youtube" || exit 1
+	get_apk "com.google.android.youtube" "youtube-beta" "bundle" "" "" "" "apkmirror" "$morphe_version_codes" || exit 1
 	patch "youtube-beta" "morphe"
 	# Remove unused architectures
 	for i in {0..3}; do
@@ -20,7 +20,6 @@ morphe_dl(){
 	done
 	# Patch Youtube Arm64-v8a
 	#get_patches_key "youtube-morphe"
-	#prefer_version="$youtube_experimental_support"
 	#get_apk "com.google.android.youtube" "youtube-beta" "bundle_extract"
 	#split_editor "youtube-beta" "youtube-beta-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64"
 	#patch "youtube-beta-arm64-v8a" "morphe"
@@ -41,8 +40,8 @@ morphe_dl(){
 	morphe_dl
 	# Patch Reddit:
 	get_patches_key "reddit-morphe"
-	prefer_version="$reddit_experimental_support"
-	get_apk "com.reddit.frontpage" "reddit-beta" "bundle_extract"
+	select_morphe_version "com.reddit.frontpage" || exit 1
+	get_apk "com.reddit.frontpage" "reddit-beta" "bundle_extract" "" "" "" "apkmirror" "$morphe_version_codes" || exit 1
 	split_editor "reddit-beta" "reddit"
 	patch "reddit-beta" "morphe"
 	# Patch Arm64-v8a:
@@ -55,9 +54,8 @@ morphe_dl(){
 	# Patch YouTube Music:
 	# Arm64-v8a
 	get_patches_key "youtube-music-morphe"
-	#prefer_version="9.18.50"
-	prefer_version="$youtube_music_experimental_support"
-	get_apk "com.google.android.apps.youtube.music" "youtube-music-beta-arm64-v8a" "apk" "arm64-v8a"
+	select_morphe_version "com.google.android.apps.youtube.music" || exit 1
+	get_apk "com.google.android.apps.youtube.music" "youtube-music-beta-arm64-v8a" "apk" "arm64-v8a" "" "" "apkmirror" "$morphe_version_codes" || exit 1
 	patch "youtube-music-beta-arm64-v8a" "morphe"
 }
 case "$1" in

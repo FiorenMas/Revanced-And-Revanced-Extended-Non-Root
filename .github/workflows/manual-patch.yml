@@ -92,6 +92,8 @@ on:
     secrets:
       TDL_BACKUP:
         required: false
+      TICKTICK_STOCK_XAPK:
+        required: false
 jobs:
   plan:
     name: Plan patch jobs
@@ -138,6 +140,7 @@ jobs:
         if: steps.check-gh.outputs.internet_error == '0'
         env:
           PATCH_TARGETS: ${{ toJSON(matrix.targets) }}
+          TICKTICK_STOCK_XAPK: ${{ (contains(toJSON(matrix.targets), '"badfella.sh"') || contains(toJSON(matrix.targets), '"badfella-beta.sh"')) && secrets.TICKTICK_STOCK_XAPK || '' }}
           TDL_BACKUP: ${{ matrix.setup == 'piko' && secrets.TDL_BACKUP || '' }}
           youtube_experimental_support: ${{ steps.experimental-check.outputs.youtube_experimental_support }}
           youtube_music_experimental_support: ${{ steps.experimental-check.outputs.youtube_music_experimental_support }}

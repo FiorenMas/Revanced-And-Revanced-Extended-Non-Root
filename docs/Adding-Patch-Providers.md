@@ -83,6 +83,26 @@ manual choices, build script paths and the maximum matrix size without
 patching APKs or calling release APIs. Full builds still depend on the external
 patch bundles, tools and stock APK sources.
 
+## TickTick stock input (BadFella)
+
+The selected Morphe bundle determines the compatible TickTick versions. Where
+available, `patches-list.json` from that same release supplies ARM64 build
+codes. If APKPure cannot deliver an appropriate stock bundle, the maintainer
+can configure the optional Actions secret `TICKTICK_STOCK_XAPK` as a JSON object:
+
+```json
+{"version":"<stock versionName>","url":"https://<direct XAPK download>","sha256":"<verified archive SHA-256>"}
+```
+
+Use an authorized, runner-accessible HTTPS file URL (not a download page) and
+an independently verified digest. The override is preferred only for its exact
+advertised version; its digest is checked before merging, and the resulting APK
+must match the package, version, ARM64 ABI and any available build codes.
+Expired, invalid or mismatched overrides fall back to APKPure and APKMirror.
+Refresh the secret for new stock versions without editing the recipe. If the
+release metadata does not expose build codes, the bundle's version and the
+existing package/ABI checks still apply.
+
 ## Update the README download catalog
 
 Keep each app in its own `<details>` panel, with an explicit anchor in its visible

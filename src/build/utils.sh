@@ -2,12 +2,28 @@
 
 mkdir ./release ./download
 
+# Resolve exactly one matching asset from the latest stable tool release.
+# Keep the local filenames and Linux runner architecture unchanged.
+download_tool() {
+    local repo=$1 pattern=$2 output=$3 release url token=${GH_TOKEN:-${GITHUB_TOKEN:-}}
+    local headers=()
+    [[ -n "$token" ]] && headers=(-H "Authorization: Bearer $token")
+    release=$(curl -fsSL --retry 3 --max-time 60 "${headers[@]}" "https://api.github.com/repos/$repo/releases/latest") || return 1
+    url=$(jq -er --arg pattern "$pattern" '
+        [.assets[] | select(.name | test($pattern)) | .browser_download_url]
+        | select(length == 1) | .[0]
+    ' <<< "$release") || return 1
+    wget -nv --timeout=60 --tries=3 -O "$output" "$url" || return 1
+    unzip -tq "$output" || return 1
+}
+
 #Setup pup for download apk files
-wget -q -O ./pup.zip https://github.com/ericchiang/pup/releases/download/v0.4.0/pup_v0.4.0_linux_amd64.zip
-unzip "./pup.zip" -d "./" > /dev/null 2>&1
+download_tool "ericchiang/pup" '^pup_.*_linux_amd64[.]zip$' ./pup.zip || exit 1
+unzip -o "./pup.zip" -d "./" || exit 1
 pup="./pup"
+[[ -x "$pup" ]] || exit 1
 #Setup APKEditor for install combine split apks
-wget -q -O ./APKEditor.jar https://github.com/REAndroid/APKEditor/releases/download/V1.4.9/APKEditor-1.4.9.jar
+download_tool "REAndroid/APKEditor" '^APKEditor-[0-9]+([.][0-9]+)*[.]jar$' ./APKEditor.jar || exit 1
 APKEditor="./APKEditor.jar"
 #Seed user_agent; replaced at runtime by the UA of whichever CF bypass service answered
 user_agent=$(wget -qO- --timeout=15 --tries=1 https://www.whatismybrowser.com/guides/the-latest-user-agent/firefox | tr '\n' ' ' | sed 's#</tr>#\n#g' | grep 'Firefox (Standard)' | sed -n 's/.*<span class="code">\([^<]*Android[^<]*\)<\/span>.*/\1/p') \

@@ -58,6 +58,18 @@ sources with a warning. The manual workflow's static `org` choice list must matc
 all catalog `choice` values, and does not need to change when adding an app to
 an existing choice.
 
+The `2. Check new patch` workflow polls enabled sources every six hours
+(at 03:03, 09:03, 15:03 and 21:03 UTC). It also accepts an optional
+`repository_dispatch` event of type `patch-release` from an authorized external
+release notifier; the notifier must be configured separately and should only send
+notifications for actual patch releases. Every trigger runs the same catalog
+checks, without trusting event payloads to select builds.
+Automatic checks and their builds are serialized; newer pending checks can
+replace older pending checks, but a running build is not cancelled.
+GitHub scheduling, runner queues, patch compatibility and APK availability
+can delay publication beyond the scheduled interval. Missing or outdated APKs are
+retried on subsequent checks, including after unsuccessful builds.
+
 The scheduler fetches paginated source releases once per repository and the
 shared `all` release's assets once per run. The planner retains the original
 Stable/Beta batching: compatible single-app targets in groups of up to three;

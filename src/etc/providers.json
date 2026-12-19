@@ -9,7 +9,6 @@
   {
     "choice": "Morphe Beta", "label": "Morphe Beta",
     "script": "morphe-beta.sh",
-    "setup": "experimental",
     "targets": {"1": "YouTube", "2": "Reddit", "3": "YouTube Music"},
     "check": {"repo": "MorpheApp/morphe-patches", "mode": "patch-beta",
       "assets": ["youtube-beta-morphe.apk", "reddit-beta-morphe.apk", "reddit-arm64-v8a-beta-morphe.apk",

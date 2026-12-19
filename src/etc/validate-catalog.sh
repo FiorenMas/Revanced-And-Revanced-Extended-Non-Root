@@ -7,7 +7,7 @@ jq -e 'type == "array" and length > 0 and all(.[];
     (.label | type == "string" and length > 0) and
     (.script | test("^[A-Za-z0-9_-]+\\.sh$")) and
     (.targets | type == "object" and length > 0 and all(.[]; type == "string" and length > 0)) and
-    ((.setup // "") as $setup | ["", "experimental", "piko", "rushiranpise"] | index($setup) != null) and
+    ((.setup // "") as $setup | ["", "piko", "rushiranpise"] | index($setup) != null) and
     (.check == null or (
         ((.check.repo | test("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")) or
          (.check.mode == "patch-stable" and

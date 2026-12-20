@@ -1373,7 +1373,7 @@ morphe_patch() (
 	stage=$(mktemp -d ./download/morphe-patch.XXXXXX) || return 1
 	trap 'rm -rf "$stage"' EXIT
 	staged_out="$stage/${out##*/}"
-	morphe_patch_summary "$staged_out" eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore$continue_flag --out="$staged_out" ./download/$app.apk || return $?
+	morphe_patch_summary "$staged_out" eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore --force$continue_flag --out="$staged_out" ./download/$app.apk || return $?
 	if [[ ! -s "$staged_out" ]]; then
 		red_log "[-] Morphe did not produce ${out##*/}"
 		return 1

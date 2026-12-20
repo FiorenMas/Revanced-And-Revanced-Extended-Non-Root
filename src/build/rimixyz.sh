@@ -11,8 +11,8 @@ if ! versions=$(list_versions_morphe "yqtrack.app") || [[ -z "$versions" ]]; the
     exit 1
 fi
 
-# Print the signing certificate digest of an APK, or of the base APK inside an
-# APKM bundle (a merged APK is re-signed and no longer carries the original).
+# Print the sorted publisher certificate digests of an APK, or of the base APK
+# inside an APKM bundle (a merged APK no longer carries the original signature).
 apk_signer() {
     local file=$1 dir target apksigner signer
     [[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || return 1
@@ -24,18 +24,18 @@ apk_signer() {
         target=$dir/base.apk
         unzip -p "$file" base.apk > "$target" || { rm -rf "$dir"; return 1; }
     fi
-    signer=$("$apksigner" verify --print-certs "$target" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
+    signer=$(python3 ./src/build/helper/apk_publisher_digest.py "$apksigner" "$target") || { rm -rf "$dir"; return 1; }
     rm -rf "$dir"
     [[ -n "$signer" ]] && printf '%s\n' "$signer"
 }
 
 # Aptoide lists versions which may not have reached APKMirror yet. Accept only
-# the requested package/version signed with the same certificate as the
-# reference APKMirror release (second argument). A subshell keeps temporary
+# the requested package/version signed with the same complete certificate set
+# as the reference APKMirror release (second argument). A subshell keeps temporary
 # files and traps isolated from the shared recipe.
 get_17track_aptoide() (
     local selected_version=$1 reference_signer=$2 api=https://ws75.aptoide.com/api/7/app/get
-    local metadata ids id urls url dir cert signer base_signer apksigner index=0
+    local metadata ids id urls url dir signer base_signer apksigner index=0
     local -a request=(curl --fail --silent --show-error --location --retry 2 --connect-timeout 15 --max-time 120 --proto '=https' --proto-redir '=https')
     [[ -n "${ANDROID_HOME:-}" && -d "$ANDROID_HOME/build-tools" ]] || { yellow_log "[!] Aptoide: Android build-tools not found"; return 1; }
     apksigner=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n1)
@@ -64,8 +64,7 @@ get_17track_aptoide() (
         while IFS= read -r url; do
             # The first URL is the base APK; subsequent URLs are its splits.
             "${request[@]}" -o "$dir/$index.apk" "$url" || { yellow_log "[!] Aptoide: download failed for build $id"; break; }
-            cert=$("$apksigner" verify --print-certs "$dir/$index.apk") || break
-            signer=$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' <<< "$cert")
+            signer=$(python3 ./src/build/helper/apk_publisher_digest.py "$apksigner" "$dir/$index.apk") || break
             [[ "$signer" == "$reference_signer" ]] || { yellow_log "[!] Aptoide: build $id is signed with ${signer:-no certificate}, expected $reference_signer"; break; }
             if [[ $index -eq 0 ]]; then
                 base_signer=$signer
@@ -94,7 +93,7 @@ get_17track_aptoide() (
 # Try the advertised versions, newest first. APKMirror returns the exact version
 # or, when it is missing, the nearest older release (one upload scan per version).
 # Such an older release is used only as a signing reference within the same major.minor
-# series as the newest advertised version; its signing certificate is the
+# series as the newest advertised version; its signing certificate set is the
 # reference an exact-version Aptoide build must match. Never patch an older
 # version unless it is itself advertised by the bundle.
 downloaded=false

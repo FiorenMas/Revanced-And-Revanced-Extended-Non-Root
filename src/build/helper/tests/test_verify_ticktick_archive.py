@@ -11,6 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from verify_ticktick_archive import CERTIFICATE, main, verify_certificate
+from apk_publisher_digest import publisher_digest, publisher_digests
 
 OTHER = "a" * 64
 
@@ -49,6 +50,39 @@ class CertificateTests(unittest.TestCase):
             with self.subTest(output=output), self.assertRaises(ValueError):
                 verify_certificate(output)
 
+    def test_sdk_37_qualified_signer_from_ci(self):
+        digest = "990fae0816f004ce277129ce118cac3f078f13db669dc6a117da5a94cf4f265d"
+        label = "V3.1 Signer: (minSdkVersion=33, maxSdkVersion=2147483647)"
+        self.assertEqual(publisher_digest(record(label, digest)), digest)
+        verify_certificate(record(label))
+        with self.assertRaises(ValueError):
+            publisher_digest(record(label, digest) + record(label, digest))
+        with self.assertRaises(ValueError):
+            publisher_digest(record("V3.1 Signer: (minSdkVersion=bad)", digest))
+
+    def test_verified_rotation_requires_complete_certificate_set(self):
+        old = record("V3.0 Signer: (minSdkVersion=28, maxSdkVersion=32)")
+        new = record("V3.1 Signer: (minSdkVersion=33, maxSdkVersion=2147483647)", OTHER)
+        self.assertEqual(publisher_digests(old + new, allow_rotation=True), {CERTIFICATE, OTHER})
+        self.assertEqual(publisher_digests(new + old + record("V2 Signer:"), allow_rotation=True),
+                         {CERTIFICATE, OTHER})
+        self.assertNotEqual(publisher_digests(old, allow_rotation=True),
+                            publisher_digests(old + new, allow_rotation=True))
+        with self.assertRaises(ValueError):
+            verify_certificate(old + new)
+        with self.assertRaises(ValueError):
+            publisher_digests(record("V2 Signer:") + record("V3.0 Signer:", OTHER),
+                              allow_rotation=True)
+        with self.assertRaises(ValueError):
+            publisher_digests("Number of signers: 2\n" + old + new, allow_rotation=True)
+
+    def test_generic_publisher_digest(self):
+        self.assertEqual(publisher_digest(record("V2 Signer:", OTHER) +
+                                          record("V3.0 Signer:", OTHER)), OTHER)
+        with self.assertRaises(ValueError):
+            publisher_digest(record("V2 Signer:") + record("V3.0 Signer:", OTHER))
+        with self.assertRaises(ValueError):
+            publisher_digest(record("Source Stamp Signer", OTHER))
 
     def test_archive_verification_checks_every_split(self):
         with tempfile.TemporaryDirectory() as tmp:

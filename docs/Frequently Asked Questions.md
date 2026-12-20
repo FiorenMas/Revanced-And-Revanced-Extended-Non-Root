@@ -55,7 +55,7 @@ For the providers with a separate `Beta` option, choose it to build with the new
 
 Single-app providers may share a scheduled runner in small Stable or Beta batches. Only providers with a missing or outdated APK are selected, and their build files remain isolated. Manual choices still build just the selected provider and channel.
 
-Morphe builds fail if the CLI selects zero patches or does not report a successful patch application. The APK is kept outside the release directory until the check passes. Morphe Beta still considers experimental support versions reported in the Morphe patch release notes for YouTube, YouTube Music and Reddit alongside the compatible versions detected from the selected bundle. Check the package/version and disabled patch list in the logs before changing patch selections.
+Morphe builds fail if the CLI selects zero patches or does not report a successful patch application. The APK is kept outside the release directory until the check passes. Morphe Beta uses the compatible versions detected from the selected bundle for YouTube and YouTube Music. Reddit also considers experimental support versions reported in the release notes. Check the package/version and disabled patch list in the logs before changing patch selections.
 
 For Morphe-based builds, open the workflow run's **Summary** page to see the disabled patches reported during filtering for each APK variant, including the package, version and skip reasons. The summaries appear as jobs complete; builds that fail before reaching the patch CLI cannot report a patch list. Other patch engines do not currently provide this summary.
 

@@ -22,7 +22,13 @@ case "$1" in
         ;;
     2)
         get_patches_key "instagram-piko"
-        get_apk "com.instagram.android" "$instagram" "bundle" "arm64-v8a" "120-640dpi" "Android 9.0+" || exit 1
+        detect_version "com.instagram.android" || exit 1
+        if [[ "$version" == "456.0.0.53.78" ]]; then
+            # Piko targets this specific ARM64 build of Instagram 456.
+            get_apk "com.instagram.android" "$instagram" "bundle" "arm64-v8a" "" "" "apkmirror" "386214534" || exit 1
+        else
+            get_apk "com.instagram.android" "$instagram" "bundle" "arm64-v8a" "120-640dpi" "Android 9.0+" || exit 1
+        fi
         patch "$instagram" "piko"
         ;;
     *) red_log "[-] Unknown Piko target: $1"; exit 1 ;;

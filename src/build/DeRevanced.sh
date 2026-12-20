@@ -3,7 +3,33 @@
 source ./src/build/utils.sh
 # Download requirements
 derevanced_dl(){
-	morphe_requirements "RookieEnough/De-ReVanced"
+	morphe_requirements "RookieEnough/De-Vanced"
+}
+# Meta publishes multiple APK builds with the same version name. Use the
+# selected release's ARM64 build codes, not the first APKMirror variant.
+derevanced_meta_apk() {
+	local pkg="$1" app="$2" type="$3" minver="$4" metadata="$5"
+	local codes aapt badging
+	detect_version "$pkg" || return 1
+	codes=$(jq -er --arg pkg "$pkg" --arg version "$version" '
+		[.patches[] | select(.default == true) | .compatiblePackages[]?
+		 | select(.packageName == $pkg) | .targets[]?
+		 | select(.version == $version and .isExperimental != true)
+		 | .versionCodes.ARM64_V8A | select(type == "number" and . > 0)]
+		 | unique | map(tostring) | select(length > 0) | join("|")
+	' <<< "$metadata") || {
+		red_log "[-] No compatible ARM64 build code for $pkg $version in $patch_release_tag"
+		return 1
+	}
+	get_apk "$pkg" "$app" "$type" "arm64-v8a" "" "$minver" "apkmirror" "$codes" || return 1
+	# Validate the actual APK (including a merged bundle), not just the listing.
+	aapt=$(find "${ANDROID_HOME:?Android SDK required}/build-tools" -type f -name aapt | sort -V | tail -n1)
+	if [[ ! -x "$aapt" ]] || ! badging=$("$aapt" dump badging "./download/$app.apk") ||
+		! grep -Eq "^package: .*versionCode='($codes)'" <<< "$badging" ||
+		! verify_stock_apk "./download/$app.apk" "$pkg" "$version" arm64-v8a; then
+		red_log "[-] Downloaded $app is not a compatible $patch_release_tag ARM64 build ($codes)"
+		return 1
+	fi
 }
 1() {
 	derevanced_dl
@@ -15,15 +41,19 @@ derevanced_dl(){
 }
 2() {
 	derevanced_dl
+	local metadata
+	metadata=$(gh api -H 'Accept: application/vnd.github.raw+json' \
+		"repos/RookieEnough/De-Vanced/contents/patches-list.json?ref=$patch_release_tag") || exit 1
+	jq -e --arg tag "${patch_release_tag#v}" '.version == $tag and (.patches | type == "array")' <<< "$metadata" || exit 1
 	# Patch Messenger:
 	# Arm64-v8a
 	get_patches_key "messenger-derevanced"
-	get_apk "com.facebook.orca" "messenger-arm64-v8a" "apk" "arm64-v8a" "nodpi" "Android 9.0+" || exit 1
+	derevanced_meta_apk "com.facebook.orca" "messenger-arm64-v8a" "apk" "" "$metadata" || exit 1
 	patch "messenger-arm64-v8a" "derevanced"
 	# Patch Facebook:
 	# Arm64-v8a
 	get_patches_key "facebook-derevanced"
-	get_apk "com.facebook.katana" "facebook-arm64-v8a" "bundle" "arm64-v8a" "nodpi" "Android 11+" || exit 1
+	derevanced_meta_apk "com.facebook.katana" "facebook-arm64-v8a" "bundle" "Android 11+" "$metadata" || exit 1
 	patch "facebook-arm64-v8a" "derevanced"
 }
 3() {
@@ -32,48 +62,6 @@ derevanced_dl(){
 	get_patches_key "pixiv-derevanced"
 	get_apk "jp.pxv.android" "pixiv" "apk" || exit 1
 	patch "pixiv" "derevanced"
-	# Patch Twitch:
-	get_patches_key "twitch-derevanced"
-	get_apk "tv.twitch.android.app" "twitch" "bundle_extract"
-	split_editor "twitch" "twitch"
-	patch "twitch" "derevanced"
-	# Patch Twitch Arm64-v8a:
-	get_patches_key "twitch-derevanced"
-	split_editor "twitch" "twitch-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64"
-	patch "twitch-arm64-v8a" "derevanced"
-}
-4() {
-	derevanced_dl
-	# Patch Tumblr:
-	get_patches_key "tumblr-derevanced"
-	get_apk "com.tumblr" "tumblr" "bundle_extract"
-	split_editor "tumblr" "tumblr"
-	patch "tumblr" "derevanced"
-	# Patch Tumblr Arm64-v8a:
-	get_patches_key "tumblr-derevanced"
-	split_editor "tumblr" "tumblr-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64"
-	patch "tumblr-arm64-v8a" "derevanced"
-	# Patch SoundCloud:
-	get_patches_key "soundcloud-derevanced"
-	get_apk "com.soundcloud.android" "soundcloud" "bundle_extract"
-	split_editor "soundcloud" "soundcloud"
-	patch "soundcloud" "derevanced"
-	# Patch SoundCloud Arm64-v8a:
-	get_patches_key "soundcloud-derevanced"
-	split_editor "soundcloud" "soundcloud-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64"
-	patch "soundcloud-arm64-v8a" "derevanced"
-}
-5() {
-	derevanced_dl
-	# Patch RAR:
-	get_patches_key "rar-derevanced"
-	get_apk "com.rarlab.rar" "rar" "bundle" || exit 1
-	patch "rar" "derevanced"
-	# Patch Google News Arm64-v8a
-	#get_patches_key "GoogleNews-derevanced"
-	#get_apk "com.google.android.apps.magazines" "googlenews" "bundle_extract"
-	#split_editor "googlenews" "googlenews-arm64-v8a" "exclude" "split_config.armeabi_v7a split_config.x86 split_config.x86_64"
-	#patch "googlenews-arm64-v8a" "derevanced"
 }
 6() {
 	derevanced_dl
@@ -86,17 +74,6 @@ derevanced_dl(){
 	#get_patches_key "strava-derevanced"
 	#get_apk_chplay "com.strava" "strava-arm64-v8a"
 	#patch "strava-arm64-v8a" "derevanced"
-}
-7() {
-	derevanced_dl
-	# Patch Proton mail
-	get_patches_key "protonmail-derevanced"
-	get_apk "ch.protonmail.android" "protonmail" "apk" || exit 1
-	patch "protonmail" "derevanced"
-	# Patch Threads
-	get_patches_key "Threads-derevanced"
-	get_apk "com.instagram.barcelona" "threads-arm64-v8a" "bundle" "arm64-v8a" "120-640dpi" "Android 9.0+" || exit 1
-	patch "threads-arm64-v8a" "derevanced"
 }
 8() {
 	derevanced_dl
@@ -112,17 +89,6 @@ derevanced_dl(){
 	get_apk "com.google.android.apps.recordero" "google-recorder" "bundle" || exit 1
 	patch "google-recorder" "derevanced"
 }
-10() {
-	derevanced_dl
-	# Patch Tiktok:
-	get_patches_key "tiktok-derevanced"
-	get_apk "com.zhiliaoapp.musically" "tiktok" "apk" "arm64-v8a + armeabi-v7a" "nodpi" || exit 1
-	patch "tiktok" "derevanced"
-	# Patch Tiktok Asia:
-	get_patches_key "tiktok-derevanced"
-	get_apk "com.ss.android.ugc.trill" "tiktok-asia" "apk" "arm64-v8a + armeabi-v7a" "nodpi" || exit 1
-	patch "tiktok-asia" "derevanced"
-}
 case "$1" in
     1)
         1
@@ -133,25 +99,13 @@ case "$1" in
     3)
         3
         ;;
-    4)
-        4
-        ;;
-    5)
-        5
-        ;;
     6)
         6
-        ;;
-    7)
-        7
         ;;
     8)
         8
         ;;
     9)
         9
-        ;;
-    10)
-        10
         ;;
 esac

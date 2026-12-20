@@ -41,24 +41,19 @@
   {
     "choice": "DeRevanced", "label": "DeRevanced Stable",
     "script": "DeRevanced.sh",
-    "targets": {"1": "Google Photos", "2": "Messenger + Facebook", "3": "Pixiv + Twitch", "4": "Tumblr + SoundCloud", "5": "RAR", "6": "Photomath", "7": "Proton Mail + Threads", "8": "Viber", "9": "Google Recorder", "10": "TikTok + TikTok Asia"},
-    "check": {"repo": "RookieEnough/De-ReVanced", "mode": "patch-stable",
+    "targets": {"1": "Google Photos", "2": "Messenger + Facebook", "3": "Pixiv", "6": "Photomath", "8": "Viber", "9": "Google Recorder"},
+    "check": {"repo": "RookieEnough/De-Vanced", "mode": "patch-stable",
       "assets": ["gg-photos-arm64-v8a-derevanced.apk"]}
   },
   {
     "choice": "DeRevanced Beta", "label": "DeRevanced Beta",
     "script": "DeRevanced-beta.sh",
-    "targets": {"1": "Google Photos", "2": "Messenger + Facebook", "3": "Pixiv + Twitch", "4": "Tumblr + SoundCloud", "5": "RAR", "6": "Photomath", "7": "Proton Mail + Threads", "8": "Viber", "9": "Google Recorder", "10": "TikTok + TikTok Asia"},
-    "check": {"repo": "RookieEnough/De-ReVanced", "mode": "patch-beta",
+    "targets": {"1": "Google Photos", "2": "Messenger + Facebook", "3": "Pixiv", "6": "Photomath", "8": "Viber", "9": "Google Recorder"},
+    "check": {"repo": "RookieEnough/De-Vanced", "mode": "patch-beta",
       "assets": ["gg-photos-arm64-v8a-beta-derevanced.apk", "messenger-arm64-v8a-beta-derevanced.apk",
                  "facebook-arm64-v8a-beta-derevanced.apk", "pixiv-beta-derevanced.apk",
-                 "twitch-beta-derevanced.apk", "twitch-arm64-v8a-beta-derevanced.apk", "tumblr-beta-derevanced.apk",
-                 "tumblr-arm64-v8a-beta-derevanced.apk", "soundcloud-beta-derevanced.apk",
-                 "soundcloud-arm64-v8a-beta-derevanced.apk", "rar-beta-derevanced.apk",
-                 "photomath-beta-derevanced.apk", "protonmail-beta-derevanced.apk",
-                 "threads-arm64-v8a-beta-derevanced.apk", "viber-beta-derevanced.apk",
-                 "google-recorder-beta-derevanced.apk", "tiktok-beta-derevanced.apk",
-                 "tiktok-asia-beta-derevanced.apk"]}
+                 "photomath-beta-derevanced.apk", "viber-beta-derevanced.apk",
+                 "google-recorder-beta-derevanced.apk"]}
   },
   {
     "choice": "6zev tvQuickActions Pro", "label": "6zev Stable",

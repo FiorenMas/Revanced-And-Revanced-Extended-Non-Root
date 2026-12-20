@@ -1253,14 +1253,29 @@ Original app: [Psiphon:](https://play.google.com/store/apps/details?id=com.psiph
 </details>
 
 <details>
-  <summary><a name="rar"></a><strong>RAR</strong></summary>
+  <summary><a name="rar"></a><strong>RAR</strong> · 2 providers</summary>
 
 Original app: [RAR:](https://play.google.com/store/apps/details?id=com.rarlab.rar)
+
+<details>
+  <summary><strong>rushiranpise</strong></summary>
+
+**[rushiranpise:](https://github.com/rushiranpise/morphe-patches)**
+
+- **Stable** — [Universal](../../releases/download/all/rar-rushiranpise.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2276d71c44beb7%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22rar-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Arar%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22rar-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+- **[Beta](https://github.com/rushiranpise/morphe-patches/releases)** — [Universal](../../releases/download/all/rar-beta-rushiranpise.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%225e4e9acbd61b%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22rar-beta-rushiranpise%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Arar%5C%5C%5C%5C-beta%5C%5C%5C%5C-rushiranpise%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22rar-beta-rushiranpise%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+</details>
+
+<details>
+  <summary><strong>DeRevanced</strong></summary>
 
 **[DeRevanced:](https://github.com/RookieEnough/De-ReVanced)**
 
 - [Universal](../../releases/download/all/rar-derevanced.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2279c12319184d%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22rar-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Arar%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22rar-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 - **[Beta](https://github.com/RookieEnough/De-ReVanced/releases)** — [Universal](../../releases/download/all/rar-beta-derevanced.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%227b43d4b04c03%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22rar-beta-derevanced%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Arar%5C%5C%5C%5C-beta%5C%5C%5C%5C-derevanced%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22rar-beta-derevanced%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+</details>
 
 <details>
   <summary>Outdated patches</summary>

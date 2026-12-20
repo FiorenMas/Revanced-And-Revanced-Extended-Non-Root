@@ -66,6 +66,18 @@ rushiranpise_dl(){
 	version="$acrobat_version"
 	patch "adobe-acrobat" "rushiranpise"
 }
+6() {
+	rushiranpise_dl
+	# Patch RAR using the supported package/version from the selected bundle.
+	get_patches_key "rar-rushiranpise"
+	detect_version "com.rarlab.rar" || exit 1
+	[[ -n "$version" ]] || { red_log "[-] No compatible RAR version in patch bundle"; exit 1; }
+	version_codes=""
+	[[ "$version" == "7.23.build134" ]] && version_codes="134"
+	get_apk "com.rarlab.rar" "rar" "bundle" "" "" "" "apkmirror" "$version_codes" || exit 1
+	verify_stock_apk ./download/rar.apk com.rarlab.rar "$version" || exit 1
+	MORPHE_STRICT=1 patch "rar" "rushiranpise"
+}
 case "$1" in
     1)
         1
@@ -81,5 +93,8 @@ case "$1" in
         ;;
     5)
         5
+        ;;
+    6)
+        6
         ;;
 esac

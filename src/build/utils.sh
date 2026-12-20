@@ -545,6 +545,10 @@ _apkmirror_version_href() {
 	if [[ "$selected" =~ ^[0-9]+$ ]]; then
 		slug_ver=$(grep -oP '[0-9]+(?=-release/)' <<< "$slug/" | tail -1)
 		target_ver=$selected
+	elif [[ "$selected" =~ ^[0-9]+(\.[0-9]+)+\.build[0-9]+$ ]]; then
+		# RAR publishes version names such as 7.23.build134.
+		slug_ver=$(grep -oP '[0-9]+(-[0-9]+)+-build[0-9]+' <<< "$slug/" | tail -1)
+		target_ver=$(tr '.' '-' <<< "$selected")
 	elif [[ "$selected" == *" build "* ]]; then
 		slug_ver=$(grep -oP '[0-9]+(-[0-9]+)+-build-[0-9]+' <<< "$slug/" | tail -1)
 		target_ver=$(tr '. ' '-' <<< "$selected")

@@ -18,7 +18,13 @@ derevanced_dl(){
 	# Patch Messenger:
 	# Arm64-v8a
 	get_patches_key "messenger-derevanced"
-	get_apk "com.facebook.orca" "messenger-arm64-v8a" "apk" "arm64-v8a" "nodpi" "Android 9.0+" || exit 1
+	detect_version "com.facebook.orca" || exit 1
+	if [[ "$version" == "586.0.0.55.92" ]]; then
+		# This release has several ARM64 builds; the patch bundle targets 347215343.
+		get_apk "com.facebook.orca" "messenger-arm64-v8a" "apk" "arm64-v8a" "" "" "apkmirror" "347215343" || exit 1
+	else
+		get_apk "com.facebook.orca" "messenger-arm64-v8a" "apk" "arm64-v8a" "nodpi" "Android 9.0+" || exit 1
+	fi
 	patch "messenger-arm64-v8a" "derevanced"
 	# Patch Facebook:
 	# Arm64-v8a

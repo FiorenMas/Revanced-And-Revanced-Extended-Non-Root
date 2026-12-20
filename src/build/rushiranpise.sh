@@ -7,10 +7,6 @@ rushiranpise_dl(){
 }
 1() {
 	rushiranpise_dl
-	# Patch Waze:
-	get_patches_key "waze-rushiranpise"
-	get_apk "com.waze" "waze" "bundle" || exit 1
-	patch "waze" "rushiranpise"
 	# Patch Adguard
 	get_patches_key "adguard-rushiranpise"
 	get_apk "com.adguard.android" "adguard" "apk" || exit 1

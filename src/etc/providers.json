@@ -372,7 +372,7 @@
     "choice": "rushiranpise", "label": "rushiranpise Stable",
     "script": "rushiranpise.sh",
     "setup": "rushiranpise",
-    "targets": {"1": "Waze + AdGuard", "2": "Psiphon + Proton VPN", "3": "Windscribe", "4": "Amazon Shopping", "5": "Adobe Acrobat"},
+    "targets": {"1": "AdGuard", "2": "Psiphon + Proton VPN", "3": "Windscribe", "4": "Amazon Shopping", "5": "Adobe Acrobat"},
     "check": {"repo": "rushiranpise/morphe-patches", "mode": "patch-stable",
       "assets": ["adguard-rushiranpise.apk", "adobe-acrobat-rushiranpise.apk"]}
   },
@@ -380,9 +380,9 @@
     "choice": "rushiranpise Beta", "label": "rushiranpise Beta",
     "script": "rushiranpise-beta.sh",
     "setup": "rushiranpise",
-    "targets": {"1": "Waze + AdGuard", "2": "Psiphon + Proton VPN", "3": "Windscribe", "4": "Amazon Shopping", "5": "Adobe Acrobat"},
+    "targets": {"1": "AdGuard", "2": "Psiphon + Proton VPN", "3": "Windscribe", "4": "Amazon Shopping", "5": "Adobe Acrobat"},
     "check": {"repo": "rushiranpise/morphe-patches", "mode": "patch-beta",
-      "assets": ["adguard-beta-rushiranpise.apk", "waze-beta-rushiranpise.apk", "psiphon-beta-rushiranpise.apk",
+      "assets": ["adguard-beta-rushiranpise.apk", "psiphon-beta-rushiranpise.apk",
                  "protonvpn-beta-rushiranpise.apk", "windscribe-beta-rushiranpise.apk",
                  "amazon-shopping-beta-rushiranpise.apk", "adobe-acrobat-beta-rushiranpise.apk"]}
   },

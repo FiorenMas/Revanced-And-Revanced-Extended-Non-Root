@@ -41,7 +41,7 @@ For Trakt using hyzor patches, select `hyzor Trakt` or `hyzor Trakt Beta`.
 
 For Android Auto using Gearhead Patches, select `gearhead` or `gearhead Beta`. The patch author marks non-rooted use as untested; a re-signed Android Auto may not connect to a car.
 
-For Waze using Forsigh patches, select `forsigh`. This is an additional stable build alongside the existing rushiranpise Waze builds. The Forsigh beta currently targets Waze 5.29.0.0, which is not yet available from the configured APKMirror source, so it is not an automated build choice.
+For Waze using Forsigh patches, select `forsigh`. This is the active stable Waze build; the old rushiranpise builds are archived. The Forsigh beta currently targets Waze 5.29.0.0, which is not yet available from the configured APKMirror source, so it is not an automated build choice.
 
 For CamScanner using Heval Morphe Patches, select `heval99 CamScanner Beta`. CamScanner is currently present in the Heval pre-release bundle only. This recipe downloads the compatible stock version directly from APKPure.
 

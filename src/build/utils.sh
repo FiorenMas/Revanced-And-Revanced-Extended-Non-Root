@@ -485,13 +485,17 @@ verify_stock_apk() {
 }
 
 # Optional seventh argument: apkmirror (default), apkpure or apkpure-first.
-# Optional eighth argument (APKMirror only): pipe-separated numeric version codes.
+# Optional eighth argument: pipe-separated numeric version codes. APKPure can request a single exact code.
 # APKPure modes verify a standalone APK against the selected version and architecture.
 get_apk() {
 	local pkg_name=$1 apk_name=$2
 	local pkg_type=${3:-apk} arch=${4:-} dpi=${5:-} minver=${6:-}
 	local source_mode=${7:-apkmirror} allow_near_version=${near_version:-0}
 	local version_codes=${8:-}
+	if [[ -n "$version_codes" && ! "$version_codes" =~ ^[0-9]+(\|[0-9]+)*$ ]]; then
+		red_log "[-] Invalid stock build-code filter"
+		return 1
+	fi
 	unset near_version
 
 	detect_version "$pkg_name" || return 1
@@ -522,14 +526,24 @@ get_apk() {
 	for source in "${sources[@]}"; do
 		rm -f "$apk" || return 1
 		if [[ "$source" == "apkpure" ]]; then
-			get_apkpure "$pkg_name" "$apk_name" "$pkg_type" "$selected_version" || continue
+			get_apkpure "$pkg_name" "$apk_name" "$pkg_type" "$selected_version" "$version_codes" || continue
 		else
 			yellow_log "[!] APKPure failed, trying APKMirror for the same version"
-			_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" 0 || continue
+			_get_apkmirror "$pkg_name" "$apk_name" "$pkg_type" "$arch" "$dpi" "$minver" 0 "$version_codes" || continue
 		fi
 
 		# Verify the merged/downloaded APK against the same selected version and architecture.
 		if verify_stock_apk "$apk" "$pkg_name" "$selected_version" "$arch"; then
+			if [[ -n "$version_codes" ]]; then
+				local aapt badging
+				aapt=$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -n1)
+				badging=$("$aapt" dump badging "$apk") || continue
+				if ! grep '^package:' <<< "$badging" | grep -Eq " versionCode='($version_codes)'"; then
+					yellow_log "[!] $source returned an unexpected build code (expected $version_codes)"
+					continue
+				fi
+				green_log "[+] Verified stock build code ($version_codes)"
+			fi
 			return 0
 		fi
 		red_log "[-] Expected $pkg_name version $selected_version ${arch:-} in $apk_name.apk from $source"
@@ -851,8 +865,9 @@ _get_apkmirror() {
 }
 
 # The optional fourth argument is the version already selected by get_apk.
+# The optional fifth argument requests one exact build code when the link exposes it.
 get_apkpure() {
-	local pkg_name=$1 apk_name=$2 pkg_type=${3:-apk}
+	local pkg_name=$1 apk_name=$2 pkg_type=${3:-apk} version_codes=${5:-}
 	local html=""
 
 	local apps_json="./src/build/helper/apps.json"
@@ -905,10 +920,13 @@ get_apkpure() {
 		red_log "[-] Could not find download link on APKPure"
 		return 1
 	fi
-	echo "$download_url"
-
 	local dl_ok=0 attempt
 	for attempt in 1 2 3; do
+		# APKPure's version page may link to another build with the same version name.
+		if [[ "$version_codes" =~ ^[0-9]+$ ]]; then
+			download_url=$(sed -E "s/([?&]versionCode=)[0-9]+/\\1$version_codes/" <<< "$download_url")
+		fi
+		echo "$download_url"
 		local cookie_args=()
 		[[ -n "$FS_COOKIES" ]] && cookie_args=(--header "Cookie: $FS_COOKIES")
 		rm -f "./download/$base_apk"

@@ -23,5 +23,3 @@ jobs:
           sh -n src/etc/patch-matrix.sh
       - name: Validate catalog and plan every provider (no APK builds)
         run: bash src/etc/validate-catalog.sh
-      - name: Check TickTick stock signature parser (no APK builds)
-        run: python3 -B -m unittest discover -s src/build/helper/tests

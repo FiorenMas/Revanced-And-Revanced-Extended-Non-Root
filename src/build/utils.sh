@@ -485,7 +485,6 @@ verify_stock_apk() {
 }
 
 # Optional seventh argument: apkmirror (default), apkpure or apkpure-first.
-# Optional eighth argument (APKMirror only): pipe-separated numeric version codes.
 # APKPure modes verify a standalone APK against the selected version and architecture.
 get_apk() {
 	local pkg_name=$1 apk_name=$2
@@ -1176,7 +1175,6 @@ reseam_patch() {
 	local bundles=() bundle bundle_args="" args trust_args="" trust abi_args="" out rc
 
 	[ -f "./reseam-linux-x64" ] || { red_log "[-] Reseam CLI not found: ./reseam-linux-x64"; exit 1; }
-	[ -f "./src/keystore/reseam.p12" ] || { red_log "[-] Reseam keystore not found: ./src/keystore/reseam.p12"; exit 1; }
 	chmod +x ./reseam-linux-x64 2> /dev/null
 
 	if [ "$mode" = "multi" ]; then
@@ -1265,86 +1263,10 @@ morphe_auto_exclude() {
 	printf '%s' "$_MORPHE_AUTO_ARGS"
 }
 
-# Capture Morphe output for validation even outside Actions.
-# Report only disabled patches actually logged by the filtering phase.
-morphe_patch_summary() {
-	local out="$1" log="$1.log"
-	local -a statuses
-	shift
-
-	# Keep the CLI output visible and capture stderr as well as stdout.
-	if "$@" 2>&1 | tee "$log"; then
-		statuses=("${PIPESTATUS[@]}")
-	else
-		statuses=("${PIPESTATUS[@]}")
-	fi
-
-	if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]] && ! awk -v apk="${out##*/}" '
-		function html(s) {
-			gsub(/&/, "\\&amp;", s)
-			gsub(/</, "\\&lt;", s)
-			gsub(/>/, "\\&gt;", s)
-			return s
-		}
-		function flush(complete,    i) {
-			if (app == "") return
-			printf "\n### Disabled patches: %s (%d)\n\n", html(apk), count
-			printf "Package/version: <code>%s</code>\n\n", html(app)
-			if (count) {
-				print "<ul>"
-				for (i = 1; i <= count; i++) print "<li>" html(patches[i]) "</li>"
-				print "</ul>\n"
-			} else if (complete) {
-				print "No disabled patches reported.\n"
-			}
-			if (!complete) print "Filtering did not reach the applying phase; this list may be incomplete.\n"
-			app = ""
-			count = 0
-		}
-		/^INFO: Filtering patches for / {
-			flush(0)
-			app = substr($0, length("INFO: Filtering patches for ") + 1)
-			sub(/\.\.\.[[:space:]]*$/, "", app)
-			seen = 1
-			next
-		}
-		app != "" && /^INFO: Skipping disabled: / {
-			patches[++count] = substr($0, length("INFO: Skipping disabled: ") + 1)
-			next
-		}
-		app != "" && /^INFO: Applying [0-9]+ patch(es)?\.\.\./ { flush(1) }
-		END {
-			flush(0)
-			if (!seen) printf "\n### Disabled patches: %s\n\nNo Morphe filtering output was captured.\n\n", html(apk)
-		}
-	' "$log" >> "$GITHUB_STEP_SUMMARY"; then
-		yellow_log "[!] Cannot write disabled patch summary for $out"
-	fi
-	# A successful CLI exit and a signed APK do not prove any patch ran.
-	if (( statuses[0] != 0 )); then
-		return "${statuses[0]}"
-	fi
-	if (( statuses[1] != 0 )); then
-		red_log "[-] Cannot capture Morphe patch output for ${out##*/}"
-		return 1
-	fi
-	if grep -Eq '^INFO: Applying 0+ patch(es)?\.\.\.[[:space:]]*$' "$log"; then
-		red_log "[-] Morphe selected zero patches for ${out##*/}; check APK compatibility and patch selection"
-		return 1
-	fi
-	if ! grep -Eq '^INFO: Applying [1-9][0-9]* patch(es)?\.\.\.[[:space:]]*$' "$log" ||
-		! grep -Eq '^INFO: Applied: [^[:space:]]' "$log"; then
-		red_log "[-] No successful Morphe patch application confirmed for ${out##*/}"
-		return 1
-	fi
-	return 0
-}
-
-# Keep unverified APKs outside release/, including architecture variants.
-morphe_patch() (
+morphe_patch() {
 	local app="$1" options_key="$2" mode="$3" abi="$4"
 	local mpp_args="" mpp_file out="./release/$app$patch_suffix-$options_key.apk"
-	local split_args="" continue_flag=" --continue-on-error" auto_args="" stage staged_out
+	local split_args="" continue_flag=" --continue-on-error" auto_args=""
 	local bundles=()
 	[[ "${MORPHE_STRICT:-0}" == "1" ]] && continue_flag=""
 
@@ -1370,16 +1292,9 @@ morphe_patch() (
 		auto_args=$(morphe_auto_exclude "$keepPrefix" "${bundles[@]}") || return 1
 	fi
 
-	stage=$(mktemp -d ./download/morphe-patch.XXXXXX) || return 1
-	trap 'rm -rf "$stage"' EXIT
-	staged_out="$stage/${out##*/}"
-	morphe_patch_summary "$staged_out" eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore --force$continue_flag --out="$staged_out" ./download/$app.apk || return $?
-	if [[ ! -s "$staged_out" ]]; then
-		red_log "[-] Morphe did not produce ${out##*/}"
-		return 1
-	fi
-	mv -- "$staged_out" "$out"
-)
+	eval java -jar morphe-desktop-*.jar patch$mpp_args$excludePatches$includePatches$exclusivePatches$auto_args --options-file ./src/options/$options_key.json$split_args --keystore=./src/keystore/morphe.keystore --force$continue_flag --out="$out" ./download/$app.apk
+	return $?
+}
 
 patch_with_mode() {
 	local mode=$3

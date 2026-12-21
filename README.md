@@ -53,7 +53,7 @@ Download
 <details open>
   <summary><h2>List of available apps</h2></summary>
 
-**Jump to an app** (66 downloadable apps)
+**Jump to an app** (65 downloadable apps)
 
 **Popular:**
 
@@ -65,7 +65,7 @@ Download
 
 **Browse A–Z:** [0–9](#17track) · [A](#adguard) · [B](#battery-guru) · [C](#camscanner) · [D](#discord) · [E](#eyeconcaller) · [F](#flightradar24) · [G](#gmail) · [L](#lightroom) · [M](#medium) · [N](#network-analyzer) · [P](#photomath) · [R](#rar) · [S](#shazam) · [T](#tasker) · [V](#viber) · [W](#waze) · [Z](#zalo)
 
-**All other app icons (A–Z) · 61:**
+**All other app icons (A–Z) · 60:**
 
 [![17TRACK](https://img.shields.io/badge/17TRACK-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAzaDd2N0gzek0xNCAzaDd2N2gtN3pNMyAxNGg3djdIM3pNMTQgMTRoN3Y3aC03eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#17track)
 [![Adguard](https://img.shields.io/badge/Adguard-387D44?style=flat-square&logo=adguard&logoColor=white)](#adguard)
@@ -119,7 +119,6 @@ Download
 [![Trakt](https://img.shields.io/badge/Trakt-ED1C24?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTggOGg4TTggMTJoNU04IDE2aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#trakt)
 [![Truecaller](https://img.shields.io/badge/Truecaller-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDVsMiA1LTMgMnEyIDQgNiA1bDItMyA1IDJ2NUMxMSAyMiAyIDEzIDQgNHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#truecaller)
 [![Tumblr](https://img.shields.io/badge/Tumblr-%2336465D.svg?style=flat-square&logo=Tumblr&logoColor=white)](#tumblr)
-[![tvQuickActions Pro](https://img.shields.io/badge/tvQuickActions%20Pro-1565C0?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyA1aDE4djEySDN6TTggMjFoOE0xMiAxN3Y0TTkgOGw1IDMtNSAzeiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#tvquickactions-pro)
 [![Twitch](https://img.shields.io/badge/Twitch-%239146FF.svg?style=flat-square&logo=Twitch&logoColor=white)](#twitch)
 [![Twitter](https://img.shields.io/badge/Twitter-%231DA1F2.svg?style=flat-square&logo=x&logoColor=white)](#twitter)
 [![Viber](https://img.shields.io/badge/Viber-8B66A9?style=flat-square&logo=viber&logoColor=white)](#viber)
@@ -1746,21 +1745,6 @@ Most patch settings start disabled; enable the desired switches in the patched a
 </details>
 
 <details>
-  <summary><a name="tvquickactions-pro"></a><strong>tvQuickActions Pro</strong></summary>
-
-Original app: [tvQuickActions Pro:](https://tvdevinfo.com/tvquickactions/free_vs_pro/)
-
-**[6zev:](https://github.com/6zev/morphe-patches)**
-
-- **[Stable](https://github.com/6zev/morphe-patches/releases)** — [Universal](../../releases/download/all/tvquickactions-pro-6zev.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22e0feae2e7634%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tvquickactions-pro-6zev%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atvquickactions%5C%5C%5C%5C-pro%5C%5C%5C%5C-6zev%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tvquickactions-pro-6zev%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
-
-> Targets the Pro edition (`dev.vodik7.tvquickactions`), not the Free edition. The tested stock version is discovered from the selected patch release and matched to the [official APK changelog](https://tvdevinfo.com/tvquickactions/changelog/). Built automatically when the Stable patch bundle is updated or the APK is missing; the download becomes available after the first successful release. Back up settings before switching from the original signature. See the [patch author's compatibility notes](https://github.com/6zev/morphe-patches#-supported-versions).
-
-[↑ Back to app index](#app-index)
-
-</details>
-
-<details>
   <summary><a name="twitch"></a><strong>Twitch</strong> · 3 providers</summary>
 
 Original app: [Twitch:](https://play.google.com/store/apps/details?id=tv.twitch.android.app)
@@ -2266,13 +2250,6 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
   <summary>hyzor</summary>
 
 [Patches](https://github.com/hyzor/hyzor-morphe-patches) - [GPL-3.0](https://github.com/hyzor/hyzor-morphe-patches/blob/main/LICENSE)
-
-</details>
-
-<details>
-  <summary>6zev</summary>
-
-[Patches](https://github.com/6zev/morphe-patches) - [GPL-3.0](https://github.com/6zev/morphe-patches/blob/main/LICENSE) - [NOTICE](https://github.com/6zev/morphe-patches/blob/main/NOTICE)
 
 </details>
 

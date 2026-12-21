@@ -2,16 +2,8 @@ name: 2. Check new patch
 permissions: write-all
 on:
   schedule:
-    # Poll every six hours, off the top of the hour to reduce scheduling delays.
-    - cron: "3 3,9,15,21 * * *"
-  repository_dispatch:
-    types: [patch-release]
+    - cron: "0 9 * * *"
   workflow_dispatch:
-
-# Serialize checks and their builds so the next check sees published APKs.
-concurrency:
-  group: scheduled-patch-release
-  cancel-in-progress: false
 
 jobs:
   check:

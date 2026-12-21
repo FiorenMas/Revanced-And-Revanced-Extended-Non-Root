@@ -42,18 +42,6 @@ flowchart TD
 5. Update download links and relevant FAQ entries. Stable and Beta APK naming
    conventions are intentionally preserved, including older filename layouts.
 
-TickTick uses the newest compatible version from the selected Stable or Beta
-bundle. It tries the existing APKPure and APKMirror sources first; if neither
-provides valid ARM64 input, it tries the exact-version PureApps download as a
-last resort using the runner's installed browser. The alternative archive must
-pass publisher signature verification on every split before merging. The
-verifier accepts both numbered signer records and SDK 37 signature-scheme
-records, but not source stamps as publisher signatures. Every resulting APK
-must have the selected package/version, ARM64 build code when available, and
-`lib/arm64-v8a/libmmkv.so`. The recipe fails instead of downgrading when no
-valid input is available. The signature parser's offline regression tests run
-in the validation workflow without downloading APKs.
-
 ## Add or change a patch source
 
 Add or edit its catalog entries and build script(s). A `check` entry contains the
@@ -69,18 +57,6 @@ also recognizes Forgejo attachment creation timestamps and skips unavailable
 sources with a warning. The manual workflow's static `org` choice list must match
 all catalog `choice` values, and does not need to change when adding an app to
 an existing choice.
-
-The `2. Check new patch` workflow polls enabled sources every six hours
-(at 03:03, 09:03, 15:03 and 21:03 UTC). It also accepts an optional
-`repository_dispatch` event of type `patch-release` from an authorized external
-release notifier; the notifier must be configured separately and should only send
-notifications for actual patch releases. Every trigger runs the same catalog
-checks, without trusting event payloads to select builds.
-Automatic checks and their builds are serialized; newer pending checks can
-replace older pending checks, but a running build is not cancelled.
-GitHub scheduling, runner queues, patch compatibility and APK availability
-can delay publication beyond the scheduled interval. Missing or outdated APKs are
-retried on subsequent checks, including after unsuccessful builds.
 
 The scheduler fetches paginated source releases once per repository and the
 shared `all` release's assets once per run. The planner retains the original

@@ -23,8 +23,6 @@ Click "I understand my workflows, go ahead and enable them"
 Follow these steps to run the workflow for Manual Patch apps!
 ![](../docs/image/FAQ/patching-app-3.png)
 
-tvQuickActions Pro using 6zev patches is included in the scheduled `2. Check new patch` workflow and can also be built using `6zev tvQuickActions Pro` in `1. Manual Patch`. The recipe reads the tested version from the selected patch release and discovers the corresponding Pro APK link and build number in the [developer changelog](https://tvdevinfo.com/tvquickactions/changelog/). It verifies the package and version before patching and fails if no unique compatible Pro APK is published; it never falls back to Free.
-
 For YouTube and YouTube Music using lavinhoque33's ReVanced Extended patches, select `RVX-lavinhoque33` in the `1. Manual Patch` workflow.
 
 For AliExpress, Network Analyzer, Showly and TradingView using hxreborn's Morphe patches, select `hxreborn` in the `1. Manual Patch` workflow.
@@ -55,12 +53,6 @@ For the providers with a separate `Beta` option, choose it to build with the new
 
 Single-app providers may share a scheduled runner in small Stable or Beta batches. Only providers with a missing or outdated APK are selected, and their build files remain isolated. Manual choices still build just the selected provider and channel.
 
-Morphe builds fail if the CLI selects zero patches or does not report a successful patch application. The APK is kept outside the release directory until the check passes. Morphe Beta still considers experimental support versions reported in the Morphe patch release notes for YouTube, YouTube Music and Reddit alongside the compatible versions detected from the selected bundle. Check the package/version and disabled patch list in the logs before changing patch selections.
-
-For Morphe-based builds, open the workflow run's **Summary** page to see the disabled patches reported during filtering for each APK variant, including the package, version and skip reasons. The summaries appear as jobs complete; builds that fail before reaching the patch CLI cannot report a patch list. Other patch engines do not currently provide this summary.
-
-The `2. Check new patch` workflow checks enabled patch sources every six hours (03:03, 09:03, 15:03 and 21:03 UTC). Only providers with missing or outdated APKs are selected. GitHub scheduling delays, ongoing builds and APK availability mean that a new download is not guaranteed within six hours of a patch release.
-
 The scheduled workflow also checks each enabled Beta APK filename. If any variant is missing or older than the selected patch release, the corresponding Beta workflow runs again. Providers that are disabled or use unsupported legacy patch formats are not automatically enabled.
 
 And then go to Readme click download your patched apps!
@@ -73,7 +65,6 @@ For adding or maintaining automated build providers and app targets, see the [pr
 
 You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/`. It contains a lot of folders that are named after the apps you’re patching. Each folder has two files: exclude-patches and include-patches. Edit these files with the patches you like, putting one patch per line, following the patches list here:
 
-* For tvQuickActions Pro using 6zev: https://github.com/6zev/morphe-patches
 * For Google Photos using Loki Patches: https://github.com/lokesh-sparrow/loki-patches
 * For Flightradar24 using rushiforai: https://github.com/rushiforai/morphe-patches
 * For Gmail using bearinmindcat: https://github.com/bearinmindcat/morphe-patches
@@ -90,8 +81,6 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 * For Revanced Extended Android 6 & 7: https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended
 
 For Google Photos using Loki Patches, use [gg-photos-loki](../src/patches/gg-photos-loki). The stable build uses Loki's default Google Photos patches and requires MicroG RE signed in to the same Google account. See the [Loki Google Photos guide](https://github.com/lokesh-sparrow/loki-patches/blob/main/docs/apps/google-photos.md).
-
-For tvQuickActions Pro, use [tvquickactions-pro-6zev](../src/patches/tvquickactions-pro-6zev).
 
 For TradingView and Moovit, use [tradingview-hxreborn](../src/patches/tradingview-hxreborn) and [moovit-kveld9](../src/patches/moovit-kveld9), respectively.
 
@@ -131,8 +120,6 @@ For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavin
 
 You should open the folder [Revanced-And-Revanced-Extended-Non-Root/src/options/](../src/options). It contains files revanced-extended.json, anddea.json... edit those file the same as you would options.json
 
-For tvQuickActions Pro, use [6zev.json](../src/options/6zev.json).
-
 For 17TRACK, use [rimixyz.json](../src/options/rimixyz.json). Nova Launcher and Trakt both use [hyzor.json](../src/options/hyzor.json).
 
 For Android Auto and Waze, use [gearhead.json](../src/options/gearhead.json) and [forsigh.json](../src/options/forsigh.json), respectively.
@@ -166,8 +153,6 @@ Example Youtube apps include patches:
 ### Q: I am facing errors using your apps, what do I do?
 
 I’m so sorry about this, but my repository only patches apps from “scripts” by other devs. I can’t fix errors when apps face errors, so if you get errors, please make an issue in [Revanced](https://github.com/revanced/revanced-patches), [Revanced Extended](https://github.com/inotia00/revanced-patches/tree/revanced-extended) or [Revanced Extended Android 6 & 7](https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended) repositories.
-
-For issues with tvQuickActions Pro patches, use the [6zev issue tracker](https://github.com/6zev/morphe-patches/issues).
 
 For issues with rimixyz or hyzor patches, use the [rimixyz issue tracker](https://github.com/rimixyz/morphe-patches/issues) or [hyzor issue tracker](https://github.com/hyzor/hyzor-morphe-patches/issues).
 For issues with Gearhead Patches, use the [gearhead issue tracker](https://github.com/ccloud-admin/gearhead-patches/issues).

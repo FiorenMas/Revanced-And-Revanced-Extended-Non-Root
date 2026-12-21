@@ -93,14 +93,15 @@ get_17track_aptoide() (
 
 # Try the advertised versions, newest first. APKMirror returns the exact version
 # or, when it is missing, the nearest older release (one upload scan per version).
-# Such an older release is used only as a signing reference within the same major.minor
+# Such an older release is kept only as a fallback within the same major.minor
 # series as the newest advertised version; its signing certificate is the
-# reference an exact-version Aptoide build must match. Never patch an older
-# version unless it is itself advertised by the bundle.
+# reference an exact-version Aptoide build must match. Strict patching below
+# aborts if the patches do not apply to the fallback build.
 downloaded=false
 fallback_version=""
 fallback_signer=""
 series=$(printf '%s\n' "$versions" | sort -rV | head -n1 | cut -d. -f1,2)
+rm -f ./download/17track-fallback.apk || exit 1
 while IFS= read -r candidate; do
     rm -f ./download/17track.{apk,apkm} || exit 1
     version=$candidate
@@ -117,6 +118,7 @@ while IFS= read -r candidate; do
             [[ -f "$reference" ]] || reference=./download/17track.apk
             fallback_signer=$(apk_signer "$reference") || yellow_log "[!] Cannot read the signing certificate of 17TRACK $version"
             fallback_version=$version
+            mv ./download/17track.apk ./download/17track-fallback.apk || exit 1
         fi
     fi
     if [[ -z "$fallback_signer" ]]; then
@@ -133,14 +135,22 @@ while IFS= read -r candidate; do
     yellow_log "[!] 17TRACK $candidate unavailable; trying next compatible version"
 done < <(printf '%s\n' "$versions" | sort -rVu)
 
+if [[ "$downloaded" == false && -n "$fallback_version" ]]; then
+    yellow_log "[!] Using the nearest older APKMirror release, 17TRACK $fallback_version"
+    rm -f ./download/17track.{apk,apkm} || exit 1
+    mv ./download/17track-fallback.apk ./download/17track.apk || exit 1
+    version=$fallback_version
+    downloaded=true
+fi
+rm -f ./download/17track-fallback.apk || exit 1
 
 if [[ "$downloaded" == false ]]; then
-    red_log "[-] No advertised compatible 17TRACK APK available"
+    red_log "[-] No compatible 17TRACK APK or older same-series APKMirror release available"
     exit 1
 fi
 
-# For this target, abort on any patch error instead of continuing with a
-# partially patched APK.
+# The shared Morphe command already uses --force. For this target, abort
+# on any patch error instead of continuing with a partially patched APK.
 MORPHE_STRICT=1 patch "17track" "rimixyz" || exit 1
 [[ -s "./release/17track$patch_suffix-rimixyz.apk" ]] || {
     red_log "[-] 17TRACK patch produced no APK"

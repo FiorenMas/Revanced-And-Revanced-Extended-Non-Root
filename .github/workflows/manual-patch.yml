@@ -123,7 +123,7 @@ jobs:
         uses: ./.github/actions/preparing
         with:
           install_python_deps: ${{ matrix.setup == 'rushiranpise' && 'true' || 'false' }}
-          install_usque: 'true'
+          install_usque: 'false'
           python_requirements: src/build/helper/ggplay_dl/requirements.txt
       - name: Check GitHub connectivity
         id: check-gh

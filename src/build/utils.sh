@@ -389,75 +389,62 @@ detect_version() {
 	fi
 }
 
-_fs_get() {
-	local url=$1
-	local max_retries=3
-	local attempt
-	for attempt in $(seq 1 $max_retries); do
-		local response
-		response=$(curl -s -X POST 'http://localhost:8191/v1' \
-			-H 'Content-Type: application/json' \
-			-d "{\"cmd\":\"request.get\",\"url\":\"$url\",\"maxTimeout\":15000}")
-		local status
-		status=$(echo "$response" | jq -r '.status // empty')
-		if [[ "$status" == "ok" ]]; then
-			html=$(echo "$response" | jq -r '.solution.response // empty')
-			export FS_COOKIES
-			FS_COOKIES=$(echo "$response" | jq -r '[.solution.cookies[] | .name + "=" + .value] | join("; ")')
-			local fs_ua
-			fs_ua=$(echo "$response" | jq -r '.solution.userAgent // empty')
-			[[ -n "$fs_ua" ]] && user_agent="$fs_ua"
-			return 0
-		fi
-		yellow_log "[!] FlareSolverr attempt $attempt/$max_retries failed: $url"
-		sleep 5
-	done
-	red_log "[-] FlareSolverr failed after $max_retries attempts: $url"
-	return 1
+_detect_socks5_proxy() {
+	timeout 2 bash -c 'echo > /dev/tcp/127.0.0.1/9099' 2> /dev/null || return 1
+	echo "socks5://host.docker.internal:9099"
 }
-
-_cfb_get() {
-	local url=$1
-	local max_retries=3
-	local attempt
-
-	for attempt in $(seq 1 $max_retries); do
-		local response_file
-		rm -f /tmp/cfb_response_headers.txt
-		response_file=$(mktemp)
-		local http_code
-		http_code=$(curl -s -o "$response_file" -w '%{http_code}' \
-			-D /tmp/cfb_response_headers.txt \
-			-G --data-urlencode "url=$url" \
-			--max-time 120 \
-			"http://localhost:8000/html")
-		if [[ "$http_code" == "200" ]]; then
-			html=$(cat "$response_file")
-			if [[ -n "$html" ]]; then
-				export FS_COOKIES
-				FS_COOKIES=$(grep -i '^x-cf-bypasser-cookies:' /tmp/cfb_response_headers.txt 2>/dev/null | cut -d':' -f2- | xargs)
-				local cfb_ua
-				cfb_ua=$(grep -i '^x-cf-bypasser-user-agent:' /tmp/cfb_response_headers.txt 2>/dev/null | cut -d':' -f2- | xargs)
-				[[ -n "$cfb_ua" ]] && user_agent="$cfb_ua"
-				rm -f "$response_file" /tmp/cfb_response_headers.txt
-				return 0
-			fi
-		else
-			yellow_log "[!] CFB attempt $attempt/$max_retries: HTTP $http_code: $url"
-		fi
-	done
-	return 1
-}
-
-_FFS_FAILED=0
 
 _cf_get() {
-	if [[ "$_FFS_FAILED" -eq 0 ]]; then
-		_fs_get "$@" && return 0
-		yellow_log "[!] FlareSolverr failed, falling back to CFB"
-		_FFS_FAILED=1
+	_invpw_get "$@"
+}
+
+# invisible-playwright render request, used as the Cloudflare bypass
+_invpw_get() {
+	local url=$1
+	local endpoint="${INVPW_WS:-}"
+	[[ -n "$endpoint" ]] || endpoint="$(cat /tmp/invpw-ws-endpoint.txt 2>/dev/null || true)"
+	if [[ -z "$endpoint" ]]; then
+		yellow_log "[!] invisible-playwright endpoint missing (/tmp/invpw-ws-endpoint.txt)"
+		return 1
 	fi
-	_cfb_get "$@"
+	local helper="./src/build/helper/invpw_render.py"
+	[[ -f "$helper" ]] || { yellow_log "[!] invisible-playwright helper missing: $helper"; return 1; }
+	local python_bin
+	python_bin=$(command -v python || command -v python3 || true)
+	[[ -n "$python_bin" ]] || { yellow_log "[!] python not found for invisible-playwright helper"; return 1; }
+	local invpw_python="/tmp/invpw-venv/bin/python"
+	[[ -x "$invpw_python" ]] && python_bin="$invpw_python"
+	[[ -x "$python_bin" ]] || { yellow_log "[!] invisible-playwright venv python missing: $python_bin"; return 1; }
+	local proxy
+	proxy=""
+	local result status rendered_html rendered_cookies rendered_ua invpw_err
+	invpw_err=$(mktemp)
+	result=$("$python_bin" "$helper" "$endpoint" "$url" "$proxy" "${FS_COOKIES:-}" 2>"$invpw_err") || {
+		sed 's/^/    /' "$invpw_err" >&2 || true
+		rm -f "$invpw_err"
+		return 1
+	}
+	rm -f "$invpw_err"
+	status=$(echo "$result" | jq -r '.status // 0' 2>/dev/null)
+	if [[ "$status" =~ ^[0-9]+$ && "$status" -ge 400 ]]; then
+		rendered_title=$(echo "$result" | jq -r '.title // empty' 2>/dev/null)
+		yellow_log "[!] invisible-playwright HTTP $status${rendered_title:+ (title: $rendered_title)} for $url"
+		return 1
+	fi
+	rendered_html=$(echo "$result" | jq -r '.html // empty' 2>/dev/null)
+	if [[ -z "$rendered_html" ]]; then
+		yellow_log "[!] invisible-playwright returned empty HTML for $url"
+		return 1
+	fi
+	html="$rendered_html"
+	rendered_cookies=$(echo "$result" | jq -r '.cookies // empty' 2>/dev/null)
+	if [[ -n "$rendered_cookies" ]]; then
+		export FS_COOKIES
+		FS_COOKIES="$rendered_cookies"
+	fi
+	rendered_ua=$(echo "$result" | jq -r '.user_agent // empty' 2>/dev/null)
+	[[ -n "$rendered_ua" ]] && user_agent="$rendered_ua"
+	return 0
 }
 
 _is_archive() {

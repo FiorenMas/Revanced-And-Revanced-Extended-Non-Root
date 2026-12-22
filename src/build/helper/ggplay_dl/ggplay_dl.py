@@ -218,7 +218,6 @@ def build_acquire_request(package_name, version_code, offer_type):
     return request
 
 
-FLARESOLVERR_URL = "http://localhost:8191/v1"
 SOCKS5_PROXY = "socks5://127.0.0.1:9099"
 
 
@@ -238,7 +237,6 @@ class GooglePlaySession:
 
     def __init__(self, dispenser_url=None):
         self.dispenser_url = dispenser_url or DISPENSER_URL
-        self.flaresolverr_url = self._detect_flaresolverr()
         self.socks5_proxy = _detect_socks5()
         self.email = None
         self.aas_token = None
@@ -333,37 +331,6 @@ class GooglePlaySession:
         })
         return params
 
-    def _detect_flaresolverr(self):
-        try:
-            resp = requests.get(FLARESOLVERR_URL.replace("/v1", "/"), timeout=3)
-            if resp.status_code == 200:
-                print(f"[+] FlareSolverr detected at {FLARESOLVERR_URL}", file=sys.stderr)
-                return FLARESOLVERR_URL
-        except Exception:
-            pass
-        return None
-
-    def _fs_get_cookies(self):
-        for url in [self.dispenser_url, "https://auroraoss.com/"]:
-            try:
-                resp = requests.post(
-                    self.flaresolverr_url,
-                    json={"cmd": "request.get", "url": url, "maxTimeout": 60000, "returnOnlyCookies": True},
-                    timeout=90,
-                )
-                resp.raise_for_status()
-                data = resp.json()
-                if data.get("status") == "ok":
-                    cookies = {}
-                    for c in data.get("solution", {}).get("cookies", []):
-                        cookies[c["name"]] = c["value"]
-                    ua = data.get("solution", {}).get("userAgent", "")
-                    if cookies:
-                        return cookies, ua
-            except Exception as e:
-                print(f"[!] FlareSolverr failed for {url}: {e}", file=sys.stderr)
-        return {}, ""
-
     def _post_dispenser(self, url, json_data):
         headers = {
             "Content-Type": "application/json",
@@ -376,13 +343,6 @@ class GooglePlaySession:
         if self.socks5_proxy:
             proxies = {"https": self.socks5_proxy, "http": self.socks5_proxy}
         resp = self.session.post(url, json=json_data, headers=headers, proxies=proxies, timeout=30)
-        if resp.status_code == 403:
-            if self.flaresolverr_url:
-                print(f"[!] Direct request blocked (403), trying FlareSolverr...", file=sys.stderr)
-                cookies, fs_ua = self._fs_get_cookies()
-                if cookies:
-                    print(f"[+] Got {len(cookies)} cookies from FlareSolverr", file=sys.stderr)
-                    resp = self.session.post(url, json=json_data, headers=headers, cookies=cookies, proxies=proxies, timeout=30)
         resp.raise_for_status()
         return resp.json()
 

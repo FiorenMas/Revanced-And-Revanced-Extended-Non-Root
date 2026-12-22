@@ -2296,13 +2296,6 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 </details>
 
 <details>
-  <summary>sarperavci</summary>
-
-[CloudflareBypassForScraping](https://github.com/sarperavci/CloudflareBypassForScraping) - [MIT](https://github.com/sarperavci/CloudflareBypassForScraping/blob/main/LICENSE)
-
-</details>
-
-<details>
   <summary>revenge-mod</summary>
 
 [RevengeXposed](https://github.com/revenge-mod/revenge-xposed) - [GPL-3.0](https://github.com/revenge-mod/revenge-xposed/blob/main/LICENSE)
@@ -2348,13 +2341,6 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
   <summary>APKEditor</summary>
 
 [APKEditor](https://github.com/REAndroid/APKEditor) - [Apache-2.0](https://github.com/REAndroid/APKEditor/blob/master/LICENSE)
-
-</details>
-
-<details>
-  <summary>FlareSolverr</summary>
-
-[FlareSolverr](https://github.com/FlareSolverr/FlareSolverr) - [MIT](https://github.com/FlareSolverr/FlareSolverr/blob/master/LICENSE)
 
 </details>
 

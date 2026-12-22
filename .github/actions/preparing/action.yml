@@ -34,33 +34,67 @@ runs:
         sudo mv usque/usque /usr/local/bin/usque
         rm -rf usque usque.zip
         usque register --accept-tos
-        usque socks -b 127.0.0.1 -p 9099 &
-        sleep 5
-        curl -x socks5://127.0.0.1:9099 -s -o /dev/null -w "%{http_code}" https://www.google.com && echo "[+] usque SOCKS5 proxy is ready" || echo "[-] usque proxy failed"
-    - name: Start FlareSolverr
-      shell: bash
-      run: |
-        docker run -d --name flaresolverr -p 8191:8191 ghcr.io/flaresolverr/flaresolverr:latest
-        echo "[*] Waiting for FlareSolverr to start..."
-        for i in $(seq 1 30); do
-          if curl -s http://localhost:8191/ > /dev/null 2>&1; then
-            echo "[+] FlareSolverr is ready."
+        nohup usque socks -b 0.0.0.0 -p 9099 > /tmp/usque-socks.log 2>&1 &
+        for i in $(seq 1 15); do
+          if curl -x socks5://127.0.0.1:9099 -s -o /dev/null https://www.google.com; then
+            echo "[+] usque SOCKS5 proxy is ready"
             break
           fi
           sleep 2
         done
-    - name: Start CloudflareBypassForScraping
+        curl -x socks5://127.0.0.1:9099 -s -o /dev/null https://www.google.com || {
+          echo "[-] usque proxy failed"
+          cat /tmp/usque-socks.log || true
+        }
+    - name: Start invisible-playwright (oss-invisible/playwright)
       shell: bash
       run: |
-        docker run -d --name cloudflarebypass -p 8000:8000 ghcr.io/sarperavci/cloudflarebypassforscraping:latest
-        echo "[*] Waiting for CloudflareBypassForScraping to start..."
-        for i in $(seq 1 30); do
-          if curl -fsS http://localhost:8000/ > /dev/null 2>&1; then
-            echo "[+] CloudflareBypassForScraping is ready."
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq xvfb libgtk-3-0t64 libasound2t64 || sudo apt-get install -y -qq xvfb libgtk-3-0 libasound2
+        curl -LsSf https://astral.sh/uv/install.sh | sh
+        export PATH="$HOME/.local/bin:$PATH"
+        uv venv --quiet --python 3 /tmp/invpw-venv || python3 -m venv /tmp/invpw-venv
+        PY=/tmp/invpw-venv/bin/python
+        uv pip install --python "$PY" --quiet "invisible-playwright[remote]"
+        PW_PIN="$("$PY" -c "from invisible_core.seal import active_seal; s=active_seal(); print(s.playwright_max or s.playwright_min or '')" 2>/dev/null)"
+        [ -n "$PW_PIN" ] && uv pip install --python "$PY" --quiet "playwright==$PW_PIN" || uv pip install --python "$PY" --quiet playwright
+        echo "[+] playwright client pinned to ${PW_PIN:-latest}"
+        "$PY" -m invisible_playwright fetch >/tmp/invpw-engine-path.txt
+        echo "[+] invisible-playwright engine: $(tail -n1 /tmp/invpw-engine-path.txt)"
+        proxy=""
+        if timeout 2 bash -c 'echo > /dev/tcp/127.0.0.1/9099' 2>/dev/null; then
+          proxy="socks5://127.0.0.1:9099"
+        fi
+        cat > /tmp/invpw_server.py <<'PY'
+        import os
+        import time
+        from invisible_playwright import launch_server
+
+        proxy_url = os.environ.get("INVPW_PROXY", "")
+        proxy = {"server": proxy_url} if proxy_url else None
+        with launch_server(host="127.0.0.1", port=9229, path="invisible", proxy=proxy,
+                           headless=True, virtual_display=True, humanize=True) as server:
+            endpoint = server.ws_endpoint
+            print(f"[+] invisible-playwright ws: {endpoint}", flush=True)
+            with open("/tmp/invpw-ws-endpoint.txt", "w") as f:
+                f.write(endpoint)
+            while True:
+                time.sleep(3600)
+        PY
+        nohup env INVPW_PROXY="$proxy" "$PY" /tmp/invpw_server.py >/tmp/invpw-server.log 2>&1 &
+        echo "[*] Waiting for invisible-playwright..."
+        for i in $(seq 1 60); do
+          if [ -s /tmp/invpw-ws-endpoint.txt ] && grep -q '^ws://' /tmp/invpw-ws-endpoint.txt; then
+            echo "[+] invisible-playwright ready: $(cat /tmp/invpw-ws-endpoint.txt)"
             break
           fi
           sleep 2
         done
+        if ! [ -s /tmp/invpw-ws-endpoint.txt ] || ! grep -q '^ws://' /tmp/invpw-ws-endpoint.txt; then
+          echo "[-] invisible-playwright failed to start"
+          cat /tmp/invpw-server.log || true
+          exit 1
+        fi
     - name: Set up Python
       if: inputs.install_python_deps == 'true'
       uses: actions/setup-python@v6

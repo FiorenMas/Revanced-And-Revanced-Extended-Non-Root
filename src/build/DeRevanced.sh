@@ -95,7 +95,7 @@ derevanced_dl(){
 	patch "protonmail" "derevanced"
 	# Patch Threads
 	get_patches_key "Threads-derevanced"
-	get_apk "com.instagram.barcelona" "threads-arm64-v8a" "bundle" "arm64-v8a" "120-640dpi" "Android 9.0+" || exit 1
+	get_apk "com.instagram.barcelona" "threads-arm64-v8a" "bundle" "arm64-v8a" "160-480dpi" "Android 9.0+" || exit 1
 	patch "threads-arm64-v8a" "derevanced"
 }
 8() {

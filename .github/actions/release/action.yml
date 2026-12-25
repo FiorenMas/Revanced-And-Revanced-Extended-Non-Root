@@ -7,7 +7,7 @@ runs:
       run: |
         echo "
         **This repository is not like any other repository. It does not create new releases; it only releases new files.**
-        **Forget about scrolling whole release page find files. Just read [Readme.md](../main/README.md#microg-revanced) file and select apps you want download.**
+        **Forget about scrolling whole release page find files. Just read [Readme.md](../main/README.md#app-index) file and select apps you want download.**
         **Change log** :point_down:
         [Morphe](https://github.com/MorpheApp/morphe-patches/releases/)
         [Revanced](https://github.com/revanced/revanced-patches/releases)

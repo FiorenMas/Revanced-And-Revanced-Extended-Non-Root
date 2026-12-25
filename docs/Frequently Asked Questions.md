@@ -12,6 +12,18 @@ The issue might be that your Android OS is preventing MicroG (GMS Core) from run
 
 ---
 
+### Q: Which MicroG package do I need?
+
+Morphe MicroG 8.0 (formerly MicroG RE) uses `app.morphe.android.gms` instead of `app.revanced.android.gms`. Morphe YouTube and YouTube Music builds using [patches v2.8.0-dev.5](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0-dev.5) or newer require the new package. At the time of the change, both MicroG 8.0 and these patches are pre-releases; older Stable builds and other patch providers may still require the legacy package.
+
+1. Check the patch provider and version used by your installed app. Download the matching MicroG version from the [README](../README.md#morphe-microg).
+2. When updating to a build that requires the new package, install Morphe MicroG 8.0 or newer. It can import existing MicroG accounts from the legacy installation.
+3. Confirm that your patched apps can still sign in and work. Do not remove legacy MicroG while any app still depends on `app.revanced.android.gms`; the two packages can coexist.
+
+See the upstream [MicroG package rename](https://github.com/MorpheApp/MicroG-RE/pull/445) and [GmsCore support change](https://github.com/MorpheApp/morphe-patches/pull/6876) for details.
+
+---
+
 ### Q: How do I use this repository for patching my own app?
 
 You should [fork](https://github.com/FiorenMas/Revanced-And-Revanced-Extended-Non-Root/fork) the repository, and then go to the `Action` tab
@@ -80,7 +92,7 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 * For Revanced Extended forked by lavinhoque33: https://github.com/lavinhoque33/revanced-patches
 * For Revanced Extended Android 6 & 7: https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended
 
-For Google Photos using Loki Patches, use [gg-photos-loki](../src/patches/gg-photos-loki). The stable build uses Loki's default Google Photos patches and requires MicroG RE signed in to the same Google account. See the [Loki Google Photos guide](https://github.com/lokesh-sparrow/loki-patches/blob/main/docs/apps/google-photos.md).
+For Google Photos using Loki Patches, use [gg-photos-loki](../src/patches/gg-photos-loki). The stable build uses Loki's default Google Photos patches and requires a compatible MicroG version signed in to the same Google account. See the [Loki Google Photos guide](https://github.com/lokesh-sparrow/loki-patches/blob/main/docs/apps/google-photos.md).
 
 For TradingView and Moovit, use [tradingview-hxreborn](../src/patches/tradingview-hxreborn) and [moovit-kveld9](../src/patches/moovit-kveld9), respectively.
 

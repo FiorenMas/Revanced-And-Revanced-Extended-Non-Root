@@ -29,7 +29,7 @@ There are many open-source scripts for patching various apps like YouTube, YouTu
 Choose an app, a patch provider and an APK that matches your CPU architecture (Universal if available and unsure). See the [download index](#app-index).
 
 > [!NOTE]
-> If you want to use YouTube, YouTube Music, or Google Photos, you need to download and install [MicroG RE](https://github.com/MorpheApp/MicroG-RE)
+> YouTube, YouTube Music and Google Photos require a [compatible MicroG version](#morphe-microg). Choose the version required by your patch provider and channel.
 >
 > This repository does not create new releases; it only releases new files.
 >
@@ -128,7 +128,7 @@ Download
 [![WPS Office](https://img.shields.io/badge/WPS%20Office-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNSAzaDlsNSA1djEzSDV6TTE0IDN2NWg1TTggMTJoOE04IDE2aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#wps-office)
 [![Zalo](https://img.shields.io/badge/Zalo-0068FF?style=flat-square&logo=zalo&logoColor=white)](#zalo)
 
-**Dependency:** [MicroG RE](#microg-re) · **Help:** [FAQ](docs/Frequently%20Asked%20Questions.md)
+**Dependency:** [compatible MicroG](#morphe-microg) · **Help:** [FAQ](docs/Frequently%20Asked%20Questions.md)
 
 **Quick start:** Choose an app, expand its name, then select a provider (if needed). Choose a channel if offered, then tap an APK link; use Universal if unsure and available.
 
@@ -136,9 +136,18 @@ For automatic updates, use the Add to Obtainium badge for your chosen build fami
 
 </details>
 
-## [MicroG RE:](https://github.com/MorpheApp/MicroG-RE)
+## [Morphe MicroG:](https://github.com/MorpheApp/MicroG-RE)
 
-[![Release](https://img.shields.io/github/v/release/MorpheApp/MicroG-RE?label=Universal&style=for-the-badge)](https://github.com/MorpheApp/MicroG-RE/releases)
+<a name="microg-re"></a>
+
+Morphe MicroG (formerly MicroG RE) changed its Android package name in version 8.0. The two package names are not interchangeable; install the version required by your patched app.
+
+| Required package | Download | Compatibility |
+| --- | --- | --- |
+| `app.morphe.android.gms` | [Morphe MicroG 8.0 or newer](https://github.com/MorpheApp/MicroG-RE/releases) | Morphe YouTube / YouTube Music starting with [patches v2.8.0-dev.5](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.8.0-dev.5), and other providers once they adopt the new package. |
+| `app.revanced.android.gms` | [MicroG RE 7.6.2 (legacy)](https://github.com/MorpheApp/MicroG-RE/releases/tag/7.6.2) | Older Morphe builds and other providers that still target the legacy package. |
+
+MicroG 8.0 can migrate accounts from the legacy installation. Keep the old package installed if any of your other patched apps still require it. See the [migration FAQ](docs/Frequently%20Asked%20Questions.md#q-which-microg-package-do-i-need).
 
 ---
 
@@ -147,7 +156,7 @@ For automatic updates, use the Add to Obtainium badge for your chosen build fami
 
 Original app: [YouTube](https://play.google.com/store/apps/details?id=com.google.android.youtube)
 
-Requires [MicroG RE](#microg-re)
+Requires [compatible MicroG](#morphe-microg)
 
 <details>
   <summary><strong>Morphe</strong></summary>
@@ -255,7 +264,7 @@ Requires [MicroG RE](#microg-re)
 
 Original app: [YouTube Music](https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.music)
 
-Requires [MicroG RE](#microg-re)
+Requires [compatible MicroG](#morphe-microg)
 
 <details>
   <summary><strong>Morphe</strong></summary>
@@ -863,7 +872,7 @@ Original app: [Google News:](play.google.com/store/apps/details?id=com.google.an
 
 Original app: [Google Photos:](https://play.google.com/store/apps/details?id=com.google.android.apps.photos)
 
-Requires [MicroG RE](#microg-re)
+Requires [compatible MicroG](#morphe-microg)
 
 <details>
   <summary><strong>DeRevanced</strong></summary>
@@ -882,7 +891,7 @@ Requires [MicroG RE](#microg-re)
 
 - **Stable** — [Arm64-v8a](../../releases/download/all/gg-photos-arm64-v8a-loki.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22449c725dc84d%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22gg-photos-loki%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agg%5C%5C%5C%5C-photos%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-loki%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22gg-photos-loki%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 
-Uses an Android 10+ APKM variant. Requires MicroG RE; see the [Loki Google Photos guide](https://github.com/lokesh-sparrow/loki-patches/blob/main/docs/apps/google-photos.md) for sign-in and backup details.
+Uses an Android 10+ APKM variant. Requires the MicroG package expected by Loki patches; see the [Loki Google Photos guide](https://github.com/lokesh-sparrow/loki-patches/blob/main/docs/apps/google-photos.md) for sign-in and backup details.
 
 </details>
 
@@ -1375,7 +1384,7 @@ Original app: [Smart Life:](https://play.google.com/store/apps/details?id=com.tu
 - [ARM64-v8a + ARMv7a](../../releases/download/all/smart-life-amfakh.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2248657b6f648c%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22smart-life-amfakh%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Asmart%5C%5C%5C%5C-life%5C%5C%5C%5C-amfakh%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22smart-life-amfakh%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 - **[Beta](https://github.com/amfakh/fakh-patches/releases)** — [ARM64-v8a + ARMv7a](../../releases/download/all/smart-life-beta-amfakh.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%222d3a9ec083bd%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22smart-life-beta-amfakh%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Asmart%5C%5C%5C%5C-life%5C%5C%5C%5C-beta%5C%5C%5C%5C-amfakh%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22smart-life-beta-amfakh%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 
-Some features require [MicroG RE](https://github.com/MorpheApp/MicroG-RE). Back up local data before replacing the stock app.
+Some features require [compatible MicroG](#morphe-microg). Back up local data before replacing the stock app.
 
 [↑ Back to app index](#app-index)
 
@@ -1388,7 +1397,7 @@ Original app: [Solid Explorer File Manager:](https://play.google.com/store/apps/
 
 **[hoo-dles:](https://github.com/hoo-dles/morphe-patches)**
 
-Requires MicroG to be installed
+Requires [compatible MicroG](#morphe-microg) to be installed
 
 - [Arm64-v8a](../../releases/download/all/solid-explorer-hoo-dles.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2214d875e9bc07%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22solid-explorer-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Asolid%5C%5C%5C%5C-explorer%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22solid-explorer-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 - **[Beta](https://github.com/hoo-dles/morphe-patches/releases)** — [Arm64-v8a](../../releases/download/all/solid-explorer-beta-hoo-dles.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2208ce27e7f2a1%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22solid-explorer-beta-hoo-dles%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Asolid%5C%5C%5C%5C-explorer%5C%5C%5C%5C-beta%5C%5C%5C%5C-hoo%5C%5C%5C%5C-dles%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22solid-explorer-beta-hoo-dles%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
@@ -1992,7 +2001,7 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
 
 [Desktop / CLI](https://github.com/MorpheApp/morphe-desktop) - [GPL-3.0](https://github.com/MorpheApp/morphe-desktop/blob/main/LICENSE) - [NOTICE](https://github.com/MorpheApp/morphe-desktop/blob/main/NOTICE)
 
-[MicroG RE](https://github.com/MorpheApp/MicroG-RE) - [Apache-2.0](https://github.com/MorpheApp/MicroG-RE#license)
+[Morphe MicroG](https://github.com/MorpheApp/MicroG-RE) - [Apache-2.0](https://github.com/MorpheApp/MicroG-RE#license)
 
 </details>
 

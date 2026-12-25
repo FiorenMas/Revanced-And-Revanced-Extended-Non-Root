@@ -92,7 +92,8 @@ APP_BADGES = {
 
 ROOT = Path(__file__).resolve().parents[2]
 INDEX = '  <summary><h2>List of available apps</h2></summary>'
-MICROG = '## [MicroG RE:]'
+MICROG = '## [Morphe MicroG:]'
+MICROG_LINK = '[compatible MicroG](#morphe-microg)'
 LIBRARIES = '### ⚠️ Libraries and resources used in this repository:'
 APK_LINK = re.compile(r'\[([^\]\n]+)\]\(\.\./\.\./releases/download/all/([\w.-]+\.apk)[ \t]*\)')
 APP_HEADING = re.compile(r'^### (\[([^\]]+)\]\([^\n]*\))$', re.MULTILINE)
@@ -362,12 +363,13 @@ def generate_readme(readme, repository):
             letter = name[0].upper() if name[0].isalpha() else '0–9'
             letters.setdefault(letter, anchor)
         body = body.removeprefix('Requires [MicroG RE](#microg-re)\n\n')
+        body = body.removeprefix(f'Requires {MICROG_LINK}\n\n')
         body = body.removesuffix('\n\n' + BACK_TO_INDEX).strip()
         body, provider_count = render_providers(render_downloads(body, repository))
         suffix = f' · {provider_count} providers' if provider_count > 1 else ''
         if provider_count == 0 and '<summary>Outdated patches</summary>' in body:
             suffix = ' · Outdated patches only'
-        dependency = 'Requires [MicroG RE](#microg-re)' if name in (
+        dependency = f'Requires {MICROG_LINK}' if name in (
             'YouTube', 'YouTube Music', 'Google Photos') else ''
         panels.append('\n'.join((
             '<details>',
@@ -382,7 +384,7 @@ def generate_readme(readme, repository):
         '**Popular:**\n\n' + '\n'.join(popular),
         '**Browse A–Z:** ' + ' · '.join(f'[{letter}](#{anchor})' for letter, anchor in letters.items()),
         f'**All other app icons (A–Z) · {len(other)}:**\n\n' + '\n'.join(other),
-        '**Dependency:** [MicroG RE](#microg-re) · **Help:** [FAQ](docs/Frequently%20Asked%20Questions.md)',
+        f'**Dependency:** {MICROG_LINK} · **Help:** [FAQ](docs/Frequently%20Asked%20Questions.md)',
     ]
     index.extend((
         '**Quick start:** Choose an app, expand its name, then select a provider (if needed). '

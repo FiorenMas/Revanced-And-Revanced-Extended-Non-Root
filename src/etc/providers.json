@@ -69,6 +69,30 @@
       "assets": ["gg-photos-arm64-v8a-loki.apk"]}
   },
   {
+    "choice": "Kasimeka Google Photos", "label": "Kasimeka Google Photos Stable",
+    "script": "kasimeka.sh",
+    "batch": "stable",
+    "targets": {"": "Google Photos"},
+    "check": {"repo": "kasimeka/morphe-patches", "mode": "patch-stable",
+      "assets": ["gg-photos-arm64-v8a-kasimeka.apk"]}
+  },
+  {
+    "choice": "KazeXor Google Photos", "label": "KazeXor Google Photos Stable",
+    "script": "kazexor.sh",
+    "batch": "stable",
+    "targets": {"": "Google Photos"},
+    "check": {"repo": "k4z3x0r/kazexor-patches", "mode": "patch-stable",
+      "assets": ["gg-photos-arm64-v8a-kazexor.apk"]}
+  },
+  {
+    "choice": "KazeXor Google Photos Beta", "label": "KazeXor Google Photos Beta",
+    "script": "kazexor-beta.sh",
+    "batch": "beta",
+    "targets": {"": "Google Photos"},
+    "check": {"repo": "k4z3x0r/kazexor-patches", "mode": "patch-beta",
+      "assets": ["gg-photos-arm64-v8a-beta-kazexor.apk"]}
+  },
+  {
     "choice": "RVX-lavinhoque33", "label": "RVX (lavinhoque33) Stable",
     "script": "lavinhoque33.sh",
     "targets": {"1": "YouTube", "2": "YouTube Music"},

@@ -49,8 +49,6 @@ For 17TRACK and Nova Launcher using rimixyz and hyzor patches, select `rimixyz` 
 
 For Trakt using hyzor patches, select `hyzor Trakt` or `hyzor Trakt Beta`.
 
-For Android Auto using Gearhead Patches, select `gearhead` or `gearhead Beta`. The patch author marks non-rooted use as untested; a re-signed Android Auto may not connect to a car.
-
 For Waze using Forsigh patches, select `forsigh`. This is an additional stable build alongside the existing rushiranpise Waze builds. The Forsigh beta currently targets Waze 5.29.0.0, which is not yet available from the configured APKMirror source, so it is not an automated build choice.
 
 For CamScanner using Heval Morphe Patches, select `heval99 CamScanner Beta`. CamScanner is currently present in the Heval pre-release bundle only. This recipe downloads the compatible stock version directly from APKPure.
@@ -82,7 +80,6 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 * For Gmail using bearinmindcat: https://github.com/bearinmindcat/morphe-patches
 * For 17TRACK using rimixyz: https://github.com/rimixyz/morphe-patches
 * For Trakt using hyzor: https://github.com/hyzor/hyzor-morphe-patches
-* For Android Auto using Gearhead Patches: https://github.com/ccloud-admin/gearhead-patches
 * For Waze using Forsigh: https://github.com/Forsigh/waze-patches
 * For CamScanner using Heval Morphe Patches: https://github.com/heval99/Heval-Morphe-Patches
 * For Nova Launcher using hyzor: https://github.com/hyzor/hyzor-morphe-patches
@@ -100,7 +97,7 @@ For AliExpress, use [aliexpress-hxreborn](../src/patches/aliexpress-hxreborn).
 
 For 17TRACK, Showly and Nova Launcher, use [17track-rimixyz](../src/patches/17track-rimixyz), [showly-hxreborn](../src/patches/showly-hxreborn) and [nova-launcher-hyzor](../src/patches/nova-launcher-hyzor), respectively.
 
-For Trakt, Android Auto and Waze, use [trakt-hyzor](../src/patches/trakt-hyzor), [android-auto-gearhead](../src/patches/android-auto-gearhead) and [waze-forsigh](../src/patches/waze-forsigh), respectively.
+For Trakt and Waze, use [trakt-hyzor](../src/patches/trakt-hyzor) and [waze-forsigh](../src/patches/waze-forsigh), respectively.
 
 For CamScanner using Heval Morphe Patches, use [camscanner-heval99](../src/patches/camscanner-heval99). This target currently follows the upstream pre-release channel.
 
@@ -134,7 +131,7 @@ You should open the folder [Revanced-And-Revanced-Extended-Non-Root/src/options/
 
 For 17TRACK, use [rimixyz.json](../src/options/rimixyz.json). Nova Launcher and Trakt both use [hyzor.json](../src/options/hyzor.json).
 
-For Android Auto and Waze, use [gearhead.json](../src/options/gearhead.json) and [forsigh.json](../src/options/forsigh.json), respectively.
+For Waze, use [forsigh.json](../src/options/forsigh.json).
 
 For AliExpress, Network Analyzer, Showly and TradingView, use [hxreborn.json](../src/options/hxreborn.json). For Moovit, use [kveld9.json](../src/options/kveld9.json).
 
@@ -167,7 +164,6 @@ Example Youtube apps include patches:
 I’m so sorry about this, but my repository only patches apps from “scripts” by other devs. I can’t fix errors when apps face errors, so if you get errors, please make an issue in [Revanced](https://github.com/revanced/revanced-patches), [Revanced Extended](https://github.com/inotia00/revanced-patches/tree/revanced-extended) or [Revanced Extended Android 6 & 7](https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended) repositories.
 
 For issues with rimixyz or hyzor patches, use the [rimixyz issue tracker](https://github.com/rimixyz/morphe-patches/issues) or [hyzor issue tracker](https://github.com/hyzor/hyzor-morphe-patches/issues).
-For issues with Gearhead Patches, use the [gearhead issue tracker](https://github.com/ccloud-admin/gearhead-patches/issues).
 
 For issues with Forsigh Waze patches, use the [Forsigh issue tracker](https://github.com/Forsigh/waze-patches/issues).
 

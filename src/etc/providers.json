@@ -487,22 +487,6 @@
       "assets": ["trakt-arm64-v8a-beta-hyzor.apk"]}
   },
   {
-    "choice": "gearhead", "label": "Android Auto (gearhead) Stable",
-    "script": "gearhead.sh",
-    "batch": "stable",
-    "targets": {"": "Android Auto"},
-    "check": {"repo": "ccloud-admin/gearhead-patches", "mode": "patch-stable",
-      "assets": ["android-auto-arm64-v8a-gearhead.apk"]}
-  },
-  {
-    "choice": "gearhead Beta", "label": "Android Auto (gearhead) Beta",
-    "script": "gearhead-beta.sh",
-    "batch": "beta",
-    "targets": {"": "Android Auto"},
-    "check": {"repo": "ccloud-admin/gearhead-patches", "mode": "patch-beta",
-      "assets": ["android-auto-arm64-v8a-beta-gearhead.apk"]}
-  },
-  {
     "choice": "forsigh", "label": "Waze (Forsigh) Stable",
     "script": "waze-forsigh.sh",
     "batch": "stable",

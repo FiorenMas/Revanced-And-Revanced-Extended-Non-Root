@@ -851,7 +851,7 @@ Original app: [Google News:](play.google.com/store/apps/details?id=com.google.an
 </details>
 
 <details>
-  <summary><a name="google-photos"></a><strong>Google Photos</strong> · 3 providers</summary>
+  <summary><a name="google-photos"></a><strong>Google Photos</strong> · 5 providers</summary>
 
 Original app: [Google Photos:](https://play.google.com/store/apps/details?id=com.google.android.apps.photos)
 
@@ -875,6 +875,29 @@ Requires [compatible MicroG](#morphe-microg)
 - **Stable** — [Arm64-v8a](../../releases/download/all/gg-photos-arm64-v8a-loki.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22449c725dc84d%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22gg-photos-loki%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agg%5C%5C%5C%5C-photos%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-loki%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22gg-photos-loki%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 
 Uses an Android 10+ APKM variant. Requires the MicroG package expected by Loki patches; see the [Loki Google Photos guide](https://github.com/lokesh-sparrow/loki-patches/blob/main/docs/apps/google-photos.md) for sign-in and backup details.
+
+</details>
+
+<details>
+  <summary><strong>Kasimeka</strong></summary>
+
+**[Kasimeka:](https://github.com/kasimeka/morphe-patches)**
+
+- **Stable** — [Arm64-v8a](../../releases/download/all/gg-photos-arm64-v8a-kasimeka.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22e48929ed5607%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22gg-photos-kasimeka%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agg%5C%5C%5C%5C-photos%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-kasimeka%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22gg-photos-kasimeka%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+Uses the upstream default patch selection and retrieves the compatible Google Photos ARM64 bundle from [APKMirror](https://www.apkmirror.com/apk/google-inc/photos/) using the version detected from the selected patch bundle.
+
+</details>
+
+<details>
+  <summary><strong>KazeXor</strong></summary>
+
+**[KazeXor:](https://github.com/k4z3x0r/kazexor-patches)**
+
+- **Stable** — [Arm64-v8a](../../releases/download/all/gg-photos-arm64-v8a-kazexor.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%225e5366df7da6%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22gg-photos-kazexor%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agg%5C%5C%5C%5C-photos%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-kazexor%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22gg-photos-kazexor%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+- **Beta** — [Arm64-v8a](../../releases/download/all/gg-photos-arm64-v8a-beta-kazexor.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22e808964a0cb0%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22gg-photos-beta-kazexor%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agg%5C%5C%5C%5C-photos%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-kazexor%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22gg-photos-beta-kazexor%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+Uses the upstream default patch selection for ARM64 and retrieves the compatible Google Photos bundle from [APKMirror](https://www.apkmirror.com/apk/google-inc/photos/) using the version detected from the selected patch bundle. Beta uses the same stock APK and patch-selection configuration while selecting KazeXor's Beta channel, which includes pre-releases when available.
 
 </details>
 

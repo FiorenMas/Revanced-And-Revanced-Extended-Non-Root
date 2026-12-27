@@ -9,8 +9,9 @@ case "${1:-truecaller}" in
     truecaller)
         # Patch Truecaller Arm64-v8a
         get_patches_key "truecaller-heval99"
-        detect_version "com.truecaller"
-        get_apk "com.truecaller" "truecaller-arm64-v8a" "bundle" "arm64-v8a"
+        # APKMirror also offers Android 12L+ variants of the same version.
+        # Keep the Android 11-compatible variants; never fall back to 12L+.
+        get_apk "com.truecaller" "truecaller-arm64-v8a" "bundle" "arm64-v8a" "" 'Android \(8\.0\|9\.0\|10\|11\)+' || exit 1
         patch "truecaller-arm64-v8a" "heval99"
         ;;
     shazam)

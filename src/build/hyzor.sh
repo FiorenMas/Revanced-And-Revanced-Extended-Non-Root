@@ -8,17 +8,6 @@ morphe_requirements "hyzor/hyzor-morphe-patches"
 case "${1:-nova-launcher}" in
     nova-launcher)
         get_patches_key "nova-launcher-hyzor"
-        patch_list=$(java -jar morphe-desktop-*.jar list-patches --with-packages --with-versions --patches *.mpp) || exit 1
-        version=$(awk -v pkg="com.teslacoilsw.launcher" '
-            /^Index:/ { if (printing) exit; found = 0 }
-            /Package name: / { if (printing && $3 != pkg) exit; if ($3 == pkg) found = 1 }
-            /Compatible versions:/ { if (found) printing = 1; next }
-            printing && $1 ~ /^[0-9]+$/ && $2 ~ /^\([0-9]+(\.[0-9]+)+\)$/ { v = $2; gsub(/[()]/, "", v); print $1 "-" v }
-        ' <<< "$patch_list" | sort -V | tail -n1)
-        if [[ -z "$version" ]]; then
-            red_log "[-] No compatible version found for com.teslacoilsw.launcher"
-            exit 1
-        fi
         get_apkpure "com.teslacoilsw.launcher" "nova-launcher" "apk" || exit 1
         patch "nova-launcher" "hyzor"
         ;;

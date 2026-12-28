@@ -56,7 +56,7 @@ For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, select `
 
 For WhatsApp using MightyMich patches, select `MightyMich` in the `1. Manual Patch` workflow.
 
-For TickTick, Adobe Acrobat and Smart Life, select `BadFella`, `rushiranpise` or `amfakh`, respectively. Each of these also has a separate `Beta` option. Flightradar24 is available through `rushiforai Flightradar24` (stable) and the existing `jagjordi` Stable/Beta choices.
+For TickTick and Adobe Acrobat, select `BadFella` and `rushiranpise`, respectively. Each of these also has a separate `Beta` option. Flightradar24 is available through `rushiforai Flightradar24` (stable) and the existing `jagjordi` Stable/Beta choices.
 
 For the providers with a separate `Beta` option, choose it to build with the newest published patch release (stable or pre-release). The original option builds only with stable patches. Beta APK filenames and download links are separate, but the installed package name may be the same.
 
@@ -116,7 +116,6 @@ For Flightradar24, use [flightradar24-rushiforai](../src/patches/flightradar24-r
 
 For Gmail, use [gmail-bearinmindcat](../src/patches/gmail-bearinmindcat) and see [bearinmindcat patches](https://github.com/bearinmindcat/morphe-patches).
 
-For Smart Life, use [smart-life-amfakh](../src/patches/smart-life-amfakh). See [patches](https://github.com/amfakh/fakh-patches) for available patches.
 
 For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavinhoque33) and [youtube-music-lavinhoque33](../src/patches/youtube-music-lavinhoque33). Keep `GmsCore support` enabled for non-root installations.
 
@@ -142,7 +141,6 @@ For Adobe Acrobat, use [rushiranpise.json](../src/options/rushiranpise.json).
 
 For Flightradar24, use [rushiforai.json](../src/options/rushiforai.json) or [jagjordi.json](../src/options/jagjordi.json). For Gmail, use [bearinmindcat.json](../src/options/bearinmindcat.json).
 
-For Smart Life, use [amfakh.json](../src/options/amfakh.json).
 
 For lavinhoque33 builds, use [lavinhoque33.json](../src/options/lavinhoque33.json).
 
@@ -178,7 +176,6 @@ For issues with rushiranpise patches, use the [patch issue tracker](https://gith
 
 For issues with jagjordi patches, use the [patch issue tracker](https://github.com/jagjordi/morphe-patches/issues).
 
-For issues with amfakh patches, use the [patch issue tracker](https://github.com/amfakh/fakh-patches/issues).
 
 For issues with lavinhoque33 patches, use the [lavinhoque33 patch issue tracker](https://github.com/lavinhoque33/revanced-patches/issues).
 

@@ -425,22 +425,6 @@
       "assets": ["flightradar24-arm64-v8a-beta-jagjordi.apk"]}
   },
   {
-    "choice": "amfakh", "label": "amfakh Stable",
-    "script": "amfakh.sh",
-    "batch": "stable",
-    "targets": {"": "Smart Life"},
-    "check": {"repo": "amfakh/fakh-patches", "mode": "patch-stable",
-      "assets": ["smart-life-amfakh.apk"]}
-  },
-  {
-    "choice": "amfakh Beta", "label": "amfakh Beta",
-    "script": "amfakh-beta.sh",
-    "batch": "beta",
-    "targets": {"": "Smart Life"},
-    "check": {"repo": "amfakh/fakh-patches", "mode": "patch-beta",
-      "assets": ["smart-life-beta-amfakh.apk"]}
-  },
-  {
     "choice": "rimixyz", "label": "rimixyz Stable",
     "script": "rimixyz.sh",
     "targets": {"": "17TRACK"},

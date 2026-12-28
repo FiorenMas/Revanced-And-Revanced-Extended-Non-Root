@@ -53,7 +53,7 @@ Download
 <details open>
   <summary><h2>List of available apps</h2></summary>
 
-**Jump to an app** (63 downloadable apps)
+**Jump to an app** (62 downloadable apps)
 
 **Popular:**
 
@@ -65,7 +65,7 @@ Download
 
 **Browse A–Z:** [0–9](#17track) · [A](#adguard) · [B](#battery-guru) · [C](#camscanner) · [D](#discord) · [E](#eyeconcaller) · [F](#flightradar24) · [G](#gmail) · [L](#lightroom) · [M](#medium) · [N](#network-analyzer) · [P](#photomath) · [R](#rar) · [S](#shazam) · [T](#tasker) · [V](#viber) · [W](#waze) · [Z](#zalo)
 
-**All other app icons (A–Z) · 58:**
+**All other app icons (A–Z) · 57:**
 
 [![17TRACK](https://img.shields.io/badge/17TRACK-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAzaDd2N0gzek0xNCAzaDd2N2gtN3pNMyAxNGg3djdIM3pNMTQgMTRoN3Y3aC03eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#17track)
 [![Adguard](https://img.shields.io/badge/Adguard-387D44?style=flat-square&logo=adguard&logoColor=white)](#adguard)
@@ -104,7 +104,6 @@ Download
 [![Shazam](https://img.shields.io/badge/Shazam-0088FF?style=flat-square&logo=shazam&logoColor=white)](#shazam)
 [![Showly](https://img.shields.io/badge/Showly-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAzaDd2N0gzek0xNCAzaDd2N2gtN3pNMyAxNGg3djdIM3pNMTQgMTRoN3Y3aC03eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#showly)
 [![Smart Launcher](https://img.shields.io/badge/Smart%20Launcher-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIgM2w5IDUtOSA1LTktNXpNMyAxMmw5IDUgOS01TTMgMTZsOSA1IDktNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#smart-launcher)
-[![Smart Life](https://img.shields.io/badge/Smart%20Life-FF5A1F?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAxMWw5LTggOSA4TTUgMTB2MTFoMTRWMTBNMTAgMjF2LTZoNHY2IiBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg%3D%3D)](#smart-life)
 [![Solid Explorer File Manager](https://img.shields.io/badge/Solid%20Explorer%20File%20Manager-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMiA1aDhsMiAzaDEwbC0zIDEySDJ6TTIgMTFoMTkiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#solid-explorer-file-manager)
 [![SoundCloud](https://img.shields.io/badge/soundcloud-FF5500?style=flat-square&logo=soundcloud&logoColor=white)](#soundcloud)
 [![Strava](https://img.shields.io/badge/Strava-FC5200?style=flat-square&logo=strava&logoColor=white)](#strava)
@@ -1342,22 +1341,6 @@ Original app: [Smart Launcher:](https://play.google.com/store/apps/details?id=gi
 </details>
 
 <details>
-  <summary><a name="smart-life"></a><strong>Smart Life</strong></summary>
-
-Original app: [Smart Life:](https://play.google.com/store/apps/details?id=com.tuya.smartlife)
-
-**[amfakh:](https://github.com/amfakh/fakh-patches)**
-
-- [ARM64-v8a + ARMv7a](../../releases/download/all/smart-life-amfakh.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2248657b6f648c%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22smart-life-amfakh%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Asmart%5C%5C%5C%5C-life%5C%5C%5C%5C-amfakh%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22smart-life-amfakh%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
-- **[Beta](https://github.com/amfakh/fakh-patches/releases)** — [ARM64-v8a + ARMv7a](../../releases/download/all/smart-life-beta-amfakh.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%222d3a9ec083bd%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22smart-life-beta-amfakh%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Asmart%5C%5C%5C%5C-life%5C%5C%5C%5C-beta%5C%5C%5C%5C-amfakh%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22smart-life-beta-amfakh%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
-
-Some features require [compatible MicroG](#morphe-microg). Back up local data before replacing the stock app.
-
-[↑ Back to app index](#app-index)
-
-</details>
-
-<details>
   <summary><a name="solid-explorer-file-manager"></a><strong>Solid Explorer File Manager</strong></summary>
 
 Original app: [Solid Explorer File Manager:](https://play.google.com/store/apps/details?id=pl.solidexplorer2)
@@ -2182,13 +2165,6 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
   <summary>jagjordi</summary>
 
 [Patches](https://github.com/jagjordi/morphe-patches) - [GPL-3.0](https://github.com/jagjordi/morphe-patches/blob/main/LICENSE)
-
-</details>
-
-<details>
-  <summary>amfakh</summary>
-
-[Patches](https://github.com/amfakh/fakh-patches) - [GPL-3.0](https://github.com/amfakh/fakh-patches/blob/main/LICENSE)
 
 </details>
 

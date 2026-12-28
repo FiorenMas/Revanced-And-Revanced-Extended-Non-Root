@@ -170,12 +170,6 @@
 			"example_url": "https://www.apkmirror.com/apk/tumblr-inc/tumblr/tumblr-social-media-art-47-4-1-100-release/",
 			"example_url2": "https://www.apkmirror.com/apk/tumblr-inc/tumblr/tumblr-social-media-art-blog-44-4-0-108-release/"
 		},
-		"com.tuya.smartlife": {
-			"list_url": "https://www.apkmirror.com/uploads/?appcategory=smart-life-smart-living",
-			"example_url": "https://www.apkmirror.com/apk/volcano-technology-limited/smart-life-smart-living/smartlife-smart-living-7-13-3-release/",
-			"example_url2": "https://www.apkmirror.com/apk/volcano-technology-limited/smart-life-smart-living/smart-life-smart-living-7-11-3-release/",
-			"strip_version_suffix": true
-		},
 		"com.twitter.android": {
 			"list_url": "https://www.apkmirror.com/uploads/?appcategory=twitter",
 			"example_url": "https://www.apkmirror.com/apk/x-corp/twitter/x-12-19-1-release-0-release/",

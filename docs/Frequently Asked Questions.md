@@ -70,6 +70,12 @@ For adding or maintaining automated build providers and app targets, see the [pr
 
 ---
 
+### Q: Why does the heval99 Truecaller APK fail to install with `INSTALL_FAILED_OLDER_SDK`?
+
+Truecaller can publish variants of the same app version with different minimum Android versions. An APK requiring API 32 (Android 12L) cannot be installed on Android 11 (API 30), even if the CPU architecture matches. The heval99 Stable and Beta recipes select an Android 11-compatible stock variant of the version required by the patch bundle, if available, rather than selecting an Android 12L+ variant or lowering its manifest requirement. Existing release APKs need to be rebuilt for this change to take effect. Installation and runtime compatibility also depend on the selected stock APK and patches.
+
+---
+
 ### Q: I want to use custom patches for patching my apps. How can I do it?
 
 You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/`. It contains a lot of folders that are named after the apps you’re patching. Each folder has two files: exclude-patches and include-patches. Edit these files with the patches you like, putting one patch per line, following the patches list here:

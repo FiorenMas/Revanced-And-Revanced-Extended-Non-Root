@@ -52,7 +52,6 @@ For Trakt using hyzor patches, select `hyzor Trakt` or `hyzor Trakt Beta`.
 For Waze using Forsigh patches, select `forsigh`. This is an additional stable build alongside the existing rushiranpise Waze builds. The Forsigh beta currently targets Waze 5.29.0.0, which is not yet available from the configured APKMirror source, so it is not an automated build choice.
 
 For CamScanner using Heval Morphe Patches, select `heval99 CamScanner Beta`. CamScanner is currently present in the Heval pre-release bundle only. This recipe downloads the compatible stock version directly from APKPure.
-For Google Photos using Kasimeka or KazeXor Morphe patches, select `Kasimeka Google Photos` or `KazeXor Google Photos`. To use KazeXor pre-release patches, select `KazeXor Google Photos Beta`. Kasimeka remains Stable-only because its release repository currently does not publish pre-releases. These builds use APKMirror to retrieve the compatible stock version detected from the selected patch bundle.
 
 For Truecaller, Shazam and FX File Explorer using Heval Morphe Patches, select `heval99` in the `1. Manual Patch` workflow.
 
@@ -77,8 +76,6 @@ For adding or maintaining automated build providers and app targets, see the [pr
 You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/`. It contains a lot of folders that are named after the apps you’re patching. Each folder has two files: exclude-patches and include-patches. Edit these files with the patches you like, putting one patch per line, following the patches list here:
 
 * For Google Photos using Loki Patches: https://github.com/lokesh-sparrow/loki-patches
-* For Google Photos using Kasimeka Morphe Patches: https://github.com/kasimeka/morphe-patches
-* For Google Photos using KazeXor Morphe Patches: https://github.com/k4z3x0r/kazexor-patches
 * For Flightradar24 using rushiforai: https://github.com/rushiforai/morphe-patches
 * For Gmail using bearinmindcat: https://github.com/bearinmindcat/morphe-patches
 * For 17TRACK using rimixyz: https://github.com/rimixyz/morphe-patches
@@ -92,7 +89,7 @@ You should open the folder `Revanced-And-Revanced-Extended-Non-Root/src/patches/
 * For Revanced Extended forked by lavinhoque33: https://github.com/lavinhoque33/revanced-patches
 * For Revanced Extended Android 6 & 7: https://github.com/kitadai31/revanced-patches-android6-7/tree/revanced-extended
 
-For Google Photos, use [gg-photos-loki](../src/patches/gg-photos-loki), [gg-photos-kasimeka](../src/patches/gg-photos-kasimeka) or [gg-photos-kazexor](../src/patches/gg-photos-kazexor). The Kasimeka and KazeXor recipes detect a compatible stock version from the selected patch bundle and retrieve the matching ARM64 bundle from APKMirror. KazeXor also offers a Beta choice that follows its pre-release patch channel; Kasimeka remains Stable-only while its upstream release source does not publish pre-releases. See the [Loki Google Photos guide](https://github.com/lokesh-sparrow/loki-patches/blob/main/docs/apps/google-photos.md).
+For Google Photos using Loki Patches, use [gg-photos-loki](../src/patches/gg-photos-loki). The stable build uses Loki's default Google Photos patches and requires a compatible MicroG version signed in to the same Google account. See the [Loki Google Photos guide](https://github.com/lokesh-sparrow/loki-patches/blob/main/docs/apps/google-photos.md).
 
 For TradingView and Moovit, use [tradingview-hxreborn](../src/patches/tradingview-hxreborn) and [moovit-kveld9](../src/patches/moovit-kveld9), respectively.
 
@@ -133,7 +130,6 @@ For lavinhoque33 builds, use [youtube-lavinhoque33](../src/patches/youtube-lavin
 You should open the folder [Revanced-And-Revanced-Extended-Non-Root/src/options/](../src/options). It contains files revanced-extended.json, anddea.json... edit those file the same as you would options.json
 
 For 17TRACK, use [rimixyz.json](../src/options/rimixyz.json). Nova Launcher and Trakt both use [hyzor.json](../src/options/hyzor.json).
-For Google Photos using Kasimeka or KazeXor, use [kasimeka.json](../src/options/kasimeka.json) or [kazexor.json](../src/options/kazexor.json), respectively. Both start with the upstream default options.
 
 For Waze, use [forsigh.json](../src/options/forsigh.json).
 

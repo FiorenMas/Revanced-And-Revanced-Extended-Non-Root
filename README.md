@@ -53,7 +53,7 @@ Download
 <details open>
   <summary><h2>List of available apps</h2></summary>
 
-**Jump to an app** (64 downloadable apps)
+**Jump to an app** (63 downloadable apps)
 
 **Popular:**
 
@@ -65,7 +65,7 @@ Download
 
 **Browse A–Z:** [0–9](#17track) · [A](#adguard) · [B](#battery-guru) · [C](#camscanner) · [D](#discord) · [E](#eyeconcaller) · [F](#flightradar24) · [G](#gmail) · [L](#lightroom) · [M](#medium) · [N](#network-analyzer) · [P](#photomath) · [R](#rar) · [S](#shazam) · [T](#tasker) · [V](#viber) · [W](#waze) · [Z](#zalo)
 
-**All other app icons (A–Z) · 59:**
+**All other app icons (A–Z) · 58:**
 
 [![17TRACK](https://img.shields.io/badge/17TRACK-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAzaDd2N0gzek0xNCAzaDd2N2gtN3pNMyAxNGg3djdIM3pNMTQgMTRoN3Y3aC03eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#17track)
 [![Adguard](https://img.shields.io/badge/Adguard-387D44?style=flat-square&logo=adguard&logoColor=white)](#adguard)
@@ -115,7 +115,6 @@ Download
 [![TikTok](https://img.shields.io/badge/TikTok-%23000000.svg?style=flat-square&logo=TikTok&logoColor=white)](#tiktok)
 [![TikTok Asia](https://img.shields.io/badge/TikTok_Asia-000000?style=flat-square&logo=tiktok&logoColor=white)](#tiktok-asia)
 [![TradingView](https://img.shields.io/badge/TradingView-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMyAzaDd2N0gzek0xNCAzaDd2N2gtN3pNMyAxNGg3djdIM3pNMTQgMTRoN3Y3aC03eiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4%3D)](#tradingview)
-[![Trakt](https://img.shields.io/badge/Trakt-ED1C24?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDE2djE2SDR6TTggOGg4TTggMTJoNU04IDE2aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#trakt)
 [![Truecaller](https://img.shields.io/badge/Truecaller-475569?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNCA0aDVsMiA1LTMgMnEyIDQgNiA1bDItMyA1IDJ2NUMxMSAyMiAyIDEzIDQgNHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8%2BPC9zdmc%2B)](#truecaller)
 [![Tumblr](https://img.shields.io/badge/Tumblr-%2336465D.svg?style=flat-square&logo=Tumblr&logoColor=white)](#tumblr)
 [![Twitch](https://img.shields.io/badge/Twitch-%239146FF.svg?style=flat-square&logo=Twitch&logoColor=white)](#twitch)
@@ -1048,28 +1047,13 @@ Original app: [Network Analyzer:](https://play.google.com/store/apps/details?id=
 </details>
 
 <details>
-  <summary><a name="nova-launcher"></a><strong>Nova Launcher</strong> · 2 providers</summary>
+  <summary><a name="nova-launcher"></a><strong>Nova Launcher</strong></summary>
 
 Original app: [Nova Launcher:](https://play.google.com/store/apps/details?id=com.teslacoilsw.launcher)
-
-<details>
-  <summary><strong>hyzor</strong></summary>
-
-**[hyzor:](https://github.com/hyzor/hyzor-morphe-patches)**
-
-- **[Stable](https://github.com/hyzor/hyzor-morphe-patches/releases)** — [ARM64-v8a + ARMv7a](../../releases/download/all/nova-launcher-hyzor.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22a471cfca0dfa%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22nova-launcher-hyzor%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Anova%5C%5C%5C%5C-launcher%5C%5C%5C%5C-hyzor%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22nova-launcher-hyzor%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
-- **[Beta](https://github.com/hyzor/hyzor-morphe-patches/releases)** — [ARM64-v8a + ARMv7a](../../releases/download/all/nova-launcher-beta-hyzor.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2243b5bd5f0073%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22nova-launcher-beta-hyzor%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Anova%5C%5C%5C%5C-launcher%5C%5C%5C%5C-beta%5C%5C%5C%5C-hyzor%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22nova-launcher-beta-hyzor%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
-
-</details>
-
-<details>
-  <summary><strong>Dropped Patches by indrastorms</strong></summary>
 
 **[Dropped Patches by indrastorms:](https://github.com/indrastorms/Dropped-Patches)**
 
 - [Universal](../../releases/download/all/nova-launcher-indrastorms.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%226f4ed3d73ba5%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22nova-launcher-indrastorms%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Anova%5C%5C%5C%5C-launcher%5C%5C%5C%5C-indrastorms%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22nova-launcher-indrastorms%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
-
-</details>
 
 [↑ Back to app index](#app-index)
 
@@ -1627,22 +1611,6 @@ Original app: [TradingView](https://play.google.com/store/apps/details?id=com.tr
 
 - **[Stable](https://github.com/hxreborn/morphe-patches/releases/latest)** — [Universal](../../releases/download/all/tradingview-hxreborn.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22f7d229afe5fa%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tradingview-hxreborn%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atradingview%5C%5C%5C%5C-hxreborn%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tradingview-hxreborn%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 - **[Beta](https://github.com/hxreborn/morphe-patches/releases)** — [Universal](../../releases/download/all/tradingview-beta-hxreborn.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22049980a632dd%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22tradingview-beta-hxreborn%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atradingview%5C%5C%5C%5C-beta%5C%5C%5C%5C-hxreborn%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22tradingview-beta-hxreborn%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
-
-[↑ Back to app index](#app-index)
-
-</details>
-
-<details>
-  <summary><a name="trakt"></a><strong>Trakt</strong></summary>
-
-Original app: [Trakt:](https://play.google.com/store/apps/details?id=tv.trakt.trakt)
-
-**[hyzor:](https://github.com/hyzor/hyzor-morphe-patches)**
-
-- **[Stable](https://github.com/hyzor/hyzor-morphe-patches/releases)** — [Arm64-v8a](../../releases/download/all/trakt-arm64-v8a-hyzor.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2264d177b93cdb%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22trakt-hyzor%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atrakt%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-hyzor%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22trakt-hyzor%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
-- **[Beta](https://github.com/hyzor/hyzor-morphe-patches/releases)** — [Arm64-v8a](../../releases/download/all/trakt-arm64-v8a-beta-hyzor.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%2288a46c16e919%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22trakt-beta-hyzor%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Atrakt%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-beta%5C%5C%5C%5C-hyzor%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22trakt-beta-hyzor%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
-
-> The upstream bundle targets Trakt `3.31.0` and includes a Fix sign-in patch for OAuth on re-signed builds. Back up app data and uninstall the stock installation before installing the re-signed APK.
 
 [↑ Back to app index](#app-index)
 
@@ -2228,13 +2196,6 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
   <summary>rimixyz</summary>
 
 [Patches](https://github.com/rimixyz/morphe-patches) - [GPL-3.0](https://github.com/rimixyz/morphe-patches/blob/main/LICENSE)
-
-</details>
-
-<details>
-  <summary>hyzor</summary>
-
-[Patches](https://github.com/hyzor/hyzor-morphe-patches) - [GPL-3.0](https://github.com/hyzor/hyzor-morphe-patches/blob/main/LICENSE)
 
 </details>
 

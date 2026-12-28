@@ -78,7 +78,6 @@ APP_BADGES = {
     'solid-explorer-file-manager': icon_badge('Solid Explorer File Manager', 'M2 5h8l2 3h10l-3 12H2zM2 11h19'),
     'strava': 'Strava-FC5200?style=flat-square&logo=strava&logoColor=white',
     'tasker': icon_badge('Tasker', 'M7 3h10v18H7zM9 12l2 2 4-5'),
-    'trakt': icon_badge('Trakt', 'M4 4h16v16H4zM8 8h8M8 12h5M8 16h8', 'ED1C24'),
     'terabox': icon_badge('TeraBox', 'M6 19h12a4 4 0 0 0 1-8 7 7 0 0 0-13-2 5 5 0 0 0 0 10zM12 15V9M9 12l3-3 3 3'),
     'tiktok-asia': 'TikTok_Asia-000000?style=flat-square&logo=tiktok&logoColor=white',
     'truecaller': icon_badge('Truecaller', 'M4 4h5l2 5-3 2q2 4 6 5l2-3 5 2v5C11 22 2 13 4 4z'),

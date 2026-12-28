@@ -851,7 +851,7 @@ Original app: [Google News:](play.google.com/store/apps/details?id=com.google.an
 </details>
 
 <details>
-  <summary><a name="google-photos"></a><strong>Google Photos</strong> · 3 providers</summary>
+  <summary><a name="google-photos"></a><strong>Google Photos</strong> · 4 providers</summary>
 
 Original app: [Google Photos:](https://play.google.com/store/apps/details?id=com.google.android.apps.photos)
 
@@ -875,6 +875,17 @@ Requires [compatible MicroG](#morphe-microg)
 - **Stable** — [Arm64-v8a](../../releases/download/all/gg-photos-arm64-v8a-loki.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22449c725dc84d%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22gg-photos-loki%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agg%5C%5C%5C%5C-photos%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-loki%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22gg-photos-loki%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
 
 Uses an Android 10+ APKM variant. Requires the MicroG package expected by Loki patches; see the [Loki Google Photos guide](https://github.com/lokesh-sparrow/loki-patches/blob/main/docs/apps/google-photos.md) for sign-in and backup details.
+
+</details>
+
+<details>
+  <summary><strong>GPhotos Ultimate</strong></summary>
+
+**[GPhotos Ultimate:](https://github.com/mjyoke1111/gphotos-ultimate)**
+
+- **Stable** — [Arm64-v8a](../../releases/download/all/gg-photos-arm64-v8a-gphotos-ultimate.apk) [![Add to Obtainium](https://img.shields.io/badge/Add_to-Obtainium-2D7D46)](https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%228f1c5a831d00%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2FFiorenMas%2FRevanced-And-Revanced-Extended-Non-Root%22%2C%22author%22%3A%22FiorenMas%22%2C%22name%22%3A%22gg-photos-gphotos-ultimate%22%2C%22additionalSettings%22%3A%22%7B%5C%22apkFilterRegEx%5C%22%3A%5C%22%5E%28%3F%3Agg%5C%5C%5C%5C-photos%5C%5C%5C%5C-arm64%5C%5C%5C%5C-v8a%5C%5C%5C%5C-gphotos%5C%5C%5C%5C-ultimate%5C%5C%5C%5C.apk%29%24%5C%22%2C%5C%22autoApkFilterByArch%5C%22%3Atrue%2C%5C%22useLatestAssetDateAsReleaseDate%5C%22%3Atrue%2C%5C%22releaseDateAsVersion%5C%22%3Atrue%2C%5C%22versionDetection%5C%22%3Afalse%2C%5C%22appName%5C%22%3A%5C%22gg-photos-gphotos-ultimate%5C%22%7D%22%2C%22overrideSource%22%3A%22GitHub%22%2C%22allowIdChange%22%3Atrue%7D)
+
+Uses the latest stable Morphe patch bundle, detects a compatible Google Photos version from that bundle, and downloads the matching ARM64 bundle from [APKMirror](https://www.apkmirror.com/apk/google-inc/photos/). The provider lists stable support for `8.0.0.1011730683` and `8.3.0.1032258758`, with experimental targets through `8.4.0.1038368332`. See the [patch list](https://github.com/mjyoke1111/gphotos-ultimate/blob/main/PATCHES.md) for compatibility details. Non-root installations require a compatible MicroG/GmsCore setup.
 
 </details>
 
@@ -2242,6 +2253,13 @@ Original app: [Zalo:](https://play.google.com/store/apps/details?id=com.zing.zal
   <summary>Loki (lokesh-sparrow)</summary>
 
 [Patches](https://github.com/lokesh-sparrow/loki-patches) - [GPL-3.0](https://github.com/lokesh-sparrow/loki-patches/blob/main/LICENSE) - [NOTICE](https://github.com/lokesh-sparrow/loki-patches/blob/main/NOTICE)
+
+</details>
+
+<details>
+  <summary>GPhotos Ultimate (mjyoke1111)</summary>
+
+[Patches](https://github.com/mjyoke1111/gphotos-ultimate) - [GPL-3.0](https://github.com/mjyoke1111/gphotos-ultimate/blob/main/LICENSE) - [NOTICE](https://github.com/mjyoke1111/gphotos-ultimate/blob/main/NOTICE.md)
 
 </details>
 
